@@ -50,6 +50,11 @@ $config = [
             ],
         ],
     ],
+    'modules' => [
+        'panel' => [
+            'class' => 'app\modules\panel\Module',
+        ],
+    ],
     'params' => $params,
 ];
 
