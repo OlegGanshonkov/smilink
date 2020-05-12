@@ -37,9 +37,13 @@ $config = [
             'traceLevel' => YII_DEBUG ? 3 : 0,
             'targets' => [
                 [
-                    'class' => 'yii\log\FileTarget',
+                    'enabled' => true,
+                    'class' => 'yii\log\DbTarget',
                     'levels' => ['error', 'warning'],
-                ],
+                    'except' => [
+                        'yii\web\HttpException:404',
+                    ],
+                ]
             ],
         ],
         'authManager' => [
