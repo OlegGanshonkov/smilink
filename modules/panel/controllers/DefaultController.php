@@ -2,12 +2,10 @@
 
 namespace app\modules\panel\controllers;
 
-use yii\web\Controller;
-
 /**
  * Default controller for the `panel` module
  */
-class DefaultController extends Controller
+class DefaultController extends BaseController
 {
     /**
      * Renders the index view for the module
