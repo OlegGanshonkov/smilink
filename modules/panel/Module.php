@@ -13,6 +13,11 @@ class Module extends \yii\base\Module
     public $controllerNamespace = 'app\modules\panel\controllers';
 
     /**
+     * @var string
+     */
+    public $layout = 'main';
+
+    /**
      * {@inheritdoc}
      */
     public function init()
