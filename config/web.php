@@ -42,17 +42,26 @@ $config = [
                 ],
             ],
         ],
-        'db' => $db,
+        'authManager' => [
+            'class' => 'yii\rbac\DbManager',
+            'defaultRoles' => [
+                'guest'
+            ]
+        ],
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
             ],
         ],
+        'db' => $db,
     ],
     'modules' => [
         'panel' => [
             'class' => 'app\modules\panel\Module',
+        ],
+        'rbac' => [
+            'class' => 'yii2mod\rbac\Module',
         ],
     ],
     'params' => $params,
