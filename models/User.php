@@ -34,6 +34,9 @@ class User extends ActiveRecord implements IdentityInterface
     const RBAC_ROLE_ROOT = 'root';
     const RBAC_ROLE_MANAGER = 'manager';
 
+    /** scenarios */
+    const CREATE_ROOT_USER = 'create_root_user';
+
     /** @var string */
     public $password, $passwordConfirm;
 
@@ -134,6 +137,19 @@ class User extends ActiveRecord implements IdentityInterface
             ],
             (new UserInfo())->attributeLabels()
         );
+    }
+
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+
+        $scenarios[self::CREATE_ROOT_USER] = [
+            'id',
+            'username',
+            'email',
+            'status',
+        ];
+        return $scenarios;
     }
 
     /**

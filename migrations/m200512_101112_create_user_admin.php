@@ -3,6 +3,7 @@
 use yii\db\Migration;
 use app\models\User;
 use yii\helpers\Console;
+use \yii\helpers\Html;
 
 /**
  * Class m200512_101112_create_user_admin
@@ -48,10 +49,12 @@ class m200512_101112_create_user_admin extends Migration
             $this->assignRole($model);
         } else {
             /** @var User $model */
-            if ($this->prepareUser($username)->save()) {
-                return $this->safeUp();
-            } else {
-                throw new \Exception("Cannot create user, error: {$model->errors}");
+            if ($model = $this->prepareUser($username)) {
+                if ($model->save()) {
+                    return $this->safeUp();
+                } else {
+                    throw new \Exception("Cannot create user, error:" . Html::errorSummary($model));
+                }
             }
         }
         return true;
@@ -67,6 +70,9 @@ class m200512_101112_create_user_admin extends Migration
     {
         $user = new User(
             compact('username', 'email')
+        );
+        $user->setScenario(
+            User::CREATE_ROOT_USER
         );
         $user->setPassword($password);
         $user->generateAuthKey();
