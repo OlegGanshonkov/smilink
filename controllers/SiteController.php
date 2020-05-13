@@ -12,6 +12,8 @@ use app\models\ContactForm;
 
 class SiteController extends Controller
 {
+    public $layout = 'front';
+
     /**
      * {@inheritdoc}
      */
@@ -71,6 +73,8 @@ class SiteController extends Controller
      */
     public function actionLogin()
     {
+        $this->layout = 'main';
+
         if (!Yii::$app->user->isGuest) {
             return $this->goHome();
         }
@@ -93,6 +97,8 @@ class SiteController extends Controller
      */
     public function actionLogout()
     {
+        $this->layout = 'main';
+
         Yii::$app->user->logout();
 
         return $this->goHome();
