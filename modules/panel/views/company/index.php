@@ -1,6 +1,7 @@
 <?php
 
 use app\modules\panel\models\Company;
+use app\modules\panel\models\CompanyCategory;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
@@ -38,10 +39,11 @@ $this->params['breadcrumbs'][] = $this->title;
                             ]
                         ],
                         [
-                            'attribute' => 'name', 'format' => 'raw',
+                            'attribute' => 'category', 'format' => 'raw',
+                            'filter' => CompanyCategory::getList(),
                             'value' => function ($model) {
                                 /** @var Company $model */
-                                return Html::a($model->name, Url::to(['/panel/teaser', 'company' => $model->id]), []); ;
+                                return $model->companyCategory->name;
                             },
                         ],
                         [
@@ -50,6 +52,13 @@ $this->params['breadcrumbs'][] = $this->title;
                             'value' => function ($model) {
                                 /** @var Company $model */
                                 return Company::STATUSES[$model->status];
+                            },
+                        ],
+                        [
+                            'attribute' => 'name', 'format' => 'raw',
+                            'value' => function ($model) {
+                                /** @var Company $model */
+                                return Html::a($model->name, Url::to(['/panel/teaser', 'company' => $model->id]), []); ;
                             },
                         ],
                         [

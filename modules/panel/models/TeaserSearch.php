@@ -16,7 +16,7 @@ class TeaserSearch extends Teaser
     public function rules()
     {
         return [
-            [['id', 'status', 'created_at', 'updated_at'], 'integer'],
+            [['id', 'status', 'category', 'created_at', 'updated_at'], 'integer'],
             [['name',], 'safe'],
         ];
     }
@@ -60,6 +60,7 @@ class TeaserSearch extends Teaser
             'id' => $this->id,
             'name' => $this->name,
             'status' => $this->status,
+            'category' => $this->category,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ]);

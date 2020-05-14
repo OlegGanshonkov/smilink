@@ -2,14 +2,18 @@
 
 use app\modules\panel\models\Company;
 use app\modules\panel\models\Teaser;
+use app\modules\panel\models\TeaserCategory;
 use yii\helpers\Html;
 use yii\grid\GridView;
+use yii\helpers\Url;
 
 /* @var $this yii\web\View */
 /* @var $dataProvider yii\data\ActiveDataProvider */
 /* @var $searchModel app\modules\panel\models\TeaserSearch */
+/* @var $companyModel app\modules\panel\models\Company */
+/* @var $company int */
 
-$this->title = Yii::t('app', 'Тизеры');
+$this->title = Yii::t('app', 'Тизеры') . " [{$companyModel->name}]";
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
@@ -18,7 +22,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <h4><?= $this->title; ?></h4>
         <div class="row">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                <?= Html::a('Создать тизер', '/panel/teaser/create', [
+                <?= Html::a('Создать тизер', Url::to(['/panel/teaser/create', 'company' => $company]), [
                     'class' => 'btn btn-success',
                 ]) ?>
                 <hr/>
@@ -38,18 +42,33 @@ $this->params['breadcrumbs'][] = $this->title;
                             ]
                         ],
                         [
-                            'attribute' => 'name', 'format' => 'raw',
-                            'value' => function ($model) {
-                                /** @var Teaser $model */
-                                return $model->name;
-                            },
-                        ],
-                        [
                             'attribute' => 'status', 'format' => 'raw',
                             'filter' => Teaser::STATUSES,
                             'value' => function ($model) {
                                 /** @var Teaser $model */
                                 return Teaser::STATUSES[$model->status];
+                            },
+                        ],
+                        [
+                            'attribute' => 'category', 'format' => 'raw',
+                            'filter' => TeaserCategory::getList(),
+                            'value' => function ($model) {
+                                /** @var Teaser $model */
+                                return $model->teaserCategory->name;
+                            },
+                        ],
+                        [
+                            'attribute' => 'image', 'format' => 'raw',
+                            'value' => function ($model) {
+                                /** @var Teaser $model */
+                                return Html::img($model->image, ['width'=>150]);
+                            },
+                        ],
+                        [
+                            'attribute' => 'name', 'format' => 'raw',
+                            'value' => function ($model) {
+                                /** @var Teaser $model */
+                                return $model->name;
                             },
                         ],
                         [

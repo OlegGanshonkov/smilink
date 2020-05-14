@@ -17,7 +17,7 @@ use yii\helpers\ArrayHelper;
  * @property int $created_at Дата создания (unix)
  * @property int $updated_at Дата обновления (unix)
  *
- * @property CompanyCategory $category0
+ * @property CompanyCategory $companyCategory
  */
 class Company extends ActiveRecord
 {
@@ -83,5 +83,13 @@ class Company extends ActiveRecord
     {
         $query = self::find()->select('id, name');
         return ArrayHelper::map($query->asArray()->all(), 'id', 'name');
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompanyCategory()
+    {
+        return $this->hasOne(CompanyCategory::class, ['id' => 'category']);
     }
 }

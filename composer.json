@@ -22,7 +22,8 @@
         "yii2mod/yii2-rbac": "*",
         "bower-asset/vue": "~2.6.11",
         "maxodrom/yii2-upload-behavior": "dev-master",
-        "2amigos/yii2-ckeditor-widget" : "~2.1"
+        "2amigos/yii2-ckeditor-widget" : "~2.1",
+        "developit/yii2-jcrop": "*"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.1.13",
