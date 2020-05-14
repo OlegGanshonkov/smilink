@@ -61,9 +61,6 @@ class CompanyController extends BaseController
             if ($model->load(Yii::$app->request->post())) {
                 if ($model->save()) {
                     return $this->redirect(['/panel/company']);
-                } else {
-                    print_r($model->getErrors());
-                    die;
                 }
             }
         }

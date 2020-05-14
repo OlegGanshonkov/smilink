@@ -3,6 +3,7 @@
 use app\modules\panel\models\Company;
 use yii\helpers\Html;
 use yii\grid\GridView;
+use yii\helpers\Url;
 
 /* @var $this yii\web\View */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -40,7 +41,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             'attribute' => 'name', 'format' => 'raw',
                             'value' => function ($model) {
                                 /** @var Company $model */
-                                return $model->name;
+                                return Html::a($model->name, Url::to(['/panel/teaser', 'company' => $model->id]), []); ;
                             },
                         ],
                         [

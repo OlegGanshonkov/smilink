@@ -58,10 +58,14 @@ $this->title = 'My Yii Application';
             </div>
             <div class="mask"></div>
         </div>
+        <!-- Composite Start -->
+        <div id="M581767ScriptRootC899317">
+        </div>
+        <script src="https://jsc.lentainform.com/s/m/smilist.ru.899317.js" async></script>
+        <!-- Composite End -->
         <img src="/images/big_logo.png" alt="" class="top_img_logo">
         <div class="cont_colum">
             <h2>Читают сейчас</h2>
-
 
             <div class="colum_cont">
 

@@ -11,7 +11,7 @@ class CompanyCategoryQuery extends \yii\db\ActiveQuery
 {
     /**
      * {@inheritdoc}
-     * @return NewsCategory[]|array
+     * @return CompanyCategory[]|array
      */
     public function all($db = null)
     {
@@ -20,7 +20,7 @@ class CompanyCategoryQuery extends \yii\db\ActiveQuery
 
     /**
      * {@inheritdoc}
-     * @return NewsCategory|array|null
+     * @return CompanyCategory|array|null
      */
     public function one($db = null)
     {

@@ -30,7 +30,7 @@ class m200513_134136_create_company extends Migration
             self::TABLE_NAME, 'category',
             'company_category', 'id',
             'RESTRICT',
-            'RESTRICT'
+            'CASCADE'
         );
     }
 
