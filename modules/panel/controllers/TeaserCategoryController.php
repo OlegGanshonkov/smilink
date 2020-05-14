@@ -47,7 +47,7 @@ class TeaserCategoryController extends BaseController
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post())) {
                 if ($model->save()) {
-                    return $this->redirect(['/panel/teaser/create']);
+                    return $this->redirect(['/panel/teaser-category']);
                 }
             }
         }
