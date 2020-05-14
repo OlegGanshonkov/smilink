@@ -3,6 +3,7 @@
 namespace app\modules\panel\models;
 
 use Yii;
+use yii\behaviors\TimestampBehavior;
 
 /**
  * This is the model class for table "teaser".
@@ -16,9 +17,23 @@ use Yii;
  * @property int|null $created_at Дата создания (unix)
  * @property int|null $updated_at Дата обновления (unix)
  *
+ * @property TeaserCategory $teaserCategory Категория
  */
 class Teaser extends \yii\db\ActiveRecord
 {
+    const STATUS_OFF = 1;
+    const STATUS_ON = 2;
+    const STATUS_TEST = 3;
+    const STATUS_QUEUE_TEST = 4;
+    const STATUS_ARCHIVE = 5;
+    const STATUSES = [
+        self::STATUS_OFF => 'Остановлен',
+        self::STATUS_ON => 'В работе',
+        self::STATUS_TEST => 'Тестируется',
+        self::STATUS_QUEUE_TEST => 'В очереди на тест',
+        self::STATUS_ARCHIVE => 'Архив'
+    ];
+    
     /**
      * {@inheritdoc}
      */
@@ -43,6 +58,16 @@ class Teaser extends \yii\db\ActiveRecord
     }
 
     /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+        ];
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function attributeLabels()
@@ -53,10 +78,18 @@ class Teaser extends \yii\db\ActiveRecord
             'status' => 'Статус',
             'category' => 'Категория',
             'company' => 'Компания',
-            'image' => 'Фото',
+            'image' => 'Картинка',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
         ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTeaserCategory()
+    {
+        return $this->hasOne(TeaserCategory::class, ['id' => 'category']);
     }
 
 }

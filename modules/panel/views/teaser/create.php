@@ -5,10 +5,11 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 
 /* @var $this yii\web\View */
-/* @var $model app\modules\panel\models\Company */
+/* @var $model app\modules\panel\models\Teaser */
+/* @var $company int */
 
 
-$this->title = Yii::t('app', 'Создание компании');
+$this->title = Yii::t('app', 'Создание Тизера');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
@@ -17,6 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <h4><?= $this->title; ?></h4>
         <?= $this->render('_form', [
             'model' => $model,
+            'company' => $company,
         ]); ?>
     </div>
 </div>

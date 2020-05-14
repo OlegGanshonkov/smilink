@@ -3,6 +3,8 @@
 namespace app\modules\panel\models;
 
 use Yii;
+use yii\behaviors\TimestampBehavior;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "teaser_category".
@@ -37,6 +39,16 @@ class TeaserCategory extends \yii\db\ActiveRecord
     }
 
     /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+        ];
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function attributeLabels()
@@ -49,4 +61,20 @@ class TeaserCategory extends \yii\db\ActiveRecord
         ];
     }
 
+    /**
+     * @return array
+     */
+    public static function getList()
+    {
+        $query = self::find()->select('id, name');
+        return ArrayHelper::map($query->asArray()->all(), 'id', 'name');
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTeaserCategory()
+    {
+        return $this->hasOne(TeaserCategory::class, ['id' => 'category']);
+    }
 }

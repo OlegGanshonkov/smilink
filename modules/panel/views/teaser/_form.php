@@ -1,41 +1,66 @@
 <?php
 
 use app\modules\panel\models\Company;
-use app\modules\panel\models\CompanyCategory;
+use app\modules\panel\models\TeaserCategory;
+use app\modules\panel\models\Teaser;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 use yii\helpers\Url;
+use developit\jcrop\Jcrop;
 
 /**
  * @var yii\web\View $this
- * @var Company $model
+ * @var Teaser $model
  * @var yii\widgets\ActiveForm $form
+ * @var $company int
  */
 ?>
-<div class="company-form">
-    <?php
-    $form = ActiveForm::begin([
-        'id' => 'companyForm',
-        'enableAjaxValidation' => true,
-        'validateOnChange' => true,
-    ]);
-    ?>
-    <div class="clearfix">
-        <div style="float: left;">
-            <?= $form->field($model, 'category')->dropDownList(CompanyCategory::getList(), [
-                'prompt' => 'Выберите категорию...',
-            ]); ?>
+    <div class="company-form">
+        <?php
+        $form = ActiveForm::begin([
+            'id' => 'teaserForm',
+            'enableAjaxValidation' => true,
+            'validateOnChange' => true,
+        ]);
+        ?>
+        <?= $form->field($model, 'company')->hiddenInput(['value' => $company])->label(false); ?>
+        <div class="clearfix">
+            <div style="float: left;">
+                <?= $form->field($model, 'category')->dropDownList(TeaserCategory::getList(), [
+                    'prompt' => 'Выберите категорию...',
+                ]); ?>
+            </div>
+            <div style="float: left;">
+                <?= Html::a('[Добавить категорию]', ["/panel/teaser-category"]); ?>
+            </div>
         </div>
-        <div style="float: left;">
-            <?= Html::a('[Добавить категорию]', ["/panel/company-category"]); ?>
+
+        <div style="">
+            <?= $form->field($model, 'image')->widget(Jcrop::class, [
+                'uploadUrl' => Url::toRoute('/panel/teaser/upload'),
+                'width' => 300,
+                'height' => 225,
+                'thumbnailWidth' => 300,
+                'thumbnailHeight' => 225,
+            ]) ?>
         </div>
+        <?= $form->field($model, 'name')->textInput(); ?>
+        <?= $form->field($model, 'status')->dropDownList(Teaser::STATUSES, [
+            'prompt' => 'Выберите статус...',
+        ]); ?>
+        <?= Html::submitButton($model->isNewRecord ? 'Создать' : "Обновить", ['class' => '']); ?>
+        <?php ActiveForm::end(); ?>
+
     </div>
 
-    <?= $form->field($model, 'name')->textInput(); ?>
-    <?= $form->field($model, 'status')->dropDownList(Company::STATUSES, [
-        'prompt' => 'Выберите статус...',
-    ]); ?>
-    <?= Html::submitButton($model->isNewRecord ? 'Создать' : "Обновить", ['class' => '']); ?>
-    <?php ActiveForm::end(); ?>
-
-</div>
+<?php
+// fix image show
+$script = <<< JS
+    $(function() {
+        let img = $('.jcrop-thumbnail');
+        if (img.length > 0 && img.attr('src').length > 0 &&  img.hasClass('hide')){
+            img.removeClass('hide');
+        }
+    });
+JS;
+$this->registerJs($script, yii\web\View::POS_END);

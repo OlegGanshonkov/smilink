@@ -16,7 +16,7 @@ class CompanySearch extends Company
     public function rules()
     {
         return [
-            [['id', 'created_at', 'updated_at', 'status'], 'integer'],
+            [['id', 'category', 'created_at', 'updated_at', 'status'], 'integer'],
             [['name',], 'safe'],
         ];
     }
@@ -59,6 +59,7 @@ class CompanySearch extends Company
         $query->andFilterWhere([
             'id' => $this->id,
             'status' => $this->status,
+            'category' => $this->category,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ]);
