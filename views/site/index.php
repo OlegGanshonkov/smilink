@@ -39,12 +39,17 @@ $this->title = 'My Yii Application';
             <h2>Последние новости</h2>
 
             <div class="colum_cont">
-                <ul class="ul_left_colum">
+                <!-- Composite Start -->
+                    <div id="M581767ScriptRootC899352"></div>
+                    <script src="https://jsc.lentainform.com/s/m/smilist.ru.899352.js" async>
+                </script>
+                <!-- Composite End -->
+                <!--<ul class="ul_left_colum">
                     <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
                         labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo viverra
                         maecenas accumsan lacus vel facilisis.
                     </li>
-                </ul>
+                </ul>-->
             </div>
         </div>
     </div>
@@ -63,7 +68,7 @@ $this->title = 'My Yii Application';
         </div>
         <script src="https://jsc.lentainform.com/s/m/smilist.ru.899317.js" async></script>
         <!-- Composite End -->
-        <img src="/images/big_logo.png" alt="" class="top_img_logo">
+<!--        <img src="/images/big_logo.png" alt="" class="top_img_logo">-->
         <div class="cont_colum">
             <h2>Читают сейчас</h2>
 
