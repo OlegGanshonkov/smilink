@@ -13,6 +13,7 @@ class PanelAsset extends AssetBundle
 
     public $css = [
         'css/main.css',
+        'css/form.css'
     ];
     public $js = [
         //...
@@ -20,5 +21,9 @@ class PanelAsset extends AssetBundle
     public $depends = [
         'yii\web\YiiAsset',
         'yii\bootstrap\BootstrapAsset',
+    ];
+
+    public $publishOptions = [
+        'forceCopy' => true,
     ];
 }
