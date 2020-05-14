@@ -14,17 +14,17 @@
     },
     "minimum-stability": "stable",
     "require": {
-        "php": ">=7.0",
-        "yiisoft/yii2": "~2.0.14",
-        "yiisoft/yii2-bootstrap": "~2.0.0",
-        "yiisoft/yii2-swiftmailer": "~2.0.0 || ~2.1.0",
+        "php": ">=7.2.0",
+        "yiisoft/yii2": "~2.0.35",
+        "yiisoft/yii2-bootstrap": "~2.0.10",
+        "yiisoft/yii2-swiftmailer": "~2.0.0 || ~2.1.2",
         "yii2mod/yii2-rbac": "*",
-        "bower-asset/vue": "~2.0"
+        "bower-asset/vue": "~2.6.11"
     },
     "require-dev": {
-        "yiisoft/yii2-debug": "~2.1.0",
-        "yiisoft/yii2-gii": "~2.1.0",
-        "yiisoft/yii2-faker": "~2.0.0",
+        "yiisoft/yii2-debug": "~2.1.13",
+        "yiisoft/yii2-gii": "~2.1.4",
+        "yiisoft/yii2-faker": "~2.0.4",
         "codeception/codeception": "^4.0",
         "codeception/verify": "~0.5.0 || ~1.1.0",
         "codeception/specify": "~0.4.6",
