@@ -39,3 +39,4 @@ config/db.php
 /deploy
 
 /web/uploads/*
+/web/upload/*
