@@ -20,8 +20,8 @@ class m200513_104021_create_news_category_table extends Migration
         $this->createTable(self::TABLE_NAME, [
             'id' => $this->primaryKey(11)->unsigned()->comment('ID'),
             'name' => $this->string(120)->notNull()->comment('Наименование'),
-            'anons' => $this->string(120)->notNull()->comment('Описание категории'),
-            'content' => $this->string(120)->notNull()->comment('Контент'),
+            'anons' => $this->text()->comment('Описание категории'),
+            'content' => $this->text()->comment('Контент'),
             'created_at' => $this->integer()->unsigned()->comment('Дата создания (unix)'),
             'updated_at' => $this->integer()->unsigned()->comment('Дата обновления (unix)'),
         ]);

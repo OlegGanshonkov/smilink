@@ -12,3 +12,21 @@
 .panel-body {
     height: 100%;
 }
+.tab-base {
+    padding: 15px;
+}
+.nav.nav-tabs {
+    border-bottom: 2px solid #ecf0f5;
+    padding: 1px 0px;
+    margin-bottom: 15px;
+}
+.nav.nav-tabs > li > a {
+    border-radius: 15px 15px 0px 0px;
+    box-shadow: 0px -6px 2px -3px #25476a38;
+}
+.tab-base .nav-tabs > li:not(.active) > a {
+    background-color: #ecf0f5;
+}
+.tab-base .nav-tabs > li:not(.active) > a:hover {
+    background-color: #ecf0f5;
+}

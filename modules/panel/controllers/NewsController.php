@@ -2,6 +2,7 @@
 
 namespace app\modules\panel\controllers;
 
+use app\modules\panel\models\NewsCategory;
 use app\modules\panel\models\NewsSearch;
 use yii;
 
@@ -50,9 +51,14 @@ class NewsController extends BaseController
         $searchModel = new NewsSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
+        $newsCategoryDataProvider = new yii\data\ActiveDataProvider([
+            'query' => NewsCategory::find(),
+        ]);
+
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'newsCategoryDataProvider' => $newsCategoryDataProvider,
         ]);
     }
 }

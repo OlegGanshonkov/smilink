@@ -80,8 +80,8 @@ $this->params['br eadcrumbs'][] = $this->title;
                                     return Html::a(' <span class="glyphicon glyphicon-pencil"></span>', '#', [
                                         'title' => Yii::t('yii', 'update'),
                                         'onclick' => "$.app.modal.ajax(
-                                            '{$url}', 'GET', '#simple-modal'
-                                        )"
+                                '{$url}', 'GET', '#simple-modal'
+                            )"
                                     ]);
                                 }
                             ]

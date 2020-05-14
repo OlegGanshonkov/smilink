@@ -17,6 +17,7 @@ class PanelAsset extends AssetBundle
         'css/form.css'
     ];
     public $js = [
+        'js/theme.js',
         'js/main.js'
     ];
     public $depends = [

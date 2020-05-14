@@ -45,6 +45,10 @@ class NewsCategory extends ActiveRecord
                     'name',
                 ],
                 'required',
+            ],
+            [
+                'content',
+                'safe'
             ]
         ];
     }
@@ -54,12 +58,11 @@ class NewsCategory extends ActiveRecord
      */
     public function attributeLabels()
     {
-        return ArrayHelper::merge(
-            [
-                'id' => 'ID',
-                'name' => 'Наименование',
-            ]
-        );
+        return [
+            'id' => 'ID',
+            'name' => 'Наименование',
+            'content' => 'Содержимое',
+        ];
     }
 
     /**
