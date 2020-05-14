@@ -18,7 +18,7 @@ use yii\helpers\ArrayHelper;
  * @property integer $created_at
  * @property integer $updated_at
  *
- * @property integer $category
+ * @property NewsCategory $categories
  */
 class News extends ActiveRecord
 {
@@ -84,8 +84,15 @@ class News extends ActiveRecord
             [
                 [
                     'name',
+                    'category',
                 ],
                 'required',
+            ],
+            [
+                'category',
+                'exist',
+                'targetClass' => NewsCategory::class,
+                'targetAttribute' => 'id',
             ],
             [
                 'status',
@@ -170,5 +177,17 @@ class News extends ActiveRecord
     public function getId()
     {
         return $this->getPrimaryKey();
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCategories()
+    {
+        return $this->hasOne(
+            NewsCategory::class, [
+                'id' => 'category'
+            ]
+        );
     }
 }

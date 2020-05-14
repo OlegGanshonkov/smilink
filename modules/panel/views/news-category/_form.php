@@ -29,22 +29,6 @@ HTML;
             </div>
             <br>
         <?php endif; ?>
-        <?php if ($success): ?>
-            <div class="col-sm-12 group">
-                <div class="alert alert-success">
-                    <strong>Успех!</strong>
-                    <br>
-                    <p>
-                        <?php if (isset($updated) && $updated): ?>
-                            Категория успешно обновлена!
-                        <?php else: ?>
-                            Категория успешно создана!
-                        <?php endif; ?>
-                    </p>
-                </div>
-            </div>
-            <br>
-        <?php endif; ?>
         <div class="group">
             <div class="row">
                 <div class="col-sm-12">

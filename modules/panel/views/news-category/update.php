@@ -4,8 +4,24 @@
 <?php
     \app\modules\panel\assets\PanelAsset::register($this);
 ?>
-<div class="panel">
-    <div class="panel-body">
-        <?php echo $this->render('_form', compact('model', 'success', 'updated')) ?>
+<?php if ($success): ?>
+    <?php
+        $this->registerJs("
+            $(document).ready(function() {
+                window.parent.$.app.notify(
+                    'Успех!', 'success', 'Категория успешно создана!'
+                );
+                window.parent.$('#simple-modal').modal('hide');
+            });
+            window.parent.$.pjax.reload({container: '#p0', async: false});
+        ");
+    ?>
+<?php else: ?>
+    <div class="panel">
+        <div class="panel-body">
+            <?php echo $this->render('_form', compact(
+                'model'
+            )) ?>
+        </div>
     </div>
-</div>
+<?php endif; ?>

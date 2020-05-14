@@ -2,10 +2,12 @@
 
 namespace app\modules\common\actions\panel\news;
 
+use app\modules\panel\models\NewsCategory;
 use yii;
 use app\modules\common\actions\BaseAction;
 use app\modules\panel\models\News;
 use yii\db\Transaction;
+use yii\helpers\ArrayHelper;
 
 /**
  * Class UpdateAction
@@ -34,8 +36,14 @@ class UpdateAction extends BaseAction
     {
         $trx = Yii::$app->getDb()->beginTransaction(Transaction::SERIALIZABLE);
 
-        list($title) = [
-            $this->title
+        list($title, $category) = [
+            $this->title, ArrayHelper::map(
+                NewsCategory::find()
+                    ->asArray()
+                    ->all(),
+                'id',
+                'name'
+            )
         ];
 
         try {
@@ -44,7 +52,6 @@ class UpdateAction extends BaseAction
                     if ($model->validate()) {
                         if ($model->save()) {
                             $success = true;
-                            $updated = true;
                         } else {
                             throw new \Exception('News not saved', 500);
                         }
@@ -59,7 +66,7 @@ class UpdateAction extends BaseAction
                     ));
                 } else {
                     return $this->controller->renderAjax('update', compact(
-                        'model', 'success', 'id', 'updated'
+                        'model', 'success', 'id', 'category'
                     ));
                 }
             } else {

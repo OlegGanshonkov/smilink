@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use \yii\widgets\Pjax;
 
 /* @var $this yii\web\View */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -9,7 +10,6 @@ use yii\grid\GridView;
 $this->registerCss(<<<CSS
     .modal-dialog {
         width: 60% !important;
-        height: 90%;
     }
 CSS
 );
@@ -24,57 +24,57 @@ $this->params['br eadcrumbs'][] = $this->title;
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                 <?= Html::a('Создать категорию', '#', [
                     'class' => 'btn btn-success',
-                    'onclick' => "$.app.modal.ajax('/panel/news-category/create',
-                        'GET', '#simple-modal'
-                    )"
+                    'onclick' => "$.app.modal.ajax('/panel/news-category/create')"
                 ]) ?>
                 <hr/>
-                <?= GridView::widget([
-                    'dataProvider' => $dataProvider,
-                    'columns' => [
-                        [
-                            'attribute' => 'id', 'format' => 'raw',
-                            'value' => function ($model) {
-                                /** @var \app\modules\panel\models\News $model */
-                                return $model->id;
-                            },
-                            'options' => [
-                                'style' => 'width: 10%'
-                            ]
-                        ],
-                        [
-                            'attribute' => 'name', 'format' => 'raw',
-                            'value' => function ($model) {
-                                /** @var \app\modules\panel\models\News $model */
-                                return $model->name;
-                            }
-                        ],
-                        ['class' => 'yii\grid\ActionColumn',
-                            'template'=>'{update}{delete}',
-                            'buttons'=>[
-                                'delete' => function ($url) {
-                                    return Html::a(' <span class="glyphicon glyphicon-trash"></span>', $url, [
-                                        'title' => Yii::t('yii', 'delete'),
-                                    ]);
+                <?php Pjax::begin(); ?>
+                    <?= GridView::widget([
+                        'dataProvider' => $dataProvider,
+                        'columns' => [
+                            [
+                                'attribute' => 'id', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\News $model */
+                                    return $model->id;
                                 },
-                                'update' => function ($url) {
-                                    return Html::a(' <span class="glyphicon glyphicon-pencil"></span>', '#', [
-                                        'title' => Yii::t('yii', 'update'),
-                                        'onclick' => "$.app.modal.ajax(
-                                            '{$url}', 'GET', '#simple-modal'
-                                        )"
-                                    ]);
+                                'options' => [
+                                    'style' => 'width: 10%'
+                                ]
+                            ],
+                            [
+                                'attribute' => 'name', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\News $model */
+                                    return $model->name;
                                 }
                             ],
-                            'options' => [
-                                'style' => 'width: 10%'
-                            ]
+                            ['class' => 'yii\grid\ActionColumn',
+                                'template'=>'{update}{delete}',
+                                'buttons'=>[
+                                    'delete' => function ($url) {
+                                        return Html::a(' <span class="glyphicon glyphicon-trash"></span>', $url, [
+                                            'title' => Yii::t('yii', 'delete'),
+                                        ]);
+                                    },
+                                    'update' => function ($url) {
+                                        return Html::a(' <span class="glyphicon glyphicon-pencil"></span>', '#', [
+                                            'title' => Yii::t('yii', 'update'),
+                                            'onclick' => "
+                                                $.app.modal.ajax('{$url}')
+                                            "
+                                        ]);
+                                    }
+                                ],
+                                'options' => [
+                                    'style' => 'width: 10%'
+                                ]
+                            ],
                         ],
-                    ],
-                    'tableOptions' => [
-                        'class' => 'table table-striped'
-                    ]
-                ]); ?>
+                        'tableOptions' => [
+                            'class' => 'table table-striped'
+                        ]
+                    ]); ?>
+                <?php Pjax::end(); ?>
             </div>
         </div>
     </div>

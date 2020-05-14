@@ -33,7 +33,7 @@ class m200513_104028_create_news_table extends Migration
             'FK_NEWS_ID_TO_NEWS_CATEGORY_ID',
             self::TABLE_NAME, 'category',
             NewsCategory::tableName(), 'id',
-            'CASCADE',
+            'SET NULL',
             'CASCADE'
         );
     }
