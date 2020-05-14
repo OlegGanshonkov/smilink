@@ -1,3 +1,13 @@
+<?php
+use yii\helpers\Html;
+use yii\widgets\Menu;
+?>
+<?php
+    list($controller, $action) = [
+        Yii::$app->controller->id,
+        Yii::$app->controller->action->id
+    ];
+?>
 <nav id="mainnav-container">
     <div id="mainnav">
         <div id="mainnav-menu-wrap">
@@ -10,53 +20,108 @@
                             </a>
                         </div>
                     </div>
-                    <ul id="mainnav-menu" class="list-group">
-                        <li class="list-header first">
-                            Меню
-                        </li>
-                        <li>
-                            <a href="/panel/news/index">
-                                <i class="demo-pli-home"></i>
-                                <span class="menu-title">Новости</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/panel/company/index">
-                                <i class="demo-pli-home"></i>
-                                <span class="menu-title">Компании</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/panel/stats/index">
-                                <i class="demo-pli-home"></i>
-                                <span class="menu-title">Статистика</span>
-                            </a>
-                        </li>
-                    </ul>
-                    <ul id="mainnav-menu" class="list-group">
-                        <li class="list-header first">
-                            Система
-                        </li>
-                        <li>
-                            <a href="/panel/default/index">
-                                <i class="demo-pli-home"></i>
-                                <span class="menu-title">Пользователи</span></a>
-                        </li>
-                    </ul>
+                    <?php
+                        $items = [
+                            [
+                                'label' => 'Меню',
+                                'options' => [
+                                    'class' => 'list-header',
+                                ],
+                            ],
+                            [
+                                'label' => Html::tag('span', 'Новости', ['class' => 'menu-title']) .
+                                    Html::tag('i', '', ['class' => 'arrow']),
+                                'url' => '',
+                                'items' => [
+                                    [
+                                        'label' => 'Обзор',
+                                        'url' => ['news/index'],
+                                    ],
+                                    [
+                                        'label' => 'Категории новостей',
+                                        'url' => ['news-category/index'],
+                                    ]
+                                ],
+                            ],
+                            [
+                                'label' =>
+                                    Html::tag('span', 'Компании', ['class' => 'menu-title']),
+                                'url' => ['company/index'],
+                            ],
+                            [
+                                'label' =>
+                                    Html::tag('span', 'Статистика', ['class' => 'menu-title']),
+                                'url' => ['stats/index'],
+                            ],
+                        ];
+
+                        echo Menu::widget([
+                            'items' => $items,
+                            'options' => [
+                                'id' => 'mainnav-menu',
+                                'class' => 'list-group',
+                            ],
+                            'submenuTemplate' => "\n<ul class=\"collapse\">\n{items}\n</ul>\n",
+                            'activateParents' => true,
+                            'activeCssClass' => 'active-sub active',
+                            'encodeLabels' => false,
+                        ])
+                    ?>
+                    <?php
+                        $items = [
+                            [
+                                'label' => 'Система',
+                                'options' => [
+                                    'class' => 'list-header',
+                                ],
+                            ],
+                            [
+                                'label' =>
+                                    Html::tag('span', 'Пользователи', ['class' => 'menu-title']),
+                                'url' => ['default/index'],
+                            ]
+                        ];
+
+                        echo Menu::widget([
+                            'items' => $items,
+                            'options' => [
+                                'id' => 'mainnav-menu',
+                                'class' => 'list-group',
+                            ],
+                            'submenuTemplate' => "\n<ul class=\"collapse\">\n{items}\n</ul>\n",
+                            'activateParents' => true,
+                            'activeCssClass' => 'active-sub active',
+                            'encodeLabels' => false,
+                        ])
+                    ?>
                     <?php if (YII_ENV === 'dev'): ?>
-                        <ul id="mainnav-menu" class="list-group">
-                            <li class="list-header first">
-                                DEBUG
-                            </li>
-                            <li>
-                                <a href="/panel/log/index">
-                                    <i class="demo-pli-home"></i>
-                                    <span class="menu-title">
-                                        Системный лог
-                                    </span>
-                                </a>
-                            </li>
-                        </ul>
+                        <?php
+                            $items = [
+                                [
+                                    'label' => 'DEBUG',
+                                    'options' => [
+                                        'class' => 'list-header',
+                                    ],
+                                ],
+                                [
+                                    'label' =>
+                                        Html::tag('span', 'Системный лог', ['class' => 'menu-title']),
+                                    'url' => ['log/index'],
+                                ]
+                            ];
+
+                            echo Menu::widget([
+                                'items' => $items,
+                                'options' => [
+                                    'id' => 'mainnav-menu',
+                                    'class' => 'list-group',
+                                ],
+                                'submenuTemplate' => "\n<ul class=\"collapse\">\n{items}\n</ul>\n",
+                                'activateParents' => true,
+                                'activeCssClass' => 'active-sub active',
+                                'encodeLabels' => false,
+                            ])
+                        ?>
                     <?php endif ?>
                 </div>
             </div>
