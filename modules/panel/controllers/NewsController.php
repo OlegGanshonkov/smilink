@@ -17,16 +17,23 @@ class NewsController extends BaseController
     public function actions()
     {
         return [
-            'search-news' => [
-                'class' => 'app\modules\common\actions\panel\news\SearchAction'
+            'create' => [
+                'class' => 'app\modules\common\actions\panel\news\CreateAction',
+                'popup' => true
             ],
-            'create-news' => [
-                'class' => 'app\modules\common\actions\panel\news\CreateAction'
+            'create-form' => [
+                'class' => 'app\modules\common\actions\panel\news\CreateAction',
+                'popup' => false
             ],
-            'update-news' => [
-                'class' => 'app\modules\common\actions\panel\news\UpdateAction'
+            'update' => [
+                'class' => 'app\modules\common\actions\panel\news\UpdateAction',
+                'popup' => true,
             ],
-            'delete-news' => [
+            'update-form' => [
+                'class' => 'app\modules\common\actions\panel\news\UpdateAction',
+                'popup' => false
+            ],
+            'delete' => [
                 'class' => 'app\modules\common\actions\panel\news\DeleteAction'
             ]
         ];

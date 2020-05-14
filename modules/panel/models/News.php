@@ -2,8 +2,10 @@
 
 namespace app\modules\panel\models;
 
+use Imagine\Image\ManipulatorInterface;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
+use yii\helpers\ArrayHelper;
 
 /**
  * News model
@@ -36,9 +38,41 @@ class News extends ActiveRecord
      */
     public function behaviors()
     {
-        return [
-            TimestampBehavior::className(),
-        ];
+        return ArrayHelper::merge(
+            parent::behaviors(),
+            [
+                'timestamp' => [
+                    'class' => TimestampBehavior::class,
+                ],
+                'image_upload' => [
+                    'class' => \mohorev\file\UploadImageBehavior::class,
+                    'attribute' => 'image',
+                    'path' => [self::class, 'buildImagePath'],
+                    'url' => [self::class, 'buildImageUrl'],
+                    'scenarios' => [
+                        self::SCENARIO_DEFAULT,
+                    ],
+                    'placeholder' => '@webroot/images/no-photo.png',
+                    'thumbs' => [
+                        'default' => [
+                            'width' => 1920,
+                            'quality' => 100,
+                        ],
+                        'small_preview' => [
+                            'width' => 60,
+                            'height' => 60,
+                            'quality' => 100,
+                            'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
+                        ],
+                        'thumb' => [
+                            'width' => 500,
+                            'quality' => 100,
+                            'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
+                        ],
+                    ],
+                ],
+            ]
+        );
     }
 
     /**
@@ -49,9 +83,7 @@ class News extends ActiveRecord
         return [
             [
                 [
-                    'status',
                     'name',
-                    'image',
                 ],
                 'required',
             ],
@@ -67,7 +99,47 @@ class News extends ActiveRecord
                     self::STATUS_ACTIVE, self::STATUS_INACTIVE
                 ]
             ],
+            [
+                'image',
+                'default',
+                'value' => null,
+            ],
+            [
+                'image',
+                'image',
+                'extensions' => ['png', 'jpg', 'gif', 'jpeg'],
+            ],
         ];
+    }
+
+    /**
+     * @param News|\yii\db\ActiveRecord $news
+     * @param string $basePath
+     *
+     * @return string
+     */
+    public static function buildImagePath(News $news, $basePath = '@webroot')
+    {
+        return implode('', [
+            $basePath, '/upload/news/images/', implode(
+                '/', array_slice(str_split(md5($news->id), 2), 0, 2)
+            )
+        ]);
+    }
+
+    /**
+     * @param News|\yii\db\ActiveRecord $news
+     * @param string $basePath
+     *
+     * @return string
+     */
+    public static function buildImageUrl(News $news, $basePath = '@web')
+    {
+        return implode('', [
+            $basePath, '/upload/news/images/', implode(
+                '/', array_slice(str_split(md5($news->id), 2), 0, 2)
+            )
+        ]);
     }
 
     /**

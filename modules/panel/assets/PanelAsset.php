@@ -13,14 +13,16 @@ class PanelAsset extends AssetBundle
 
     public $css = [
         'css/main.css',
+        'css/custom.css',
         'css/form.css'
     ];
     public $js = [
-        //...
+        'js/main.js'
     ];
     public $depends = [
         'yii\web\YiiAsset',
-        'yii\bootstrap\BootstrapAsset',
+        'yii\bootstrap\BootstrapPluginAsset',
+        'app\assets\VueJsAsset',
     ];
 
     public $publishOptions = [

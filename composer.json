@@ -18,8 +18,10 @@
         "yiisoft/yii2": "~2.0.35",
         "yiisoft/yii2-bootstrap": "~2.0.10",
         "yiisoft/yii2-swiftmailer": "~2.0.0 || ~2.1.2",
+        "yiisoft/yii2-imagine": "~2.1.0",
         "yii2mod/yii2-rbac": "*",
-        "bower-asset/vue": "~2.6.11"
+        "bower-asset/vue": "~2.6.11",
+        "maxodrom/yii2-upload-behavior": "dev-master"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.1.13",

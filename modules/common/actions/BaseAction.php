@@ -18,17 +18,11 @@ abstract class BaseAction extends Action
     protected $currentUser;
 
     /**
-     * @var yii\web\Controller
-     */
-    public $controller;
-
-    /**
      * @inheritdoc
      */
     public function init()
     {
         $this->currentUser = Yii::$app->user->identity;
-        $this->controller = Yii::$app->controller;
 
         parent::init();
     }

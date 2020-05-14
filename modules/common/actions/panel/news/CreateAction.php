@@ -1,0 +1,61 @@
+<?php
+
+namespace app\modules\common\actions\panel\news;
+
+use app\modules\panel\models\News;
+use yii;
+use yii\db\Transaction;
+use app\modules\common\actions\BaseAction;
+
+/**
+ * Class CreateAction
+ *
+ * @package app\modules\common\actions\panel\news
+ */
+class CreateAction extends BaseAction
+{
+    /**
+     * @var integer
+     */
+    public $popup;
+
+    /**
+     * @param bool $success
+     * @return string
+     * @throws \Exception
+     */
+    public function run($success = false)
+    {
+        $trx = Yii::$app->getDb()->beginTransaction(Transaction::SERIALIZABLE);
+
+        $model = new News();
+
+        try {
+            if ($model->load(Yii::$app->request->post())) {
+                if ($model->validate()) {
+                    if ($model->save()) {
+                        $model = new News();
+                        $success = true;
+                    } else {
+                        throw new \Exception('News not saved', 500);
+                    }
+                }
+            }
+            if ($success) {
+                $trx->commit();
+            }
+            if ($this->popup) {
+                return $this->controller->renderAjax('popups/create-form', compact(
+                    'model', 'success', 'id'
+                ));
+            } else {
+                return $this->controller->renderAjax('create', compact(
+                    'model', 'success', 'id'
+                ));
+            }
+        } catch (\Exception $exception) {
+            $trx->rollBack();
+            throw new \Exception($exception->getMessage());
+        }
+    }
+}
