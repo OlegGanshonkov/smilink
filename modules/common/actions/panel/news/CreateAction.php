@@ -15,6 +15,11 @@ use app\modules\common\actions\BaseAction;
 class CreateAction extends BaseAction
 {
     /**
+     * @var string
+     */
+    public $title;
+
+    /**
      * @var integer
      */
     public $popup;
@@ -28,7 +33,9 @@ class CreateAction extends BaseAction
     {
         $trx = Yii::$app->getDb()->beginTransaction(Transaction::SERIALIZABLE);
 
-        $model = new News();
+        list($title, $model) = [
+            $this->title, new News()
+        ];
 
         try {
             if ($model->load(Yii::$app->request->post())) {
@@ -46,7 +53,7 @@ class CreateAction extends BaseAction
             }
             if ($this->popup) {
                 return $this->controller->renderAjax('popups/create-form', compact(
-                    'model', 'success', 'id'
+                    'model', 'success', 'id', 'title'
                 ));
             } else {
                 return $this->controller->renderAjax('create', compact(

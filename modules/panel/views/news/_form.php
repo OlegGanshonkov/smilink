@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
+use dosamigos\ckeditor\CKEditor;
 
 /* @var $this yii\web\View */
 /* @var $model \app\modules\panel\models\News */
@@ -47,6 +48,7 @@ HTML;
         <div class="group">
             <div class="row">
                 <div class="col-sm-12">
+                    <?= $form->field($model, 'image', compact('template'))->fileInput(); ?>
                     <?php if (!empty($model->image)): ?>
                         <div class="col-sm-offset-2 col-sm-10">
                             <div class="form-group">
@@ -60,18 +62,20 @@ HTML;
                             </div>
                         </div>
                     <?php endif; ?>
-                    <?= $form->field($model, 'image', compact('template'))->fileInput(); ?>
                 </div>
                 <div class="col-sm-12">
                     <?= $form->field($model, 'name', compact('template'))->textInput(); ?>
                 </div>
             </div>
             <div class="row">
-                <div class="col-sm-12">
-                    <?= $form->field($model, 'anons', compact('template'))->textarea(); ?>
-                </div>
-                <div class="col-sm-12">
-                    <?= $form->field($model, 'content', compact('template'))->textarea(); ?>
+                <div class="col-sm-12 anons-input">
+                    <?= $form->field($model, 'content', compact('template'))
+                            ->widget(CKEditor::className(), [
+                                'options' => ['rows' => 3],
+                                'preset' => 'basic'
+                            ]
+                        );
+                    ?>
                 </div>
             </div>
             <div class="row">
@@ -81,7 +85,7 @@ HTML;
                             '<div class="col-sm-2">{label}</div>
                                  <div class="col-sm-3">{input}</div>
                                  <span class="col-sm-offset-2 col-sm-3">{error}</span>'
-                    ])->dropDownList([]);
+                        ])->dropDownList([]);
                     ?>
                 </div>
             </div>

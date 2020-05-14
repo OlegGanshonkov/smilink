@@ -6,7 +6,9 @@
     padding: 10% 0;
     position: fixed;
 }
-
 .panel {
     margin-bottom: 0px !important;
+}
+.panel-body {
+    height: 100%;
 }

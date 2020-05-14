@@ -19,7 +19,8 @@ class NewsController extends BaseController
         return [
             'create' => [
                 'class' => 'app\modules\common\actions\panel\news\CreateAction',
-                'popup' => true
+                'popup' => true,
+                'title' => 'Создание новости'
             ],
             'create-form' => [
                 'class' => 'app\modules\common\actions\panel\news\CreateAction',
@@ -28,6 +29,7 @@ class NewsController extends BaseController
             'update' => [
                 'class' => 'app\modules\common\actions\panel\news\UpdateAction',
                 'popup' => true,
+                'title' => 'Обновление новости'
             ],
             'update-form' => [
                 'class' => 'app\modules\common\actions\panel\news\UpdateAction',

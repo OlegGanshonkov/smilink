@@ -15,6 +15,11 @@ use yii\db\Transaction;
 class UpdateAction extends BaseAction
 {
     /**
+     * @var string
+     */
+    public $title;
+
+    /**
      * @var integer
      */
     public $popup;
@@ -28,6 +33,10 @@ class UpdateAction extends BaseAction
     public function run($id, $success = false)
     {
         $trx = Yii::$app->getDb()->beginTransaction(Transaction::SERIALIZABLE);
+
+        list($title) = [
+            $this->title
+        ];
 
         try {
             if ($model = News::findOne($id)) {
@@ -46,7 +55,7 @@ class UpdateAction extends BaseAction
                 }
                 if ($this->popup) {
                     return $this->controller->renderAjax('popups/update-form', compact(
-                        'model', 'success', 'id'
+                        'model', 'success', 'id', 'title'
                     ));
                 } else {
                     return $this->controller->renderAjax('update', compact(

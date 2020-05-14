@@ -65,7 +65,7 @@ class News extends ActiveRecord
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
                         ],
                         'thumb' => [
-                            'width' => 500,
+                            'height' => 100,
                             'quality' => 100,
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
                         ],
@@ -109,6 +109,12 @@ class News extends ActiveRecord
                 'image',
                 'extensions' => ['png', 'jpg', 'gif', 'jpeg'],
             ],
+            [
+                [
+                    'content', 'anons'
+                ],
+                'safe'
+            ]
         ];
     }
 
@@ -152,6 +158,9 @@ class News extends ActiveRecord
             'name' => 'Наименование',
             'image' => 'Изображение',
             'status' => 'Статус',
+            'anons' => 'Описание',
+            'content' => 'Содержимое',
+            'category' => 'Категория',
         ];
     }
 

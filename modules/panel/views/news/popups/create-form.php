@@ -6,7 +6,7 @@
 <div class="panel panel-custom">
     <!--Panel heading-->
     <div class="panel-heading">
-        <h3 class="panel-title">Создание новости</h3>
+        <h3 class="panel-title"><?= $title ?></h3>
     </div>
     <!--Panel body-->
     <div class="panel-body">
