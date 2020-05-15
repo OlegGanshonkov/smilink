@@ -24,7 +24,7 @@ $this->title = 'My Yii Application';
 <div class="content">
     <div class="colum colum_left">
         <div class="cont_colum number_block">
-            <h2>Последние новости</h2>
+            <!--<h2>Последние новости</h2>
 
             <ul class="ul_left_colum number">
                 <li><a href="">Чем занялся в Москве изгнанный с российского ТВ Ковтун</a></li>
@@ -32,7 +32,15 @@ $this->title = 'My Yii Application';
                 <li><a href="">Чем занялся в Москве изгнанный с российского ТВ Ковтун</a></li>
                 <li><a href="">Чем занялся в Москве изгнанный с российского ТВ Ковтун</a></li>
                 <li><a href="">Чем занялся в Москве изгнанный с российского ТВ Ковтун</a></li>
-            </ul>
+            </ul>-->
+            <div id="unit_95618"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
+            <script type="text/javascript" charset="utf-8">
+                (function() {
+                    var sc = document.createElement('script'); sc.type = 'text/javascript'; sc.async = true;
+                    sc.src = '//smi2.ru/data/js/95618.js'; sc.charset = 'utf-8';
+                    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(sc, s);
+                }());
+            </script>
         </div>
 
         <div class="cont_colum">
@@ -86,7 +94,7 @@ $this->title = 'My Yii Application';
     <div class="colum colum_right">
 
         <div class="cont_colum">
-            <h2>самое читаемое</h2>
+            <!--<h2>самое читаемое</h2>
 
             <div class="colum_cont">
                 <ul class="ul_right_colum">
@@ -95,8 +103,15 @@ $this->title = 'My Yii Application';
                         maecenas accumsan lacus vel facilisis.
                     </li>
                 </ul>
-            </div>
-
+            </div>-->
+            <div id="unit_95621"><a href="http://mirtesen.ru/" >Новости МирТесен</a></div>
+            <script type="text/javascript" charset="utf-8">
+                (function() {
+                    var sc = document.createElement('script'); sc.type = 'text/javascript'; sc.async = true;
+                    sc.src = '//news.mirtesen.ru/data/js/95621.js'; sc.charset = 'utf-8';
+                    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(sc, s);
+                }());
+            </script>
         </div>
 
         <div class="cont_colum">
