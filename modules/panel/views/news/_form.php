@@ -8,6 +8,37 @@ use dosamigos\ckeditor\CKEditor;
 /* @var $model \app\modules\panel\models\News */
 /* @var $form yii\widgets\ActiveForm */
 ?>
+<?php $this->registerJs(<<<JS
+    new Vue({
+        el: '.user-form',
+        data: {
+            'name': '$model->name',
+            'cat' : '$model->category',
+            'url' : '$model->url',
+            'urlCat': '',
+        },
+        methods: {
+            'getCatUrl': function(id) {
+                $.get('/panel/news-category/get-category', {'id': id}).done((result) => {
+                    this.urlCat = result.url;
+                })
+            }
+        },
+        watch: {
+            'name': function(value) {
+                this.url = $.app.transliteration(value);
+            },
+            'cat': function(value) {
+                this.getCatUrl(value);
+            }
+        },
+        mounted: function() {
+          this.getCatUrl(this.cat);
+        }
+    });
+JS
+)
+?>
 <?php $template = <<<HTML
     <div class="col-sm-2">{label}</div>
     <div class="col-sm-10">{input}</div>
@@ -17,16 +48,11 @@ HTML;
 <div class="user-form">
     <?php $form = ActiveForm::begin(); ?>
         <?php if ($model->errors): ?>
-            <div class="col-sm-12 group">
-                <div class="alert alert-danger">
-                    <strong>Ошибка</strong>
-                    <br>
-                    <p>
-                        <?php echo Html::errorSummary($model) ?>
-                    </p>
-                </div>
-            </div>
-            <br>
+            <?php $this->registerJs("
+                window.parent.$.app.notify(
+                    'Ошибка!', 'danger', '". Html::errorSummary($model) ."'
+                );
+            ") ?>
         <?php endif; ?>
         <div class="group">
             <div class="row">
@@ -47,7 +73,11 @@ HTML;
                     <?php endif; ?>
                 </div>
                 <div class="col-sm-12">
-                    <?= $form->field($model, 'name', compact('template'))->textInput(); ?>
+                    <?= $form->field($model, 'name', compact('template'))
+                        ->textInput([
+                            'v-model' => 'name',
+                        ]);
+                    ?>
                 </div>
             </div>
             <div class="row">
@@ -59,12 +89,31 @@ HTML;
                         ]);
                     ?>
                 </div>
-            </div>
-            <div class="row">
+                <div class="col-sm-12">
+                    <?= $form->field($model, 'url', [
+                            'template' => '
+                                <div class="col-sm-2">{label}</div>
+                                <div class="col-sm-3">
+                                    <input v-model="urlCat" disabled="disabled" type="text" class="form-control">
+                                </div>
+                                <div class="col-sm-1">
+                                    <input name="News[urlCategory]" value="/" disabled="disabled"
+                                     type="text" class="form-control text-center">
+                                </div>
+                                <div class="col-sm-6">{input}</div>
+                                <span class="col-sm-offset-6 col-sm-6">{error}</span>
+                            '
+                            ])->textInput([
+                                'v-model' => 'url'
+                            ]
+                        );
+                    ?>
+                </div>
                 <div class="col-sm-12">
                     <?= $form->field($model, 'category', ['template' => $template])
                         ->dropDownList($category, [
                             'prompt' => 'Выберите категорию...',
+                            'v-model' => 'cat'
                         ]);
                     ?>
                 </div>

@@ -15,6 +15,8 @@ use yii\helpers\ArrayHelper;
  * @property string $name
  * @property string $teaser
  * @property string $image
+ * @property integer $category
+ * @property string $url
  * @property integer $created_at
  * @property integer $updated_at
  *
@@ -85,6 +87,7 @@ class News extends ActiveRecord
                 [
                     'name',
                     'category',
+                    'url'
                 ],
                 'required',
             ],
@@ -115,6 +118,10 @@ class News extends ActiveRecord
                 'image',
                 'image',
                 'extensions' => ['png', 'jpg', 'gif', 'jpeg'],
+            ],
+            [
+                'url',
+                'unique'
             ],
             [
                 [
@@ -168,7 +175,17 @@ class News extends ActiveRecord
             'anons' => 'Описание',
             'content' => 'Содержимое',
             'category' => 'Категория',
+            'url' => 'URL новости',
         ];
+    }
+
+    /**
+     * {@inheritdoc}
+     * @return NewsQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new NewsQuery(get_called_class());
     }
 
     /**
@@ -185,9 +202,7 @@ class News extends ActiveRecord
     public function getCategories()
     {
         return $this->hasOne(
-            NewsCategory::class, [
-                'id' => 'category'
-            ]
+            NewsCategory::class, ['id' => 'category']
         );
     }
 }

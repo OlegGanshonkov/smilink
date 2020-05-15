@@ -4,13 +4,15 @@ namespace app\modules\panel\models;
 
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
 
 /**
  * NewsCategory model
  *
  * @property integer $id
  * @property integer $name
+ * @property integer $url
+ * @property integer $content
+ * @property integer $anons
  * @property integer $created_at
  * @property integer $updated_at
  */
@@ -43,11 +45,20 @@ class NewsCategory extends ActiveRecord
             [
                 [
                     'name',
+                    'url'
+
                 ],
                 'required',
             ],
             [
-                'content',
+                'url',
+                'unique'
+            ],
+            [
+                [
+                    'content',
+                    'anons',
+                ],
                 'safe'
             ]
         ];
@@ -62,7 +73,17 @@ class NewsCategory extends ActiveRecord
             'id' => 'ID',
             'name' => 'Наименование',
             'content' => 'Содержимое',
+            'url' => 'URL категории',
         ];
+    }
+
+    /**
+     * {@inheritdoc}
+     * @return NewsCategoryQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new NewsCategoryQuery(get_called_class());
     }
 
     /**

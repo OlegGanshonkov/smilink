@@ -37,6 +37,9 @@ class NewsCategoryController extends BaseController
             ],
             'delete' => [
                 'class' => 'app\modules\common\actions\panel\newsCategory\DeleteAction'
+            ],
+            'get-category' => [
+                'class' => 'app\modules\common\actions\panel\newsCategory\GetCategoryAction'
             ]
         ];
     }

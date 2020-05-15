@@ -1,10 +1,7 @@
 <?php
-
 /** @var \yii\web\View $this */
-
-\app\modules\panel\assets\PanelAsset::register($this);
-
 ?>
+<?php \app\modules\panel\assets\PanelAsset::register($this); ?>
 <?php if ($success): ?>
     <?php
         $this->registerJs("

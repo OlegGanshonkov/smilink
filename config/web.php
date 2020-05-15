@@ -57,6 +57,9 @@ $config = [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                [
+                    'class' => 'app\components\NewsUrlRule',
+                ],
             ],
         ],
         'db' => $db,

@@ -26,4 +26,15 @@ class NewsCategoryQuery extends \yii\db\ActiveQuery
     {
         return parent::one($db);
     }
+
+    /**
+     * {@inheritdoc}
+     * @return News|array|null
+     */
+    public function byUrl($url)
+    {
+        return parent::andWhere([
+            'url' => $url,
+        ]);
+    }
 }

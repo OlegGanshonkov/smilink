@@ -9,7 +9,7 @@
         $this->registerJs("
             $(document).ready(function() {
                 window.parent.$.app.notify(
-                    'Успех!', 'success', 'Категория успешно создана!'
+                    'Успех!', 'success', 'Категория успешно обновлена!'
                 );
                 window.parent.$('#simple-modal').modal('hide');
             });
