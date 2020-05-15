@@ -39,7 +39,14 @@ $this->params['breadcrumbs'][] = $this->title;
                             },
                             'options' => [
                                 'style' => 'width: 10%'
-                            ]
+                            ],
+                            'contentOptions' => function ($model, $key, $index, $column) {
+                                return [
+                                    'style' => 'cursor: pointer;',
+                                    'onclick' => 'window.location.href="/panel/teaser/update?id=' . $model->id . '"',
+                                    'title' => 'Изменить тизер'
+                                    ,];
+                            },
                         ],
                         [
                             'attribute' => 'status', 'format' => 'raw',
@@ -61,7 +68,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             'attribute' => 'image', 'format' => 'raw',
                             'value' => function ($model) {
                                 /** @var Teaser $model */
-                                return Html::img($model->image, ['width'=>150]);
+                                return Html::img($model->image, ['width' => 150]);
                             },
                         ],
                         [

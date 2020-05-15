@@ -35,8 +35,15 @@ $this->params['breadcrumbs'][] = $this->title;
                                 return $model->id;
                             },
                             'options' => [
-                                'style' => 'width: 10%'
-                            ]
+                                'style' => 'width: 10%;',
+                            ],
+                            'contentOptions' => function ($model, $key, $index, $column) {
+                                return [
+                                    'style' => 'cursor: pointer;',
+                                    'onclick' => 'window.location.href="/panel/company/update?id=' . $model->id . '"',
+                                    'title' => 'Изменить компанию'
+                                    ,];
+                            },
                         ],
                         [
                             'attribute' => 'category', 'format' => 'raw',
@@ -58,7 +65,8 @@ $this->params['breadcrumbs'][] = $this->title;
                             'attribute' => 'name', 'format' => 'raw',
                             'value' => function ($model) {
                                 /** @var Company $model */
-                                return Html::a($model->name, Url::to(['/panel/teaser', 'company' => $model->id]), []); ;
+                                return Html::a($model->name, Url::to(['/panel/teaser', 'company' => $model->id]),
+                                    ['class' => 'btn btn-primary']);
                             },
                         ],
                         [
@@ -101,18 +109,20 @@ $this->params['breadcrumbs'][] = $this->title;
                             'template' => '{update}{delete}',
                             'buttons' => [
                                 'delete' => function ($url) {
-                                    return Html::a(' <span class="glyphicon glyphicon-trash"></span>', $url, [
-                                        'title' => Yii::t('yii', 'delete'),
-                                        'data' => [
-                                            'confirm' => 'Вы уверены что хотите удалить компанию?',
-                                            'method' => 'post',
-                                        ],
-                                    ]);
+                                    return Html::a(' <span class="glyphicon glyphicon-trash"></span>', $url,
+                                        [
+                                            'title' => Yii::t('yii', 'delete'),
+                                            'data' => [
+                                                'confirm' => 'Вы уверены что хотите удалить компанию?',
+                                                'method' => 'post',
+                                            ],
+                                        ]);
                                 },
                                 'update' => function ($url) {
-                                    return Html::a(' <span class="glyphicon glyphicon-pencil"></span>', $url, [
-                                        'title' => Yii::t('yii', 'delete'),
-                                    ]);
+                                    return Html::a(' <span class="glyphicon glyphicon-pencil"></span>', $url,
+                                        [
+                                            'title' => Yii::t('yii', 'delete'),
+                                        ]);
                                 }
                             ]
                         ],

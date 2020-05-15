@@ -21,7 +21,7 @@ use yii\helpers\Url;
     ]);
     ?>
     <?= $form->field($model, 'name')->textInput(); ?>
-    <?= Html::submitButton($model->isNewRecord ? 'Создать' : "Обновить", ['class' => '']); ?>
+    <?= Html::submitButton("Сохранить", ['class' => 'btn btn-success']); ?>
     <?php ActiveForm::end(); ?>
 
 </div>

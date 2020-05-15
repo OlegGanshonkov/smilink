@@ -24,16 +24,7 @@ use developit\jcrop\Jcrop;
         ]);
         ?>
         <?= $form->field($model, 'company')->hiddenInput(['value' => $company])->label(false); ?>
-        <div class="clearfix">
-            <div style="float: left;">
-                <?= $form->field($model, 'category')->dropDownList(TeaserCategory::getList(), [
-                    'prompt' => 'Выберите категорию...',
-                ]); ?>
-            </div>
-            <div style="float: left;">
-                <?= Html::a('[Добавить категорию]', ["/panel/teaser-category"]); ?>
-            </div>
-        </div>
+        <?= $form->field($model, 'status')->hiddenInput(['value' => $model->status])->label(false); ?>
 
         <div style="">
             <?= $form->field($model, 'image')->widget(Jcrop::class, [
@@ -45,10 +36,18 @@ use developit\jcrop\Jcrop;
             ]) ?>
         </div>
         <?= $form->field($model, 'name')->textInput(); ?>
-        <?= $form->field($model, 'status')->dropDownList(Teaser::STATUSES, [
-            'prompt' => 'Выберите статус...',
-        ]); ?>
-        <?= Html::submitButton($model->isNewRecord ? 'Создать' : "Обновить", ['class' => '']); ?>
+        <?= $form->field($model, 'url')->textInput(); ?>
+        <div class="clearfix">
+            <div style="float: left;">
+                <?= $form->field($model, 'category')->dropDownList(TeaserCategory::getList(), [
+                    'prompt' => 'Выберите категорию...',
+                ]); ?>
+            </div>
+            <div style="float: left;">
+                <?= Html::a('[Добавить категорию]', ["/panel/teaser-category"]); ?>
+            </div>
+        </div>
+        <?= Html::submitButton("Сохранить", ['class' => 'btn btn-success']); ?>
         <?php ActiveForm::end(); ?>
 
     </div>

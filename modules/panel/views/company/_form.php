@@ -35,7 +35,7 @@ use yii\helpers\Url;
     <?= $form->field($model, 'status')->dropDownList(Company::STATUSES, [
         'prompt' => 'Выберите статус...',
     ]); ?>
-    <?= Html::submitButton($model->isNewRecord ? 'Создать' : "Обновить", ['class' => '']); ?>
+    <?= Html::submitButton( "Сохрантиь", ['class' => 'btn btn-success']); ?>
     <?php ActiveForm::end(); ?>
 
 </div>
