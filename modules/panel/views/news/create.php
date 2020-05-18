@@ -20,7 +20,7 @@
     <div class="panel">
         <div class="panel-body">
             <?php echo $this->render('_form', compact(
-                'model', 'category'
+                'model', 'category', 'company'
             )) ?>
         </div>
     </div>

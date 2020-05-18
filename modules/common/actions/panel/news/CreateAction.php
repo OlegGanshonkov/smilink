@@ -4,6 +4,7 @@ namespace app\modules\common\actions\panel\news;
 
 use app\modules\panel\models\News;
 use app\modules\panel\models\NewsCategory;
+use app\modules\panel\models\NewsCompany;
 use yii;
 use yii\db\Transaction;
 use app\modules\common\actions\BaseAction;
@@ -35,14 +36,11 @@ class CreateAction extends BaseAction
     {
         $trx = Yii::$app->getDb()->beginTransaction(Transaction::SERIALIZABLE);
 
-        list($title, $model, $category) = [
-            $this->title, new News(), ArrayHelper::map(
-                NewsCategory::find()
-                    ->asArray()
-                    ->all(),
-                'id',
-                'name'
-            )
+        list($title, $model, $category, $company) = [
+            $this->title,
+            new News(),
+            ArrayHelper::map(NewsCategory::find()->asArray()->all(), 'id', 'name'),
+            ArrayHelper::map(NewsCompany::find()->asArray()->all(), 'id', 'name')
         ];
 
         try {
@@ -61,11 +59,11 @@ class CreateAction extends BaseAction
             }
             if ($this->popup) {
                 return $this->controller->renderAjax('popups/create-form', compact(
-                    'model', 'success', 'id', 'title', 'category'
+                    'model', 'success', 'id', 'title'
                 ));
             } else {
                 return $this->controller->renderAjax('create', compact(
-                    'model', 'success', 'id', 'category'
+                    'model', 'success', 'id', 'category', 'company'
                 ));
             }
         } catch (\Exception $exception) {

@@ -3,6 +3,7 @@
 namespace app\modules\panel\controllers;
 
 use app\modules\panel\models\NewsCategory;
+use app\modules\panel\models\NewsCompany;
 use app\modules\panel\models\NewsSearch;
 use yii;
 

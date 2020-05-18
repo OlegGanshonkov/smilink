@@ -117,6 +117,13 @@ HTML;
                         ]);
                     ?>
                 </div>
+                <div class="col-sm-12">
+                    <?= $form->field($model, 'company', ['template' => $template])
+                        ->dropDownList($company, [
+                            'prompt' => 'Выберите компанию...',
+                        ]);
+                    ?>
+                </div>
             </div>
         </div>
     <?php ActiveForm::end(); ?>

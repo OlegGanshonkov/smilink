@@ -3,6 +3,7 @@
 namespace app\modules\common\actions\panel\news;
 
 use app\modules\panel\models\NewsCategory;
+use app\modules\panel\models\NewsCompany;
 use yii;
 use app\modules\common\actions\BaseAction;
 use app\modules\panel\models\News;
@@ -36,14 +37,10 @@ class UpdateAction extends BaseAction
     {
         $trx = Yii::$app->getDb()->beginTransaction(Transaction::SERIALIZABLE);
 
-        list($title, $category) = [
-            $this->title, ArrayHelper::map(
-                NewsCategory::find()
-                    ->asArray()
-                    ->all(),
-                'id',
-                'name'
-            )
+        list($title, $category, $company) = [
+            $this->title,
+            ArrayHelper::map(NewsCategory::find()->asArray()->all(),'id','name'),
+            ArrayHelper::map(NewsCompany::find()->asArray()->all(),'id','name')
         ];
 
         try {
@@ -66,7 +63,7 @@ class UpdateAction extends BaseAction
                     ));
                 } else {
                     return $this->controller->renderAjax('update', compact(
-                        'model', 'success', 'id', 'category'
+                        'model', 'success', 'id', 'category', 'company'
                     ));
                 }
             } else {

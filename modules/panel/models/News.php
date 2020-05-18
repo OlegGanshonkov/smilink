@@ -125,7 +125,7 @@ class News extends ActiveRecord
             ],
             [
                 [
-                    'content', 'anons'
+                    'content', 'anons', 'company'
                 ],
                 'safe'
             ]
@@ -175,6 +175,7 @@ class News extends ActiveRecord
             'anons' => 'Описание',
             'content' => 'Содержимое',
             'category' => 'Категория',
+            'company' => 'Компания',
             'url' => 'URL новости',
         ];
     }
