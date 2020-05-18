@@ -40,6 +40,10 @@ use yii\widgets\Menu;
                                     [
                                         'label' => 'Категории новостей',
                                         'url' => ['news-category/index'],
+                                    ],
+                                    [
+                                        'label' => 'Компании',
+                                        'url' => ['news-company/index'],
                                     ]
                                 ],
                             ],
