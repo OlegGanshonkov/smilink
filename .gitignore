@@ -36,6 +36,7 @@ tests/_support/_generated
 
 config/db.php
 /deploy
+/web/deploy.txt
 /web/uploads/*
 /web/upload/*
 /node_modules/*

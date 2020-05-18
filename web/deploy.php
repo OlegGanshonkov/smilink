@@ -1,5 +1,5 @@
 <?php
-
-shell_exec('sudo -u root /var/www/smilist.ru/deploy');
+$file = __DIR__ . '/deploy.txt';
+@file_put_contents($file, 'master');
 echo ".";
 
