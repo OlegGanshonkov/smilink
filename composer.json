@@ -23,7 +23,8 @@
         "bower-asset/vue": "~2.6.11",
         "maxodrom/yii2-upload-behavior": "dev-master",
         "2amigos/yii2-ckeditor-widget" : "~2.1",
-        "developit/yii2-jcrop": "*"
+        "developit/yii2-jcrop": "*",
+        "zelenin/yii2-rss": "~0.1"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.1.13",

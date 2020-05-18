@@ -208,6 +208,16 @@ class News extends ActiveRecord
     }
 
     /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompanies()
+    {
+        return $this->hasMany(
+            NewsCompany::class, ['id' => 'company']
+        );
+    }
+
+    /**
      * @return array
      */
     public function fields()
