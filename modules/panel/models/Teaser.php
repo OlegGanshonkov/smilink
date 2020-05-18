@@ -34,7 +34,12 @@ class Teaser extends \yii\db\ActiveRecord
         self::STATUS_QUEUE_TEST => 'В очереди на тест',
         self::STATUS_ARCHIVE => 'Архив'
     ];
-    
+
+    /**
+     * @var int
+     */
+    public $blockType;
+
     /**
      * {@inheritdoc}
      */
