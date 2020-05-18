@@ -33,7 +33,7 @@ FrontAsset::register($this);
         });
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/62749318" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-    <!-- /Yandex.Metrika counter -->
+    <!-- /Yandex.Metrika counter . -->
 </head>
 <body>
 <?php $this->beginBody() ?>
