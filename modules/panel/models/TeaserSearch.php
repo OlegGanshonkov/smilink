@@ -17,7 +17,7 @@ class TeaserSearch extends Teaser
     {
         return [
             [['id', 'status', 'category', 'company', 'created_at', 'updated_at'], 'integer'],
-            [['name', ''], 'safe'],
+            [['name',], 'safe'],
         ];
     }
 
