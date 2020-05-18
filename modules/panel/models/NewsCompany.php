@@ -51,7 +51,7 @@ class NewsCompany extends ActiveRecord
         return [
             [
                 [
-                    'name',
+                    'name', 'rss'
                 ],
                 'required',
             ],
@@ -79,6 +79,7 @@ class NewsCompany extends ActiveRecord
             'id' => 'ID',
             'name' => 'Наименование',
             'status' => 'Статус',
+            'rss' => 'Имя rss ленты',
         ];
     }
 

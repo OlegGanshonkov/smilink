@@ -13,7 +13,7 @@ use \yii\helpers\Url;
     </div>
     <!--Panel body-->
     <div class="panel-body">
-        <iframe name="form" width="100%" height="100px" src="<?php echo $url ?>" frameborder="0"></iframe>
+        <iframe name="form" width="100%" height="170px" src="<?php echo $url ?>" frameborder="0"></iframe>
     </div>
     <div class="modal-footer">
         <button data-dismiss="modal" class="btn btn-danger" type="button">Закрыть</button>

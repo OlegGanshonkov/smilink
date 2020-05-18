@@ -28,6 +28,9 @@ HTML;
                 <div class="col-sm-12">
                     <?= $form->field($model, 'name', compact('template'))->textInput(); ?>
                 </div>
+                <div class="col-sm-12">
+                    <?= $form->field($model, 'rss', compact('template'))->textInput(); ?>
+                </div>
             </div>
         </div>
     <?php ActiveForm::end(); ?>

@@ -10,7 +10,7 @@
     </div>
     <!--Panel body-->
     <div class="panel-body">
-        <iframe name="form" width="100%" height="100px" src="/panel/news-company/create-form" frameborder="0"></iframe>
+        <iframe name="form" width="100%" height="170px" src="/panel/news-company/create-form" frameborder="0"></iframe>
     </div>
     <div class="modal-footer">
         <button data-dismiss="modal" class="btn btn-danger" type="button">Закрыть</button>
