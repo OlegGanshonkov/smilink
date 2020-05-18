@@ -23,6 +23,8 @@
         <div class="content">
             <div class="colum colum_left">
                 <div class="cont_colum number_block">
+                    <h2>НОВОСТИ ПАРТНЕРОВ</h2>
+
                     <!--<h2>Последние новости</h2>
 
                     <ul class="ul_left_colum number">
@@ -36,7 +38,7 @@
                 </div>
 
                 <div class="cont_colum">
-                    <h2>Последние новости</h2>
+                    <teaser-block-left></teaser-block-left>
 
                     <div class="colum_cont">
                         <!-- Composite Start -->
@@ -70,6 +72,7 @@
                 <!-- Composite End -->
 
                 <div class="cont_colum">
+                    <teaser-block-center></teaser-block-center>
                     <h2>Читают сейчас</h2>
 
                     <div class="colum_cont">
@@ -123,13 +126,18 @@
 <script>
     import Vue from 'vue';
     import axios from 'axios';
+    import TeaserBlockLeft from './teasers/TeaserBlockLeft';
+    import TeaserBlockCenter from './teasers/TeaserBlockCenter';
+
+    Vue.component('TeaserBlockLeft', TeaserBlockLeft);
+    Vue.component('TeaserBlockCenter', TeaserBlockCenter);
 
     export default {
         name: "News",
         props: ['newsId'],
         data() {
             return {
-                news: []
+                news: [],
             }
         },
         methods: {},
@@ -142,33 +150,35 @@
             });
 
             // Подгрузка сторонних ресурсов
-            let scriptFirst = document.getElementById('M581767ScriptRootC899352');
-            let scriptFirstSource = document.createElement('script');
-            scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smilist.ru.899352.js');
-            scriptFirstSource.async = true;
-            scriptFirst.after(scriptFirstSource);
+            if (document.domain !== 'smilist.local') {
+                let scriptFirst = document.getElementById('M581767ScriptRootC899352');
+                let scriptFirstSource = document.createElement('script');
+                scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smilist.ru.899352.js');
+                scriptFirstSource.async = true;
+                scriptFirst.after(scriptFirstSource);
 
-            let scriptSecond = document.getElementById('M581767ScriptRootC899352');
-            let scriptSecondSource = document.createElement('script');
-            scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smilist.ru.899317.js');
-            scriptSecondSource.async = true;
-            scriptSecond.after(scriptSecondSource);
+                let scriptSecond = document.getElementById('M581767ScriptRootC899352');
+                let scriptSecondSource = document.createElement('script');
+                scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smilist.ru.899317.js');
+                scriptSecondSource.async = true;
+                scriptSecond.after(scriptSecondSource);
 
-            var sc = document.createElement('script');
-            sc.type = 'text/javascript';
-            sc.async = true;
-            sc.src = '//smi2.ru/data/js/95618.js';
-            sc.charset = 'utf-8';
-            var s = document.getElementsByTagName('script')[0];
-            s.parentNode.insertBefore(sc, s);
+                var sc = document.createElement('script');
+                sc.type = 'text/javascript';
+                sc.async = true;
+                sc.src = '//smi2.ru/data/js/95618.js';
+                sc.charset = 'utf-8';
+                var s = document.getElementsByTagName('script')[0];
+                s.parentNode.insertBefore(sc, s);
 
-            var sc2 = document.createElement('script');
-            sc2.type = 'text/javascript';
-            sc2.async = true;
-            sc2.src = '//news.mirtesen.ru/data/js/95621.js';
-            sc2.charset = 'utf-8';
-            var s2 = document.getElementsByTagName('script')[0];
-            s2.parentNode.insertBefore(sc2, s2);
+                var sc2 = document.createElement('script');
+                sc2.type = 'text/javascript';
+                sc2.async = true;
+                sc2.src = '//news.mirtesen.ru/data/js/95621.js';
+                sc2.charset = 'utf-8';
+                var s2 = document.getElementsByTagName('script')[0];
+                s2.parentNode.insertBefore(sc2, s2);
+            }
         }
     }
 </script>

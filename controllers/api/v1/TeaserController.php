@@ -20,11 +20,6 @@ class TeaserController extends BaseApiController
     public $modelClass = TeaserSearch::class;
 
     /**
-     * @var array
-     */
-    public $queryParams = [];
-
-    /**
      * @inheritdoc
      */
     public function actions()
@@ -59,7 +54,7 @@ class TeaserController extends BaseApiController
         $modelClass = $this->modelClass;
         /** @var TeaserSearch $model */
         $model = new $modelClass();
-        return $model->searchFront($this->queryParams);
+        return $model->searchFront(\Yii::$app->request->queryParams);
     }
 
 }

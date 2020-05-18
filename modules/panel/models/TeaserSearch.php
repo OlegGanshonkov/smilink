@@ -4,6 +4,7 @@ namespace app\modules\panel\models;
 
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 
 /**
  * TeaserSearch represents the model behind the search form of `app\modules\panel\models\Teaser`.
@@ -16,7 +17,7 @@ class TeaserSearch extends Teaser
     public function rules()
     {
         return [
-            [['id', 'status', 'category', 'company', 'created_at', 'updated_at'], 'integer'],
+            [['id', 'status', 'category', 'company', 'created_at', 'updated_at', 'blockType'], 'integer'],
             [['name',], 'safe'],
         ];
     }
@@ -82,9 +83,20 @@ class TeaserSearch extends Teaser
         $query = Teaser::find();
 
         // add conditions that should always apply here
+        $blockType = ArrayHelper::getValue($params, 'blockType');
+        switch ($blockType) {
+            case 1:
+                $query->orderBy(['teaser.id' => SORT_DESC]);
+                $query->limit(4);
+                break;
+            case 2:
+                $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->limit(3);
+        }
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => false,
         ]);
 
         $this->load($params);
