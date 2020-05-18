@@ -35,8 +35,13 @@ tests/_support/_generated
 /* configs */
 
 config/db.php
-
 /deploy
-
 /web/uploads/*
 /web/upload/*
+/node_modules/*
+
+/* vue */
+/web/js/app.js
+/web/js/app.js.LICENSE.txt
+/web/*.js
+

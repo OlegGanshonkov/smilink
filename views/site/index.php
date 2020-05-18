@@ -4,6 +4,10 @@
 
 $this->title = 'My Yii Application';
 ?>
+
+<div id="app"></div>
+
+<?php /*
 <div class="content_top">
     <div class="head">
         <ul class="top_ul ul_menu">
@@ -128,3 +132,4 @@ $this->title = 'My Yii Application';
         </div>
     </div>
 </div>
+*/ ?>

@@ -53,7 +53,7 @@ class Teaser extends \yii\db\ActiveRecord
             [['status', 'category', 'company', 'created_at', 'updated_at'], 'integer'],
             [['name'], 'string', 'max' => 120],
             [['image', 'url'], 'string', 'max' => 255],
-            [['status'], 'default', 'value'=> self::STATUS_OFF],
+            [['status'], 'default', 'value' => self::STATUS_OFF],
             [['company'], 'exist', 'skipOnError' => true, 'targetClass' => Company::class, 'targetAttribute' => ['company' => 'id']],
             [['category'], 'exist', 'skipOnError' => true, 'targetClass' => TeaserCategory::class, 'targetAttribute' => ['category' => 'id']],
         ];

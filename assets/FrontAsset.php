@@ -24,9 +24,10 @@ class FrontAsset extends AssetBundle
         'css/media.css',
     ];
     public $js = [
+        'js/app.js'
     ];
-    public $depends = [
-        'yii\web\YiiAsset',
-        'yii\bootstrap\BootstrapAsset',
+
+    public $publishOptions = [
+        'forceCopy' => true,
     ];
 }

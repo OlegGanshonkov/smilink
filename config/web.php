@@ -53,15 +53,7 @@ $config = [
                 'guest'
             ]
         ],
-        'urlManager' => [
-            'enablePrettyUrl' => true,
-            'showScriptName' => false,
-            'rules' => [
-                [
-                    'class' => 'app\components\NewsUrlRule',
-                ],
-            ],
-        ],
+        'urlManager' => require(__DIR__ . '/urlManager.php'),
         'db' => $db,
     ],
     'modules' => [

@@ -205,4 +205,25 @@ class News extends ActiveRecord
             NewsCategory::class, ['id' => 'category']
         );
     }
+
+    /**
+     * @return array
+     */
+    public function fields()
+    {
+        return [
+            'id' => function ($model) {
+                return $model->id;
+            },
+            'name' => function ($model) {
+                return $model->name;
+            },
+            'image' => function ($model) {
+                return $model->getThumbUploadUrl('image', 'small_preview');
+            },
+            'content' => function ($model) {
+                return $model->content;
+            },
+        ];
+    }
 }
