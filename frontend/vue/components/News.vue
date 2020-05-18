@@ -23,7 +23,6 @@
         <div class="content">
             <div class="colum colum_left">
                 <div class="cont_colum number_block">
-                    <h2>НОВОСТИ ПАРТНЕРОВ</h2>
 
                     <!--<h2>Последние новости</h2>
 
