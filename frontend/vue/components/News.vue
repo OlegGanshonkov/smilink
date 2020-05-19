@@ -104,8 +104,9 @@
                 </div>
 
                 <div class="cont_colum">
+                    <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                    <!--
                     <h2>самое читаемое</h2>
-
                     <div class="colum_cont">
                         <ul class="ul_right_colum">
                             <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
@@ -116,6 +117,7 @@
                             </li>
                         </ul>
                     </div>
+                    -->
                 </div>
             </div>
         </div>
@@ -177,6 +179,15 @@
                 sc2.charset = 'utf-8';
                 var s2 = document.getElementsByTagName('script')[0];
                 s2.parentNode.insertBefore(sc2, s2);
+
+
+                var sc3 = document.createElement('script');
+                sc3.type = 'text/javascript';
+                sc3.async = true;
+                sc3.src = '//smi2.ru/data/js/95619.js';
+                sc3.charset = 'utf-8';
+                var s3 = document.getElementsByTagName('script')[0];
+                s3.parentNode.insertBefore(sc3, s3);
             }
         }
     }
