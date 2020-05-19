@@ -104,10 +104,9 @@
                 </div>
 
                 <div class="cont_colum">
-                    <h2>самое читаемое</h2>
                     <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-
                     <!--
+                    <h2>самое читаемое</h2>
                     <div class="colum_cont">
                         <ul class="ul_right_colum">
                             <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
