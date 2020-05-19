@@ -139,6 +139,46 @@
             request.then(function (response) {
                 vm.news = response.data;
             })
+
+            // Подгрузка сторонних ресурсов
+            if (document.domain !== 'smilist.local') {
+                let scriptFirst = document.getElementById('M581767ScriptRootC899352');
+                let scriptFirstSource = document.createElement('script');
+                scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smilist.ru.899352.js');
+                scriptFirstSource.async = true;
+                scriptFirst.after(scriptFirstSource);
+
+                let scriptSecond = document.getElementById('M581767ScriptRootC899352');
+                let scriptSecondSource = document.createElement('script');
+                scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smilist.ru.899317.js');
+                scriptSecondSource.async = true;
+                scriptSecond.after(scriptSecondSource);
+
+                var sc = document.createElement('script');
+                sc.type = 'text/javascript';
+                sc.async = true;
+                sc.src = '//smi2.ru/data/js/95618.js';
+                sc.charset = 'utf-8';
+                var s = document.getElementsByTagName('script')[0];
+                s.parentNode.insertBefore(sc, s);
+
+                var sc2 = document.createElement('script');
+                sc2.type = 'text/javascript';
+                sc2.async = true;
+                sc2.src = '//news.mirtesen.ru/data/js/95621.js';
+                sc2.charset = 'utf-8';
+                var s2 = document.getElementsByTagName('script')[0];
+                s2.parentNode.insertBefore(sc2, s2);
+
+
+                var sc3 = document.createElement('script');
+                sc3.type = 'text/javascript';
+                sc3.async = true;
+                sc3.src = '//smi2.ru/data/js/95619.js';
+                sc3.charset = 'utf-8';
+                var s3 = document.getElementsByTagName('script')[0];
+                s3.parentNode.insertBefore(sc3, s3);
+            }
         }
     }
 </script>
