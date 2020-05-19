@@ -58,33 +58,18 @@
                      :style="news.image ? {'background-image':'url(' + news.image + ')'} : ''">
                     <router-link :to="'/fullnews/' + news.id">
                         <div class="text_img">
-                            <p class="text_img_p">Путин: Государство возьмет на себя выплаты зарплат струдникам малого и
-                                среднего
-                                бизнеса</p>
+                            <p class="text_img_p">{{ news.name }}</p>
                             <a href="" class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
                         </div>
                         <div class="mask"></div>
                     </router-link>
                 </div>
-                <!-- Composite Start -->
-                <div id="M581767ScriptRootC899317"></div>
-                <!-- Composite End -->
 
                 <div class="cont_colum">
+                    <!-- Composite Start -->
+                    <div id="M581767ScriptRootC899317"></div>
+                    <!-- Composite End -->
                     <teaser-block-center></teaser-block-center>
-                    <h2>Читают сейчас</h2>
-
-                    <div class="colum_cont">
-
-                        <ul class="ul_center_colum">
-                            <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-                                incididunt ut
-                                labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida. Risus commodo
-                                viverra
-                                maecenas accumsan lacus vel facilisis.
-                            </li>
-                        </ul>
-                    </div>
                 </div>
             </div>
             <div class="colum colum_right">
@@ -195,14 +180,14 @@
 
 <style scoped>
 
-    #news {
-        padding: 40px;
+    .center_img a {
+        text-decoration: none !important;
+        color: #fff !important;
     }
 
-    #news li {
-        border: 1px solid #ccc;
-        padding: 10px;
-        margin-bottom: 5px;
+    .center_img a:hover {
+        background-color: #35ae35;
     }
+
 
 </style>
