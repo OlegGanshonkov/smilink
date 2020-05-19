@@ -26,7 +26,6 @@
     "vue-template-compiler": "^2.6.11"
   },
   "dependencies": {
-    "@babel/polyfill": "^7.8.7",
     "axios": "^0.19.2",
     "bootstrap-vue": "^2.14.0",
     "core-js": "^3.6.5",
