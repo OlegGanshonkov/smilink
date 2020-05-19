@@ -3,7 +3,7 @@
 namespace app\modules\panel\controllers;
 
 use app\modules\panel\models\NewsCategory;
-use app\modules\panel\models\NewsCompany;
+use yii\helpers\ArrayHelper;
 use app\modules\panel\models\NewsSearch;
 use yii;
 
@@ -55,11 +55,12 @@ class NewsController extends BaseController
         $newsCategoryDataProvider = new yii\data\ActiveDataProvider([
             'query' => NewsCategory::find(),
         ]);
+        $category = ArrayHelper::map(
+            NewsCategory::find()->asArray()->all(), 'id', 'name'
+        );
 
-        return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-            'newsCategoryDataProvider' => $newsCategoryDataProvider,
-        ]);
+        return $this->render('index', compact(
+            'dataProvider', 'searchModel', 'category', 'newsCategoryDataProvider'
+        ));
     }
 }

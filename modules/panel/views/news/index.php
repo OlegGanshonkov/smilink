@@ -18,6 +18,10 @@ $this->title = Yii::t('app', 'Новости');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
+<?= $this->render('_search-news', compact(
+    'searchModel', 'category'
+)) ?>
+
 <div class="panel">
     <div class="panel-body">
         <div class="row">

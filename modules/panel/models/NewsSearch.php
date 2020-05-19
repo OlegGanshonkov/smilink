@@ -16,7 +16,7 @@ class NewsSearch extends News
     public function rules()
     {
         return [
-            [['id', 'created_at', 'updated_at', 'status'], 'integer'],
+            [['id', 'created_at', 'updated_at', 'status', 'category'], 'integer'],
             [
                 [
                     'name',
@@ -64,6 +64,7 @@ class NewsSearch extends News
         $query->andFilterWhere([
             'id' => $this->id,
             'status' => $this->status,
+            'category' => $this->category,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ]);
