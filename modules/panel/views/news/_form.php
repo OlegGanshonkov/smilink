@@ -110,7 +110,10 @@ HTML;
                     ?>
                 </div>
                 <div class="col-sm-12">
-                    <?= $form->field($model, 'category', ['template' => $template])
+                    <?= $form->field($model, 'source_url', compact('template'))->textInput(); ?>
+                </div>
+                <div class="col-sm-12">
+                    <?= $form->field($model, 'category', compact('template'))
                         ->dropDownList($category, [
                             'prompt' => 'Выберите категорию...',
                             'v-model' => 'cat'
@@ -118,7 +121,7 @@ HTML;
                     ?>
                 </div>
                 <div class="col-sm-12">
-                    <?= $form->field($model, 'company', ['template' => $template])
+                    <?= $form->field($model, 'company', compact('template'))
                         ->dropDownList($company, [
                             'prompt' => 'Выберите компанию...',
                         ]);

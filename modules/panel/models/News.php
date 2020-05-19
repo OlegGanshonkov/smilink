@@ -15,6 +15,8 @@ use yii\helpers\ArrayHelper;
  * @property string $name
  * @property string $teaser
  * @property string $image
+ * @property string $content
+ * @property string $source_url
  * @property integer $category
  * @property string $url
  * @property integer $created_at
@@ -125,7 +127,7 @@ class News extends ActiveRecord
             ],
             [
                 [
-                    'content', 'anons', 'company'
+                    'content', 'anons', 'company', 'source_url'
                 ],
                 'safe'
             ]
@@ -177,6 +179,7 @@ class News extends ActiveRecord
             'category' => 'Категория',
             'company' => 'Компания',
             'url' => 'URL новости',
+            'source_url' => 'URL источника',
         ];
     }
 
@@ -234,6 +237,9 @@ class News extends ActiveRecord
             },
             'content' => function ($model) {
                 return $model->content;
+            },
+            'source' => function ($model) {
+                return $model->source_url;
             },
         ];
     }
