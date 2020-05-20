@@ -3,7 +3,7 @@
         <h2>Последние новости</h2>
         <div id="teaserBlockCenter" class="row">
             <div class="teaser col-md-4" v-for="(item, index) in teasers">
-                <a :href="'//' + item.url" target="_blank">
+                <a :href="item.url" target="_blank">
                     <div class="image"><img :src="item.image"/></div>
                     <p>{{ item.name }}</p>
                 </a>
