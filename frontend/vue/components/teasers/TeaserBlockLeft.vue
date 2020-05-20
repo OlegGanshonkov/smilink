@@ -1,12 +1,12 @@
 <template>
     <div>
         <h2>Последние новости</h2>
-        <div id="teaserBlockLeft" >
+        <div id="teaserBlockLeft">
             <div class="teaser" v-for="(item, index) in teasers">
-                <router-link :to="item.url" class="">
+                <a :href="item.url" target="_blank">
                     <div class="image col-md-4"><img :src="item.image"/></div>
                     <p class="col-md-8">{{ item.name }}</p>
-                </router-link>
+                </a>
                 <div class="endItem"></div>
             </div>
         </div>
