@@ -47,3 +47,4 @@ config/config-manager-values.php
 /web/js/app.js.LICENSE.txt
 /web/*.js
 
+/web/js/tag.js
