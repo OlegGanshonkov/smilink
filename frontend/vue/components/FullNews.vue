@@ -8,7 +8,7 @@
                 </div>
 
                 <div class="cont_colum">
-                    <teaser-block-left></teaser-block-left>
+                    <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
 
                     <div class="colum_cont">
                         <!-- Composite Start -->
@@ -44,7 +44,7 @@
                     <div id="M581767ScriptRootC899317"></div>
                     <!-- Composite End -->
 
-                    <teaser-block-center></teaser-block-center>
+                    <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                 </div>
             </div>
             <div class="colum colum_right">
@@ -77,7 +77,8 @@
         props: ['newsId'],
         data() {
             return {
-                news: []
+                news: [],
+                teasers: [],
             }
         },
         methods: {},
@@ -88,6 +89,11 @@
             request.then(function (response) {
                 vm.news = response.data;
             })
+
+            let requestTeasers = axios.get('/api/v1/' + 'teaser');
+            requestTeasers.then(function (response) {
+                vm.teasers = response.data;
+            });
 
             // Подгрузка сторонних ресурсов
             if (document.domain !== 'smilist.local') {
