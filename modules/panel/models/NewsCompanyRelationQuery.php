@@ -1,6 +1,7 @@
 <?php
 
 namespace app\modules\panel\models;
+use yii\db\Query;
 
 /**
  * This is the ActiveQuery class for [[NewsCompanyRelation]].
@@ -25,5 +26,20 @@ class NewsCompanyRelationQuery extends \yii\db\ActiveQuery
     public function one($db = null)
     {
         return parent::one($db);
+    }
+
+    /**
+     * {@inheritdoc}
+     * @return NewsCompanyRelation|array|null
+     */
+    public function byRssCompany($rss)
+    {
+        return parent::joinWith([
+            'companies' => function(Query $query) use ($rss) {
+                return $query->andWhere(
+                    compact('rss')
+                );
+            }
+        ]);
     }
 }

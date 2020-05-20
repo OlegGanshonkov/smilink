@@ -2,7 +2,7 @@
 
 namespace app\controllers;
 
-use app\modules\panel\models\News;
+use app\modules\panel\models\NewsCompanyRelation;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\StringHelper;
@@ -41,7 +41,7 @@ class RssController extends Controller
     public function actionIndex($rss)
     {
         $dataProvider = new ActiveDataProvider([
-            'query' => News::find()->byRssCompany($rss)
+            'query' => NewsCompanyRelation::find()->byRssCompany($rss)
                 ->orderBy(['created_at' => SORT_DESC]),
             'pagination' => [
                 'pageSize' => self::PAGE_SIZE
@@ -64,36 +64,36 @@ class RssController extends Controller
                 ],
                 'items' => [
                     'title' => function ($model, $widget, \Zelenin\Feed $feed) {
-                        /** @var News $model */
+                        /** @var NewsCompanyRelation $model */
                         $feed->addItemEnclosure(
-                            Url::to($model->getThumbUploadUrl('image', 'default'), true),
-                            $this->getFileSize($model),
-                            $this->getFileExtension($model)
+                            Url::to($model->newsItem->getThumbUploadUrl('image', 'default'), true),
+                            $this->getFileSize($model->newsItem),
+                            $this->getFileExtension($model->newsItem)
                         );
-                        return $model->name;
+                        return $model->newsItem->name;
                     },
                     'yandex:full-text' => function ($model) {
-                        /** @var News $model */
-                        return StringHelper::truncateWords($model->content, true);
+                        /** @var NewsCompanyRelation $model */
+                        return StringHelper::truncateWords($model->newsItem->content, true);
                     },
                     'description' => function ($model) {
-                        /** @var News $model */
-                        return StringHelper::truncateWords($model->content, 50);
+                        /** @var NewsCompanyRelation $model */
+                        return StringHelper::truncateWords($model->newsItem->content, 50);
                     },
                     'link' => function ($model) {
-                        /** @var News $model */
-                        return Url::toRoute(["news/{$model->url}"], true);
+                        /** @var NewsCompanyRelation $model */
+                        return Url::toRoute(["news/{$model->newsItem->url}"], true);
                     },
                     'category' => function ($model) {
-                        /** @var News $model */
-                        if (isset($model->categories)) {
-                            return $model->categories->name;
+                        /** @var NewsCompanyRelation $model */
+                        if (isset($model->newsItem->categories)) {
+                            return $model->newsItem->categories->name;
                         }
                     },
                     'pubDate' => function ($model) {
-                        /** @var News $model */
+                        /** @var NewsCompanyRelation $model */
                         return \DateTime::createFromFormat(
-                            'Y-m-d H:i:s', date('Y-m-d H:i:s', $model->created_at)
+                            'Y-m-d H:i:s', date('Y-m-d H:i:s', $model->newsItem->created_at)
                         )->format(DATE_RSS);
                     },
                 ]
@@ -105,24 +105,28 @@ class RssController extends Controller
     }
 
     /**
-     * @param $model
+     * @param News $model
      * @return int
      */
     public function getFileSize($model)
     {
         return filesize(
-            implode('', [Yii::getAlias('@webroot'), $model->getThumbUploadUrl('image', 'default')])
+            implode('', [
+                Yii::getAlias('@webroot'), $model->getThumbUploadUrl('image', 'default')
+            ])
         );
     }
 
     /**
-     * @param $model
+     * @param News $model
      * @return mixed
      */
     public function getFileExtension($model)
     {
         return mime_content_type(
-            implode('', [Yii::getAlias('@webroot'), $model->getThumbUploadUrl('image', 'default')])
+            implode('', [
+                Yii::getAlias('@webroot'), $model->getThumbUploadUrl('image', 'default')
+            ])
         );
     }
 }

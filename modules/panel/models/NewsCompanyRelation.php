@@ -9,6 +9,9 @@ use yii\db\ActiveRecord;
  *
  * @property integer $id
  * @property integer $news
+ *
+ * @property NewsCompany $companies
+ * @property News $newsItem
  */
 class NewsCompanyRelation extends ActiveRecord
 {
@@ -65,6 +68,26 @@ class NewsCompanyRelation extends ActiveRecord
     public static function find()
     {
         return new NewsCompanyRelationQuery(get_called_class());
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompanies()
+    {
+        return $this->hasOne(
+            NewsCompany::class, ['id' => 'company']
+        );
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getNewsItem()
+    {
+        return $this->hasOne(
+            News::class, ['id' => 'news']
+        );
     }
 
     /**
