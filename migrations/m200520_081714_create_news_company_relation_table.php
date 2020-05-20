@@ -28,14 +28,14 @@ class m200520_081714_create_news_company_relation_table extends Migration
             'FK_NEWS_ID_TO_NEWS_COMPANY_RELATION',
             self::TABLE_NAME, 'news',
             News::tableName(), 'id',
-            'SET NULL',
+            'CASCADE',
             'CASCADE'
         );
         $this->addForeignKey(
             'FK_COMPANY_ID_TO_NEWS_COMPANY_RELATION',
             self::TABLE_NAME, 'company',
             NewsCompany::tableName(), 'id',
-            'SET NULL',
+            'CASCADE',
             'CASCADE'
         );
     }
