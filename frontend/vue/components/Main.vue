@@ -28,7 +28,7 @@
         mounted() {
             let vm = this;
 
-            let request = axios.get(this.$store.state.apiUrl + 'news', {
+            let request = axios.get('/api/v1/' + 'news', {
                 params: {
                     limit: 10
                 }

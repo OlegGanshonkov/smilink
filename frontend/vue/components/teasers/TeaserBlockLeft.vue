@@ -29,7 +29,7 @@
         mounted() {
             let vm = this;
 
-            let request = axios.get(this.$store.state.apiUrl + 'teaser', {
+            let request = axios.get('/api/v1/' + 'teaser', {
                 params: {
                     blockType: 1
                 },

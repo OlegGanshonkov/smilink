@@ -130,7 +130,7 @@
         mounted() {
             let vm = this;
 
-            let request = axios.get(this.$store.state.apiUrl + 'news/' + vm.newsId);
+            let request = axios.get('/api/v1/' + 'news/' + vm.newsId);
             request.then(function (response) {
                 vm.news = response.data;
             });
