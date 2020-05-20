@@ -6,8 +6,19 @@ $db = require __DIR__ . '/db.php';
 $config = [
     'id' => 'basic-console',
     'basePath' => dirname(__DIR__),
-    'bootstrap' => ['log'],
+    'bootstrap' => [
+        'log',
+        'queue'
+    ],
     'controllerNamespace' => 'app\commands',
+    'controllerMap' => [
+        'migrate' => [
+            'class' => 'yii\console\controllers\MigrateController',
+            'migrationNamespaces' => [
+                'yii\queue\db\migrations', // Yii2 Queue
+            ],
+        ],
+    ],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',
@@ -27,6 +38,14 @@ $config = [
         ],
         'authManager' => [
             'class' => 'yii\rbac\DbManager'
+        ],
+        'queue' => [
+            'class' => \yii\queue\db\Queue::class, // Драйвер
+            'db' => 'db', // Компонент подключения к БД или его конфиг
+            'tableName' => '{{%queue}}', // Имя таблицы
+            'channel' => 'default', // Выбранный для очереди канал
+            'mutex' => \yii\mutex\MysqlMutex::class, // Мьютекс для синхронизации запросов
+            'as log' => \yii\queue\LogBehavior::class,
         ],
         'db' => $db,
     ],
