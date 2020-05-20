@@ -3,6 +3,7 @@
 namespace app\controllers\api\v1;
 
 use app\controllers\api\BaseApiController;
+use app\modules\panel\models\News;
 use app\modules\panel\models\NewsSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
@@ -51,13 +52,14 @@ class NewsController extends BaseApiController
     protected function prepareData()
     {
         $modelClass = $this->modelClass;
-        /** @var NewsSearch $model */
+        /** @var NewsSearch $searchModel */
         $searchModel = new $modelClass();
-        $dataProvider =  $searchModel->search($this->queryParams);
-        return [
-            'models' => array_values($dataProvider->models),
-            'totalCount' => $dataProvider->getTotalCount()
-        ];
+        $result = [];
+        foreach (News::BLOCK_TYPES as $key => $blockType){
+            $searchModel->blockType = $key;
+            $result[$key] = $searchModel->searchFront();
+        }
+        return $result;
     }
 
 }

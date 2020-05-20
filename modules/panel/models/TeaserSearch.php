@@ -12,13 +12,23 @@ use yii\helpers\ArrayHelper;
 class TeaserSearch extends Teaser
 {
     /**
+     * @var int
+     */
+    public $blockType;
+
+    /**
+     * @var array
+     */
+    public $exclude;
+
+    /**
      * {@inheritdoc}
      */
     public function rules()
     {
         return [
             [['id', 'status', 'category', 'company', 'created_at', 'updated_at', 'blockType'], 'integer'],
-            [['name',], 'safe'],
+            [['name', 'exclude'], 'safe'],
         ];
     }
 
@@ -72,53 +82,26 @@ class TeaserSearch extends Teaser
     }
 
     /**
-     * Creates data provider instance with search query applied
      *
-     * @param array $params
-     *
-     * @return ActiveDataProvider
+     * @return array
      */
-    public function searchFront($params)
+    public function searchFront()
     {
         $query = Teaser::find();
 
-        // add conditions that should always apply here
-        $blockType = ArrayHelper::getValue($params, 'blockType');
-        switch ($blockType) {
-            case 1:
-                $query->orderBy(['teaser.id' => SORT_DESC]);
+        switch ($this->blockType) {
+            case Teaser::BLOCK_TYPE_LEFT:
+                $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->where(['not in', 'teaser.id', $this->exclude]);
                 $query->limit(4);
                 break;
-            case 2:
+            case Teaser::BLOCK_TYPE_CENTER:
                 $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->where(['not in', 'teaser.id', $this->exclude]);
                 $query->limit(3);
+                break;
         }
 
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'pagination' => false,
-        ]);
-
-        $this->load($params);
-
-        if (!$this->validate()) {
-            // uncomment the following line if you do not want to return any records when validation fails
-            // $query->where('0=1');
-            return $dataProvider;
-        }
-
-        // grid filtering conditions
-        $query->andFilterWhere([
-            'id' => $this->id,
-            'name' => $this->name,
-            'status' => $this->status,
-            'category' => $this->category,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
-        ]);
-
-        $query->andFilterWhere(['like', 'name', $this->name]);
-
-        return $dataProvider;
+        return $query->all();
     }
 }

@@ -19,25 +19,15 @@
 
     export default {
         name: "TeaserBlockLeft",
-        props: ['newsId'],
+        props: {
+            teasers: Array
+        },
         data() {
             return {
-                teasers: []
             }
         },
         methods: {},
         mounted() {
-            let vm = this;
-
-            let request = axios.get('/api/v1/' + 'teaser', {
-                params: {
-                    blockType: 1
-                },
-            });
-            request.then(function (response) {
-                vm.teasers = response.data;
-            });
-
         }
     }
 </script>

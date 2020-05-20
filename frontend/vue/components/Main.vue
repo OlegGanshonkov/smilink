@@ -1,20 +1,81 @@
 <template>
-    <div>
-        <router-view />
-        <ul id="main">
-            <li v-for="(item, index) in news">
-                <router-link :to="'/news/' + item.id">
+    <div id="page-2">
+        <layout-head></layout-head>
+        <div class="content">
+            <div :class="'item item_' + (index+1)" v-for="(item, index) in news[1]" @click="showNews(item.id)">
+                <div class="center_img"
+                     :style="item.fullImage ? {'background-image':'url(' + item.fullImage + ')'} : ''">
+                    <div class="text_img">
+                        <span class="titl_cat">{{ item.category }}</span>
+                        <p v-if="index === 0" class="text_img_p">
+                            <span>{{ item.name }}</span>
+                            <span class="data">{{ item.date }}</span>
+                        </p>
+                    </div>
+                </div>
+                <div v-if="index !== 0" class="title_item">
                     <h4>{{ item.name }}</h4>
-                    <div><img :src="item.image"/></div>
-                </router-link>
-            </li>
-        </ul>
+                    <span class="data">{{ item.date }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="colum colum_center">
+                <h2 class="title_colum_center">последние новости</h2>
+                <div class="item" v-for="(item, index) in news[2]" @click="showNews(item.id)">
+                    <div class="center_img"
+                         :style="item.fullImage ? {'background-image':'url(' + item.fullImage + ')'} : ''">
+                        <div class="text_img">
+                            <span class="titl_cat">{{ item.category }}</span>
+                        </div>
+                    </div>
+                    <div class="title_item">
+                        <h4>{{ item.name }}</h4>
+                        <span class="data">{{ item.date }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="colum colum_right">
+                <div class="cont_colum">
+                    <h2>самое читаемое</h2>
+                    <div class="colum_cont">
+                        <ul class="ul_right_colum">
+                            <li v-for="(item, index) in news[3]" @click="showNews(item.id)">
+                                <img :src="item.fullImage" alt="" class="li_right_img">
+                                <p class="text_li_r">
+                                    <span>{{ item.category }}</span>
+                                    {{ item.name }}
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content bottom_content">
+            <div :class="'item item_' + (index+1)" v-for="(item, index) in news[1]" @click="showNews(item.id)">
+                <div class="center_img"
+                     :style="item.fullImage ? {'background-image':'url(' + item.fullImage + ')'} : ''">
+                    <div class="text_img">
+                        <span class="titl_cat">{{ item.category }}</span>
+                    </div>
+                </div>
+                <div class="title_item">
+                    <h4>{{ item.name }}</h4>
+                    <span class="data">{{ item.date }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer"></div>
     </div>
 </template>
 
 <script>
     import Vue from 'vue';
     import axios from 'axios';
+    import LayoutHead from './LayoutHead';
+
+    Vue.component('LayoutHead', LayoutHead);
 
     export default {
         name: "Main",
@@ -24,32 +85,25 @@
             }
         },
         methods: {
+            showNews(newsId) {
+                this.$router.push({path: 'news/' + newsId, append: true})
+            },
         },
         mounted() {
             let vm = this;
 
-            let request = axios.get('/api/v1/' + 'news', {
-                params: {
-                    limit: 10
-                }
-            });
+            let request = axios.get('/api/v1/' + 'news');
             request.then(function (response) {
-                vm.news = response.data.models;
-            })
+                vm.news = response.data;
+            });
         }
     }
 </script>
 
 <style scoped>
 
-    #main {
-        padding: 40px;
-    }
-
-    #main li {
-        border: 1px solid #ccc;
-        padding: 10px;
-        margin-bottom: 5px;
+    .item, .ul_right_colum li {
+        cursor: pointer;
     }
 
 </style>

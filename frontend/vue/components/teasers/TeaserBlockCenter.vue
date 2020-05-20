@@ -20,25 +20,15 @@
 
     export default {
         name: "TeaserBlockCenter",
-        props: ['newsId'],
+        props: {
+            teasers: Array
+        },
         data() {
             return {
-                teasers: []
             }
         },
         methods: {},
         mounted() {
-            let vm = this;
-
-            let request = axios.get('/api/v1/' + 'teaser', {
-                params: {
-                    blockType: 2
-                },
-            });
-            request.then(function (response) {
-                vm.teasers = response.data;
-            });
-
         }
     }
 </script>
