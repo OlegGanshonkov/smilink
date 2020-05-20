@@ -26,7 +26,8 @@
         "2amigos/yii2-ckeditor-widget" : "~2.1",
         "developit/yii2-jcrop": "*",
         "zelenin/yii2-rss": "~0.1",
-        "kartik-v/yii2-widget-select2": "dev-master"
+        "kartik-v/yii2-widget-select2": "dev-master",
+        "yii2tech/config": "*"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.1.13",

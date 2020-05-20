@@ -83,6 +83,11 @@ use yii\widgets\Menu;
                                 'label' =>
                                     Html::tag('span', 'Пользователи', ['class' => 'menu-title']),
                                 'url' => ['default/index'],
+                            ],
+                            [
+                                'label' =>
+                                    Html::tag('span', 'Настройки', ['class' => 'menu-title']),
+                                'url' => ['config/index'],
                             ]
                         ];
 

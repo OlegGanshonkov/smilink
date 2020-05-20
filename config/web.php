@@ -2,6 +2,7 @@
 
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
+$configManager = require __DIR__ . '/config-manager.php';
 
 $config = [
     'id' => 'basic',
@@ -9,7 +10,8 @@ $config = [
     'basePath' => dirname(__DIR__),
     'bootstrap' => [
         'log',
-        'queue'
+        'queue',
+        'configManager'
     ],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
@@ -66,6 +68,7 @@ $config = [
             'as log' => \yii\queue\LogBehavior::class,
         ],
         'db' => $db,
+        'configManager' => $configManager,
     ],
     'modules' => [
         'panel' => [
