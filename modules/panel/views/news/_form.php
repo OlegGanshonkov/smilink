@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 use dosamigos\ckeditor\CKEditor;
+use \kartik\select2\Select2;
 
 /* @var $this yii\web\View */
 /* @var $model \app\modules\panel\models\News */
@@ -33,7 +34,7 @@ use dosamigos\ckeditor\CKEditor;
             }
         },
         mounted: function() {
-          this.getCatUrl(this.cat);
+            this.getCatUrl(this.cat);
         }
     });
 JS
@@ -121,9 +122,12 @@ HTML;
                     ?>
                 </div>
                 <div class="col-sm-12">
-                    <?= $form->field($model, 'company', compact('template'))
-                        ->dropDownList($company, [
-                            'prompt' => 'Выберите компанию...',
+                    <?= $form->field($model, 'listCompany', compact('template'))->widget(Select2::classname(), [
+                            'data' => $company,
+                            'options' => [
+                                'placeholder' => 'Выберите компанию...',
+                                'multiple' => true
+                            ],
                         ]);
                     ?>
                 </div>

@@ -2,10 +2,12 @@
 
 namespace app\modules\panel\models;
 
+use app\modules\common\queue\CompanyRelationJob;
 use Imagine\Image\ManipulatorInterface;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
+use yii;
 
 /**
  * News model
@@ -19,15 +21,22 @@ use yii\helpers\ArrayHelper;
  * @property string $source_url
  * @property integer $category
  * @property string $url
+ * @property integer $company
  * @property integer $created_at
  * @property integer $updated_at
  *
  * @property NewsCategory $categories
+ * @property NewsCompanyRelation $companyRelation
  */
 class News extends ActiveRecord
 {
     const STATUS_INACTIVE = 0;
     const STATUS_ACTIVE   = 10;
+
+    /**
+     * @var string виртуальное поле id компаний
+     */
+    protected $listCompany;
 
     /**
      * @inheritdoc
@@ -127,7 +136,7 @@ class News extends ActiveRecord
             ],
             [
                 [
-                    'content', 'anons', 'company', 'source_url'
+                    'content', 'anons', 'listCompany', 'source_url'
                 ],
                 'safe'
             ]
@@ -177,9 +186,9 @@ class News extends ActiveRecord
             'anons' => 'Описание',
             'content' => 'Содержимое',
             'category' => 'Категория',
-            'company' => 'Компания',
             'url' => 'URL новости',
             'source_url' => 'URL источника',
+            'listCompany' => 'Компании',
         ];
     }
 
@@ -221,6 +230,16 @@ class News extends ActiveRecord
     }
 
     /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompanyRelation()
+    {
+        return $this->hasMany(
+            NewsCompanyRelation::class, ['news' => 'id']
+        );
+    }
+
+    /**
      * @return array
      */
     public function fields()
@@ -242,5 +261,32 @@ class News extends ActiveRecord
                 return $model->source_url;
             },
         ];
+    }
+
+    /**
+     * @return array
+     */
+    public function getListCompany()
+    {
+        if (isset($this->companyRelation)) {
+            return ArrayHelper::map(
+                $this->companyRelation, 'id', 'company'
+            );
+        }
+    }
+
+    /**
+     * @param bool $insert
+     * @param array $changedAttributes
+     */
+    public function afterSave($insert, $changedAttributes)
+    {
+        if (!empty($this->listCompany)) {
+                Yii::$app->queue->push(new CompanyRelationJob([
+                    'news' => $this,
+                    'listCompany' => $this->listCompany,
+                ]));
+        }
+        parent::afterSave($insert, $changedAttributes);
     }
 }
