@@ -2,9 +2,11 @@
 
 namespace app\modules\panel\models;
 
+use app\modules\common\queue\SetUpNewsCompanyJob;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
+use yii;
 
 /**
  * NewsCompany model
@@ -98,5 +100,19 @@ class NewsCompany extends ActiveRecord
     public function getId()
     {
         return $this->getPrimaryKey();
+    }
+
+    /**
+     * @param bool $insert
+     * @param array $changedAttributes
+     */
+    public function afterSave($insert, $changedAttributes)
+    {
+        if ($insert) {
+            Yii::$app->queue->push(new SetUpNewsCompanyJob([
+                'company' => $this->primaryKey
+            ]));
+        }
+        parent::afterSave($insert, $changedAttributes);
     }
 }
