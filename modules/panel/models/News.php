@@ -7,7 +7,7 @@ use Imagine\Image\ManipulatorInterface;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
-use yii;
+use Yii;
 
 /**
  * News model
@@ -31,7 +31,18 @@ use yii;
 class News extends ActiveRecord
 {
     const STATUS_INACTIVE = 0;
-    const STATUS_ACTIVE   = 10;
+    const STATUS_ACTIVE = 10;
+
+    const BLOCK_TYPE_TOP = 1;
+    const BLOCK_TYPE_LEFT = 2;
+    const BLOCK_TYPE_RIGHT = 3;
+    const BLOCK_TYPE_BOTTOM = 4;
+    const BLOCK_TYPES = [
+        self::BLOCK_TYPE_TOP => 'blockTypeTop',
+        self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
+        self::BLOCK_TYPE_RIGHT => 'blockTypeRight',
+        self::BLOCK_TYPE_BOTTOM => 'blockTypeBottom'
+    ];
 
     /**
      * @var string виртуальное поле id компаний
@@ -254,11 +265,22 @@ class News extends ActiveRecord
             'image' => function ($model) {
                 return $model->getThumbUploadUrl('image', 'small_preview');
             },
+            'fullImage' => function ($model) {
+                return $model->getThumbUploadUrl('image', 'default');
+            },
             'content' => function ($model) {
                 return $model->content;
             },
             'source' => function ($model) {
                 return $model->source_url;
+            },
+            'category' => function ($model) {
+                /** @var News */
+                return $model->categories->name;
+            },
+            'date' => function ($model) {
+                /** @var News */
+                return Yii::$app->formatter->asDatetime($model->created_at, 'php:d M Y H:i');
             },
         ];
     }

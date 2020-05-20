@@ -11,18 +11,18 @@ use yii\data\ActiveDataProvider;
 class NewsSearch extends News
 {
     /**
+     * @var int
+     */
+    public $blockType;
+
+    /**
      * {@inheritdoc}
      */
     public function rules()
     {
         return [
-            [['id', 'created_at', 'updated_at', 'status', 'category'], 'integer'],
-            [
-                [
-                    'name',
-                ],
-                'safe'
-            ],
+            [['id', 'created_at', 'updated_at', 'status', 'category', 'blockType'], 'integer'],
+            [['name',], 'safe'],
         ];
     }
 
@@ -69,8 +69,38 @@ class NewsSearch extends News
             'updated_at' => $this->updated_at,
         ]);
 
-        $query->andFilterWhere(['like', 'name',  $this->name]);
+        $query->andFilterWhere(['like', 'name', $this->name]);
 
         return $dataProvider;
+    }
+
+    /**
+     *
+     * @return array
+     */
+    public function searchFront()
+    {
+        $query = News::find();
+
+        switch ($this->blockType) {
+            case News::BLOCK_TYPE_TOP:
+                $query->orderBy(['news.id' => SORT_ASC]);
+                $query->limit(3);
+                break;
+            case News::BLOCK_TYPE_LEFT:
+                $query->orderBy(['news.id' => SORT_DESC]);
+                $query->limit(6);
+                break;
+            case News::BLOCK_TYPE_RIGHT:
+                $query->orderBy(['news.id' => SORT_ASC]);
+                $query->limit(7);
+                break;
+            case News::BLOCK_TYPE_BOTTOM:
+                $query->orderBy(['news.id' => SORT_ASC]);
+                $query->limit(3);
+                break;
+        }
+
+        return $query->all();
     }
 }

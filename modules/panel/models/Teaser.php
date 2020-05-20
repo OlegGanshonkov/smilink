@@ -35,11 +35,12 @@ class Teaser extends \yii\db\ActiveRecord
         self::STATUS_ARCHIVE => 'Архив'
     ];
 
-    /**
-     * @var int
-     */
-    public $blockType;
-
+    const BLOCK_TYPE_LEFT = 1;
+    const BLOCK_TYPE_CENTER = 2;
+    const BLOCK_TYPES = [
+        self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
+        self::BLOCK_TYPE_CENTER => 'blockTypeCenter',
+    ];
     /**
      * {@inheritdoc}
      */
