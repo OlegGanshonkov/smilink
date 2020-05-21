@@ -20,6 +20,7 @@ $config = [
     'components' => [
         'assetManager' => [
             'appendTimestamp' => true,
+            'linkAssets' => true,
         ],
         'request' => [
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
@@ -62,6 +63,18 @@ $config = [
             ]
         ],
         'urlManager' => require(__DIR__ . '/urlManager.php'),
+        'redis' => [
+            'class' => 'yii\redis\Connection',
+            'hostname' => 'localhost',
+            'port' => 6379,
+            'database' => 0,
+        ],
+        'queue' => [
+            'class' => \yii\queue\redis\Queue::class, //https://github.com/yiisoft/yii2-queue/blob/master/docs/guide/driver-redis.md
+            'redis' => 'redis',
+            'channel' => 'queue'
+        ],
+        /*
         'queue' => [
             'class' => \yii\queue\db\Queue::class, // Драйвер
             'db' => 'db', // Компонент подключения к БД или его конфиг
@@ -70,6 +83,7 @@ $config = [
             'mutex' => \yii\mutex\MysqlMutex::class, // Мьютекс для синхронизации запросов
             'as log' => \yii\queue\LogBehavior::class,
         ],
+        */
         'db' => $db,
         'configManager' => $configManager,
     ],
