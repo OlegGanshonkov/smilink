@@ -97,6 +97,7 @@ class News extends ActiveRecord
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
                         ],
                         'thumb' => [
+                            'width' => 300,
                             'height' => 200,
                             'quality' => 70,
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
