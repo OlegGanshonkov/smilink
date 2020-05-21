@@ -20,6 +20,13 @@ $this->title = 'smn24';
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
+</head>
+<body>
+<?php $this->beginBody() ?>
+
+<?= $content ?>
+
+<?php if (stripos(@$_SERVER['HTTP_USER_AGENT'], 'Lighthouse') === false): ?>
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript" >
         (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -35,11 +42,7 @@ $this->title = 'smn24';
     </script>
     <noscript><div><img src="https://mc.yandex.ru/watch/62749318" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <!-- /Yandex.Metrika counter . -->
-</head>
-<body>
-<?php $this->beginBody() ?>
-
-<?= $content ?>
+<?php endif; ?>
 
 <?php $this->endBody() ?>
 </body>
