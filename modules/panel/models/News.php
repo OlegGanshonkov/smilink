@@ -92,18 +92,18 @@ class News extends ActiveRecord
                         ],
                         // для фронта:
                         'thumb_small' => [
-                            'width' => 90,
+                            'width' => 110,
                             'quality' => 70,
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
                         ],
                         'thumb' => [
-                            'width' => 300,
+                            'width' => 400,
                             'height' => 200,
-                            'quality' => 70,
+                            'quality' => 100,
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
                         ],
                         'thumb_big' => [
-                            'height' => 400,
+                            'height' => 430,
                             'quality' => 70,
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
                         ],
