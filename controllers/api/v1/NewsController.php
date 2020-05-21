@@ -3,11 +3,8 @@
 namespace app\controllers\api\v1;
 
 use app\controllers\api\BaseApiController;
-use app\job\NewsViewJob;
 use app\modules\panel\models\News;
 use app\modules\panel\models\NewsSearch;
-use Yii;
-use yii\data\ActiveDataProvider;
 use yii\rest\ViewAction;
 use yii\rest\IndexAction;
 
@@ -76,8 +73,6 @@ class NewsController extends BaseApiController
         if ($model === null) {
             throw new NotFoundHttpException();
         }
-
-        \Yii::$app->queue->push(new NewsViewJob([]));
 
         return $model;
     }

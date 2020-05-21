@@ -19,7 +19,7 @@ class m200521_072829_create_stats_user_agent_table extends Migration
     {
         $this->createTable(self::TABLE_NAME, [
             'id' => $this->primaryKey(11)->unsigned()->comment('ID'),
-            'ua' => $this->string(100)->notNull()->comment('User Agent'),
+            'ua' => $this->text()->notNull()->comment('User Agent'),
             'md5' => $this->string(100)->unique()->notNull()->comment('MD5 User Agent'),
         ]);
     }

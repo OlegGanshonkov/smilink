@@ -4,6 +4,7 @@ namespace app\modules\panel\models;
 
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use yii\db\Expression;
 
 /**
  * StatsSearch represents the model behind the search form of `app\modules\panel\models\StatsSearch`.
@@ -58,6 +59,20 @@ class StatsSearch extends Stats
         $query->andFilterWhere([
             'id' => $this->id,
         ]);
+
+        $query->select([
+            'id' => new Expression('id'),
+            'news' => new Expression('news'),
+            'totalClicks' => new Expression('SUM(CASE WHEN clicks = 1 THEN 1 ELSE 0 END)'),
+            'totalUClicks' => new Expression('SUM(CASE WHEN u_clicks = 1 THEN 1 ELSE 0 END)'),
+            'totalViews' => new Expression('SUM(CASE WHEN views = 1 THEN 1 ELSE 0 END)'),
+            'totalUViews' => new Expression('SUM(CASE WHEN u_views = 1 THEN 1 ELSE 0 END)'),
+        ]);
+
+        // group by news
+        $query->groupBy(
+            'news'
+        );
 
         return $dataProvider;
     }

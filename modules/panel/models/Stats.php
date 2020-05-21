@@ -10,11 +10,31 @@ use yii\helpers\ArrayHelper;
  * Stats model
  *
  * @property integer $id
+ * @property string $ua
+ * @property string $md5
+ * @property integer $views
+ * @property integer $u_views
+ * @property integer $clicks
+ * @property integer $u_clicks
+ * @property float $ctr
  * @property integer $created_at
  * @property integer $updated_at
+ *
+ * @property integer $totalViews
+ * @property integer $totalUViews
+ * @property integer $totalClicks
+ * @property integer $totalUClicks
+ *
+ * @property News $newsItem
  */
 class Stats extends ActiveRecord
 {
+    /**
+     * @var integer
+     * See StatsSearch
+     */
+    public $totalViews, $totalUViews, $totalClicks, $totalUClicks;
+
     /**
      * @inheritdoc
      */
@@ -44,7 +64,29 @@ class Stats extends ActiveRecord
     public function rules()
     {
         return [
-
+            [
+                [
+                    'ua'
+                ],
+                'required'
+            ],
+            [
+                [
+                    'clicks', 'u_clicks', 'views', 'u_views'
+                ],
+                'default',
+                'value' => false
+            ],
+            [
+                'news',
+                'exist',
+                'targetClass' => News::class,
+                'targetAttribute' => 'id',
+            ],
+            [
+                'ctr',
+                'safe'
+            ]
         ];
     }
 
@@ -54,17 +96,31 @@ class Stats extends ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
+            'news' => 'ID новости',
+            'totalViews' => 'Показы',
+            'totalUViews' => 'Уник. показы',
+            'totalClicks' => 'Клики',
+            'totalUClicks' => 'Уник. клики',
         ];
     }
 
     /**
      * {@inheritdoc}
-     * @return StatQuery the active query used by this AR class.
+     * @return StatsQuery the active query used by this AR class.
      */
     public static function find()
     {
         return new StatsQuery(get_called_class());
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getNewsItem()
+    {
+        return $this->hasOne(
+            News::class, ['id' => 'news']
+        );
     }
 
     /**
