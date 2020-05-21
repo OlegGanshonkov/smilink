@@ -19,15 +19,13 @@
             </div>
 
             <div class="colum colum_center">
-                <div class="center_img"
+                <div class="center_img" @click="showNews(news.id)"
                      :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
-                    <router-link :to="'/fullnews/' + news.id">
-                        <div class="text_img">
-                            <p class="text_img_p">{{ news.name }}</p>
-                            <a href="" class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
-                        </div>
-                        <div class="mask"></div>
-                    </router-link>
+                    <div class="text_img">
+                        <p class="text_img_p">{{ news.name }}</p>
+                        <a href="" class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
+                    </div>
+                    <div class="mask"></div>
                 </div>
 
                 <div class="cont_colum">
@@ -71,7 +69,12 @@
                 teasers: [],
             }
         },
-        methods: {},
+        methods: {
+            showNews(newsId) {
+                let routeData = this.$router.resolve({path: '/fullnews/' + newsId});
+                window.open(routeData.href, '_blank');
+            },
+        },
         mounted() {
             let vm = this;
 
@@ -135,7 +138,11 @@
         color: #fff !important;
     }
 
-    .center_img a:hover {
+    .center_img:hover {
+        cursor: pointer;
+    }
+
+    .center_img a:hover, .center_img:hover a {
         background-color: #35ae35;
     }
 

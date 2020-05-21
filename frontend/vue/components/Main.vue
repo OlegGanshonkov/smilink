@@ -86,7 +86,8 @@
         },
         methods: {
             showNews(newsId) {
-                this.$router.push({path: 'news/' + newsId, append: true})
+                let routeData = this.$router.resolve({path: 'news/' + newsId});
+                window.open(routeData.href, '_blank');
             },
         },
         mounted() {
