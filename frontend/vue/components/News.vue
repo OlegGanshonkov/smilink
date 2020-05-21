@@ -20,7 +20,7 @@
 
             <div class="colum colum_center">
                 <div class="center_img"
-                     :style="news.image ? {'background-image':'url(' + news.image + ')'} : ''">
+                     :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
                     <router-link :to="'/fullnews/' + news.id">
                         <div class="text_img">
                             <p class="text_img_p">{{ news.name }}</p>
