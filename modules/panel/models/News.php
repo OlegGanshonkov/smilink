@@ -90,9 +90,15 @@ class News extends ActiveRecord
                             'quality' => 100,
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
                         ],
+                        // для фронта:
+                        'thumb_small' => [
+                            'height' => 200,
+                            'quality' => 70,
+                            'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
+                        ],
                         'thumb' => [
-                            'height' => 100,
-                            'quality' => 100,
+                            'height' => 400,
+                            'quality' => 70,
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
                         ],
                     ],
@@ -264,11 +270,11 @@ class News extends ActiveRecord
             'name' => function ($model) {
                 return $model->name;
             },
-            'image' => function ($model) {
-                return $model->getThumbUploadUrl('image', 'small_preview');
+            'smallImage' => function ($model) {
+                return $model->getThumbUploadUrl('image', 'thumb_small');
             },
             'fullImage' => function ($model) {
-                return $model->getThumbUploadUrl('image', 'default');
+                return $model->getThumbUploadUrl('image', 'thumb');
             },
             'content' => function ($model) {
                 return $model->content;

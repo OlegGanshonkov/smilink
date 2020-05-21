@@ -24,7 +24,7 @@
                 <h2 class="title_colum_center">последние новости</h2>
                 <div class="item" v-for="(item, index) in news[2]" @click="showNews(item.id)">
                     <div class="center_img"
-                         :style="item.fullImage ? {'background-image':'url(' + item.fullImage + ')'} : ''">
+                         :style="item.fullImage ? {'background-image':'url(' + item.smallImage + ')'} : ''">
                         <div class="text_img">
                             <span class="titl_cat">{{ item.category }}</span>
                         </div>
@@ -41,7 +41,7 @@
                     <div class="colum_cont">
                         <ul class="ul_right_colum">
                             <li v-for="(item, index) in news[3]" @click="showNews(item.id)">
-                                <img :src="item.fullImage" alt="" class="li_right_img">
+                                <img :src="item.smallImage" alt="" class="li_right_img">
                                 <p class="text_li_r">
                                     <span>{{ item.category }}</span>
                                     {{ item.name }}
@@ -86,7 +86,8 @@
         },
         methods: {
             showNews(newsId) {
-                this.$router.push({path: 'news/' + newsId, append: true})
+                let routeData = this.$router.resolve({path: 'news/' + newsId});
+                window.open(routeData.href, '_blank');
             },
         },
         mounted() {
