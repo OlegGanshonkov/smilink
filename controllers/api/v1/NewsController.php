@@ -3,6 +3,7 @@
 namespace app\controllers\api\v1;
 
 use app\controllers\api\BaseApiController;
+use app\job\NewsViewJob;
 use app\modules\panel\models\News;
 use app\modules\panel\models\NewsSearch;
 use Yii;
@@ -41,7 +42,10 @@ class NewsController extends BaseApiController
             ],
             'view' => [
                 'class' => ViewAction::class,
-                'modelClass' => $this->modelClass,
+                'findModel' => function ($id) {
+                    return $this->findModel($id);
+                },
+                'modelClass' => News::class
             ],
         ];
     }
@@ -60,6 +64,22 @@ class NewsController extends BaseApiController
             $result[$key] = $searchModel->searchFront();
         }
         return $result;
+    }
+
+    /**
+     * @param $id
+     * @return News
+     */
+    public function findModel($id)
+    {
+        $model = $this->modelClass::findOne($id);
+        if ($model === null) {
+            throw new NotFoundHttpException();
+        }
+
+        \Yii::$app->queue->push(new NewsViewJob([]));
+
+        return $model;
     }
 
 }
