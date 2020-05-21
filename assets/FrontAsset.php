@@ -20,8 +20,6 @@ class FrontAsset extends AssetBundle
     public $basePath = '@webroot';
     public $baseUrl = '@web';
     public $css = [
-        'css/front.css',
-        'css/media.css',
     ];
     public $js = [
         'js/app.js'

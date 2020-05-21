@@ -92,11 +92,16 @@ class News extends ActiveRecord
                         ],
                         // для фронта:
                         'thumb_small' => [
-                            'height' => 200,
+                            'width' => 90,
                             'quality' => 70,
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
                         ],
                         'thumb' => [
+                            'height' => 200,
+                            'quality' => 70,
+                            'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
+                        ],
+                        'thumb_big' => [
                             'height' => 400,
                             'quality' => 70,
                             'mode' => ManipulatorInterface::THUMBNAIL_OUTBOUND,
@@ -171,7 +176,7 @@ class News extends ActiveRecord
     public static function buildImagePath(News $news, $basePath = '@webroot')
     {
         return implode('', [
-            $basePath, '/upload/news/images/', implode(
+            $basePath, '/uploads/news/images/', implode(
                 '/', array_slice(str_split(md5($news->id), 2), 0, 2)
             )
         ]);
@@ -186,7 +191,7 @@ class News extends ActiveRecord
     public static function buildImageUrl(News $news, $basePath = '@web')
     {
         return implode('', [
-            $basePath, '/upload/news/images/', implode(
+            $basePath, '/uploads/news/images/', implode(
                 '/', array_slice(str_split(md5($news->id), 2), 0, 2)
             )
         ]);
@@ -273,8 +278,11 @@ class News extends ActiveRecord
             'smallImage' => function ($model) {
                 return $model->getThumbUploadUrl('image', 'thumb_small');
             },
-            'fullImage' => function ($model) {
+            'middleImage' => function ($model) {
                 return $model->getThumbUploadUrl('image', 'thumb');
+            },
+            'fullImage' => function ($model) {
+                return $model->getThumbUploadUrl('image', 'thumb_big');
             },
             'content' => function ($model) {
                 return $model->content;

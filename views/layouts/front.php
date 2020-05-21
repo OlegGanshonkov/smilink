@@ -7,6 +7,7 @@ use yii\helpers\Html;
 use app\assets\FrontAsset;
 
 FrontAsset::register($this);
+$this->title = 'smn24';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -18,7 +19,6 @@ FrontAsset::register($this);
     <meta name="yandex-verification" content="9d45aff09c1a10d0" />
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
     <?php $this->head() ?>
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript" >
