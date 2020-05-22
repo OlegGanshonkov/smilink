@@ -45,6 +45,10 @@
                     <!-- Composite End -->
 
                     <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+
+                    <!-- Composite Start -->
+                    <div id="M581767ScriptRootC906747"></div>
+                    <!-- Composite End -->
                 </div>
             </div>
             <div class="colum colum_right">
@@ -133,6 +137,13 @@
                 sc3.charset = 'utf-8';
                 var s3 = document.getElementsByTagName('script')[0];
                 s3.parentNode.insertBefore(sc3, s3);
+
+                var sc4 = document.createElement('script');
+                sc4.type = 'text/javascript';
+                sc4.async = true;
+                sc4.src = '//smi2.ru/data/js/95619.js';
+                var s4 = document.getElementById('M581767ScriptRootC906747');
+                s4.after(sc4);
             }
         }
     }
