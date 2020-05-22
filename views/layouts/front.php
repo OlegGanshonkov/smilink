@@ -21,7 +21,7 @@ $this->title = 'smn24';
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
-    `<!-- Google Tag Manager -->
+    <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
             w[l] = w[l] || [];
             w[l].push({
@@ -35,11 +35,11 @@ $this->title = 'smn24';
                 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
             f.parentNode.insertBefore(j, f);
         })(window, document, 'script', 'dataLayer', 'GTM-KDL9B32');</script>
-    <!-- End Google Tag Manager -->`
+    <!-- End Google Tag Manager -->
 </head>
 <body>
 <?php $this->beginBody() ?>
-`<!-- Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript) -->
 <noscript>
     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDL9B32"
             height="0" width="0" style="display:none;visibility:hidden"></iframe>
