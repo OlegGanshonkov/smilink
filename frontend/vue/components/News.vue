@@ -130,12 +130,11 @@
                 var s3 = document.getElementsByTagName('script')[0];
                 s3.parentNode.insertBefore(sc3, s3);
 
-                var sc4 = document.createElement('script');
-                sc4.type = 'text/javascript';
-                sc4.async = true;
-                sc4.src = '//smi2.ru/data/js/95619.js';
-                var s4 = document.getElementById('M581767ScriptRootC906747');
-                s4.after(sc4);
+                let script5 = document.getElementById('M581767ScriptRootC906747');
+                let script5Source = document.createElement('script');
+                script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smilist.ru.906747.js');
+                script5Source.async = true;
+                script5.after(script5Source);
             }
         }
     }
