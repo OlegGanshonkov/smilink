@@ -49,6 +49,7 @@
                 </div>
             </div>
         </div>
+        <layout-footer></layout-footer>
     </div>
 </template>
 
@@ -58,8 +59,10 @@
     import TeaserBlockLeft from './teasers/TeaserBlockLeft';
     import TeaserBlockCenter from './teasers/TeaserBlockCenter';
     import LayoutHead from "./LayoutHead";
+    import LayoutFooter from './LayoutFooter';
 
     Vue.component('LayoutHead', LayoutHead);
+    Vue.component('LayoutFooter', LayoutFooter);
     Vue.component('TeaserBlockLeft', TeaserBlockLeft);
     Vue.component('TeaserBlockCenter', TeaserBlockCenter);
 

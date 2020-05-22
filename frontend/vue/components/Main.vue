@@ -69,7 +69,7 @@
                 </div>
             </div>
         </div>
-        <div class="footer"></div>
+        <layout-footer></layout-footer>
     </div>
 </template>
 
@@ -77,8 +77,10 @@
     import Vue from 'vue';
     import axios from 'axios';
     import LayoutHead from './LayoutHead';
+    import LayoutFooter from './LayoutFooter';
 
     Vue.component('LayoutHead', LayoutHead);
+    Vue.component('LayoutFooter', LayoutFooter);
 
     export default {
         name: "Main",
