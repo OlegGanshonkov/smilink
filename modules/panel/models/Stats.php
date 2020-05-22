@@ -5,6 +5,7 @@ namespace app\modules\panel\models;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
+use yii\db\Query;
 
 /**
  * Stats model
@@ -26,6 +27,8 @@ use yii\helpers\ArrayHelper;
  * @property integer $totalUClicks
  *
  * @property News $newsItem
+ * @property StatsUserAgent $uaItem
+ * @property StatsIP $ipItem
  */
 class Stats extends ActiveRecord
 {
@@ -66,7 +69,7 @@ class Stats extends ActiveRecord
         return [
             [
                 [
-                    'ua'
+                    'ua', 'ip'
                 ],
                 'required'
             ],
@@ -124,10 +127,49 @@ class Stats extends ActiveRecord
     }
 
     /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getIpItem()
+    {
+        return $this->hasOne(
+            StatsIP::class, ['id' => 'ip']
+        );
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUaItem()
+    {
+        return $this->hasOne(
+            StatsUserAgent::class, ['id' => 'ua']
+        );
+    }
+
+    /**
      * @inheritdoc
      */
     public function getId()
     {
         return $this->getPrimaryKey();
+    }
+
+    /**
+     * @param bool $u_views
+     */
+    public function createUniqueView($u_views = true)
+    {
+        $query =
+            (new self())::find()
+                ->groupBy('ua, news, ip')
+                ->orderBy(
+                    'u_views ASC'
+                );
+        if ($stat = $query->one()) {
+            $stat->updateAttributes(compact(
+                'u_views'
+            ));
+        }
+
     }
 }

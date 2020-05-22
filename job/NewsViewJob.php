@@ -3,7 +3,7 @@
 namespace app\job;
 
 use app\modules\panel\models\Stats;
-use app\modules\panel\models\StatsUserAgent;
+use app\traits\StatsTrait;
 use yii\base\BaseObject;
 use yii\queue\JobInterface;
 use yii\queue\RetryableJobInterface;
@@ -17,15 +17,22 @@ use yii;
  */
 class NewsViewJob extends BaseObject implements JobInterface, RetryableJobInterface
 {
+    use StatsTrait;
+
     /**
      * @var integer
      */
     public $id;
 
     /**
-     * @var integer
+     * @var yii\web\Request
      */
-    public $ua;
+    public $request;
+
+    /**
+     * @var array
+     */
+    public $ip;
 
     /**
      * @param \yii\queue\Queue $queue
@@ -37,48 +44,42 @@ class NewsViewJob extends BaseObject implements JobInterface, RetryableJobInterf
             /**
              * @var Stats $stat
              */
-            list($news, $ua, $md5, $stat, $views, $u_views) = [
+            list($news, $ua, $md5, $stat, $ip, $views, $u_views) = [
                 /** ID новости */
                 $this->id,
                 /** Строка user agent */
-                $this->ua,
+                $this->request->userAgent,
                 /** Хеш user agent */
-                md5($this->ua),
+                md5($this->request->userAgent),
                 /** Модель сатистики */
                 new Stats(),
+                /** IP адрес */
+                $this->ip,
                 /** Это просмотр? */
                 true,
                 /** Это уникальный просмотр? */
                 false
             ];
-            if ($uaModel = StatsUserAgent::find()->byMd5($md5)->one()) {
-                $ua = $uaModel->id;
-            } else {
-                if ($uaModel = new StatsUserAgent()) {
-                    $uaModel->setAttributes(compact(
-                        'ua', 'md5'
-                    ));
-                    if ($uaModel->save()) {
-                        $ua = $uaModel->id;
-                    } else {
-                        throw new \Exception(
-                            'Не удалось создать запись userAgent: ' . Html::errorSummary($uaModel), 500
-                        );
-                    }
-                }
-            }
+
+            $ua = $this->createUA($md5, $ua);
+            $ip = $this->createIP($ip);
+
+            $ip = $ip->id;
+            $ua = $ua->id;
+
             $stat->setAttributes(compact(
-                'views', 'u_views', 'news', 'ua'
+                'views', 'u_views', 'news', 'ua', 'ip'
             ));
             if (!$stat->save()) {
                 throw new \Exception(
                     'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500
                 );
+            } else {
+                $stat->createUniqueView();
             }
             $transaction->commit();
         } catch (\Exception $exception) {
             $transaction->rollBack();
-            var_dump($exception->getMessage());
             throw new
                 \RuntimeException($exception->getMessage(), $exception->getCode());
         }

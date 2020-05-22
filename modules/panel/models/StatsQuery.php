@@ -26,4 +26,26 @@ class StatsQuery extends \yii\db\ActiveQuery
     {
         return parent::one($db);
     }
+
+    /**
+     * {@inheritdoc}
+     * @return StatsQuery|array|null
+     */
+    public function byNews($news)
+    {
+        return parent::andWhere(compact(
+            'news'
+        ));
+    }
+
+    /**
+     * {@inheritdoc}
+     * @return StatsQuery|array|null
+     */
+    public function byIp($news)
+    {
+        return parent::andWhere(compact(
+            'news'
+        ));
+    }
 }
