@@ -82,7 +82,7 @@ class RssController extends Controller
                     },
                     'link' => function ($model) {
                         /** @var NewsCompanyRelation $model */
-                        return Url::toRoute(["news/{$model->newsItem->id}"], true);
+                        return Url::toRoute(["fullnews/{$model->newsItem->id}"], true);
                     },
                     'category' => function ($model) {
                         /** @var NewsCompanyRelation $model */
