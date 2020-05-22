@@ -11,6 +11,8 @@ if (typeof argv.env !== 'undefined') {
     mix.js('./frontend/vue/app.js', 'js');
 }
 
+
+
 /*
  |--------------------------------------------------------------------------
  | Mix Asset Management

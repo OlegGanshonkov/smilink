@@ -12,7 +12,7 @@
 
                     <div class="colum_cont">
                         <!-- Composite Start -->
-                        <div id="M581767ScriptRootC899352"></div>
+                        <div id="M584751ScriptRootC906903"></div>
                         <!-- Composite End -->
                     </div>
                 </div>
@@ -30,9 +30,14 @@
 
                 <div class="cont_colum">
                     <!-- Composite Start -->
-                    <div id="M581767ScriptRootC899317"></div>
+                    <div id="M584751ScriptRootC906906"></div>
                     <!-- Composite End -->
+
                     <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+
+                    <!-- Composite Start -->
+                    <div id="M584751ScriptRootC906911"></div>
+                    <!-- Composite End -->
                 </div>
             </div>
             <div class="colum colum_right">
@@ -46,6 +51,7 @@
                 </div>
             </div>
         </div>
+        <layout-footer></layout-footer>
     </div>
 </template>
 
@@ -55,8 +61,10 @@
     import TeaserBlockLeft from './teasers/TeaserBlockLeft';
     import TeaserBlockCenter from './teasers/TeaserBlockCenter';
     import LayoutHead from "./LayoutHead";
+    import LayoutFooter from './LayoutFooter';
 
     Vue.component('LayoutHead', LayoutHead);
+    Vue.component('LayoutFooter', LayoutFooter);
     Vue.component('TeaserBlockLeft', TeaserBlockLeft);
     Vue.component('TeaserBlockCenter', TeaserBlockCenter);
 
@@ -90,15 +98,15 @@
 
             // Подгрузка сторонних ресурсов
             if (document.domain !== 'smilist.local') {
-                let scriptFirst = document.getElementById('M581767ScriptRootC899352');
+                let scriptFirst = document.getElementById('M584751ScriptRootC906903');
                 let scriptFirstSource = document.createElement('script');
-                scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smilist.ru.899352.js');
+                scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906903.js');
                 scriptFirstSource.async = true;
                 scriptFirst.after(scriptFirstSource);
 
-                let scriptSecond = document.getElementById('M581767ScriptRootC899352');
+                let scriptSecond = document.getElementById('M584751ScriptRootC906906');
                 let scriptSecondSource = document.createElement('script');
-                scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smilist.ru.899317.js');
+                scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906906.js');
                 scriptSecondSource.async = true;
                 scriptSecond.after(scriptSecondSource);
 
@@ -126,6 +134,12 @@
                 sc3.charset = 'utf-8';
                 var s3 = document.getElementsByTagName('script')[0];
                 s3.parentNode.insertBefore(sc3, s3);
+
+                let script5 = document.getElementById('M584751ScriptRootC906911');
+                let script5Source = document.createElement('script');
+                script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906911.js');
+                script5Source.async = true;
+                script5.after(script5Source);
             }
         }
     }

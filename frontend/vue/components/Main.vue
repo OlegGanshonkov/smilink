@@ -4,7 +4,10 @@
         <div class="content">
             <div :class="'item item_' + (index+1)" v-for="(item, index) in news[1]" @click="showNews(item.id)">
                 <div class="center_img"
-                     :style="item.fullImage ? {'background-image':'url(' + item.fullImage + ')'} : ''">
+                     :style="item.fullImage && item.middleImage ? ( index === 0 ?
+                        {'background-image':'url(' + item.fullImage + ')'} :
+                        {'background-image':'url(' + item.middleImage + ')'}
+                        ) : ''">
                     <div class="text_img">
                         <span class="titl_cat">{{ item.category }}</span>
                         <p v-if="index === 0" class="text_img_p">
@@ -24,7 +27,7 @@
                 <h2 class="title_colum_center">последние новости</h2>
                 <div class="item" v-for="(item, index) in news[2]" @click="showNews(item.id)">
                     <div class="center_img"
-                         :style="item.fullImage ? {'background-image':'url(' + item.smallImage + ')'} : ''">
+                         :style="item.middleImage ? {'background-image':'url(' + item.middleImage + ')'} : ''">
                         <div class="text_img">
                             <span class="titl_cat">{{ item.category }}</span>
                         </div>
@@ -55,7 +58,7 @@
         <div class="content bottom_content">
             <div :class="'item item_' + (index+1)" v-for="(item, index) in news[1]" @click="showNews(item.id)">
                 <div class="center_img"
-                     :style="item.fullImage ? {'background-image':'url(' + item.fullImage + ')'} : ''">
+                     :style="item.middleImage ? {'background-image':'url(' + item.middleImage + ')'} : ''">
                     <div class="text_img">
                         <span class="titl_cat">{{ item.category }}</span>
                     </div>
@@ -66,7 +69,7 @@
                 </div>
             </div>
         </div>
-        <div class="footer"></div>
+        <layout-footer></layout-footer>
     </div>
 </template>
 
@@ -74,8 +77,10 @@
     import Vue from 'vue';
     import axios from 'axios';
     import LayoutHead from './LayoutHead';
+    import LayoutFooter from './LayoutFooter';
 
     Vue.component('LayoutHead', LayoutHead);
+    Vue.component('LayoutFooter', LayoutFooter);
 
     export default {
         name: "Main",
