@@ -17,9 +17,18 @@ class m200522_163720_create_index_stat extends Migration
      */
     public function safeUp()
     {
-        $this->createIndex('STAT_NEWS',self::TABLE_NAME, ['news']);
-        $this->createIndex('STAT_IP',self::TABLE_NAME, ['ip']);
-        $this->createIndex('STAT_UA',self::TABLE_NAME, ['ua']);
+        $db = Yii::$app->db;
+
+        if (!$db->createCommand('SHOW INDEX FROM stats WHERE Key_name = "STAT_NEWS"')->queryOne()) {
+            $this->createIndex('STAT_NEWS',self::TABLE_NAME, ['news']);
+        }
+        if (!$db->createCommand('SHOW INDEX FROM stats WHERE Key_name = "STAT_IP"')->queryOne()) {
+            $this->createIndex('STAT_IP',self::TABLE_NAME, ['ip']);
+        }
+        if (!$db->createCommand('SHOW INDEX FROM stats WHERE Key_name = "STAT_UA"')->queryOne()) {
+            $this->createIndex('STAT_UA',self::TABLE_NAME, ['ua']);
+        }
+        return true;
     }
 
     /**
@@ -27,8 +36,6 @@ class m200522_163720_create_index_stat extends Migration
      */
     public function safeDown()
     {
-        $this->dropIndex('STAT_NEWS',self::TABLE_NAME);
-        $this->dropIndex('STAT_IP',self::TABLE_NAME);
-        $this->dropIndex('STAT_UA',self::TABLE_NAME);
+        return true;
     }
 }
