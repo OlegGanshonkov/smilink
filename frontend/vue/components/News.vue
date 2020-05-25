@@ -149,7 +149,7 @@
                 let script6Source = document.createElement('script');
                 script6Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
                 script6Source.async = true;
-                script6.after(script5Source);
+                script6.after(script6Source);
             }
         }
     }
