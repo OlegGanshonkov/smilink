@@ -82,6 +82,10 @@ class NewsSearch extends News
     {
         $query = News::find();
 
+        $query->andFilterWhere([
+            'category' => $this->category,
+        ]);
+
         switch ($this->blockType) {
             case News::BLOCK_TYPE_TOP:
                 $query->orderBy(['news.id' => SORT_ASC]);
@@ -98,6 +102,10 @@ class NewsSearch extends News
             case News::BLOCK_TYPE_BOTTOM:
                 $query->orderBy(['news.id' => SORT_ASC]);
                 $query->limit(3);
+                break;
+            case News::BLOCK_TYPE_LAST:
+                $query->orderBy(['news.id' => SORT_DESC]);
+                $query->limit(8);
                 break;
         }
 

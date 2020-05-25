@@ -6,7 +6,14 @@ return [
     'showScriptName' => false,
     'enableStrictParsing' => false,
     'rules' => [
-        ['class' => 'yii\rest\UrlRule', 'controller' => ['api/v1/news', 'api/v1/fullnews', 'api/v1/teaser']],
+        ['class' => 'yii\rest\UrlRule',
+            'controller' => [
+                'api/v1/news',
+                'api/v1/fullnews',
+                'api/v1/teaser',
+                'api/v1/categories',
+            ]
+        ],
         [
             'class' => 'app\components\NewsUrlRule',
         ],
@@ -17,5 +24,6 @@ return [
         '/' => 'site/index',
         '/news/<id:\d+>' => 'site/index',
         '/fullnews/<id:\d+>' => 'site/index',
+        '/category/<id:\d+>' => 'site/index',
     ]
 ];

@@ -1,34 +1,55 @@
 <template>
     <div>
         <div class="content_top">
-            <router-link :to="'/'">
-                <div class="head">
-                    <ul class="top_ul ul_menu">
-                        <li class="ittem li-1"><a href=""><span class="red_text">#</span>ПОЛИТИКА</a></li>
-                        <li class="ittem li-2"><a href=""><span class="red_text">#</span>ПРОИСШЕСТВИЯ</a></li>
-                        <li class="ittem li-3"><a href=""><span class="red_text">#</span>В МИРЕ</a></li>
-                        <li class="ittem li-4"><a href=""><span class="red_text">#</span>НАУКА</a></li>
-                    </ul>
-                    <ul class="top_ul ul_currency">
-                        <li class="ittem li-1"><span class="red_text bold">USD</span> <span id="usd">73,86</span></li>
-                        <li class="ittem li-2"><span class="red_text bold">EUR</span> <span id="eur">79,93</span></li>
-                        <li class="ittem li-3"><span class="red_text bold">НЕФТЬ</span> <span id="neft">29,91</span>
-                        </li>
-                    </ul>
-                    <span style="display: none;" class="date date-0">7 мая 2020</span>
-                </div>
-            </router-link>
+            <div class="head">
+                <ul class="top_ul ul_menu">
+                    <li :class="'ittem li-' + index" v-for="(item, index) in category">
+                        <a :href="item.url" target="_blank">
+                            <span class="red_text">#</span>{{ item.name }}
+                        </a>
+                    </li>
+                </ul>
+                <ul class="top_ul ul_currency">
+                    <li class="ittem li-1"><span class="red_text bold">USD</span> <span id="usd">73,86</span></li>
+                    <li class="ittem li-2"><span class="red_text bold">EUR</span> <span id="eur">79,93</span></li>
+                    <li class="ittem li-3"><span class="red_text bold">НЕФТЬ</span> <span id="neft">29,91</span>
+                    </li>
+                </ul>
+                <span style="display: none;" class="date date-0">7 мая 2020</span>
+            </div>
         </div>
     </div>
 </template>
 
 <script>
+    import Vue from 'vue';
 
     export default {
         name: "LayoutHead",
         data() {
             return {
-                news: []
+                category: [
+                    {
+                        'url': '/category/' + 1,
+                        'name': 'ОБЩЕСТВО'
+                    },
+                    {
+                        'url': '/category/' + 2,
+                        'name': 'В МИРЕ'
+                    },
+                    {
+                        'url': '/category/' + 3,
+                        'name': 'ПОЛИТИКА'
+                    },
+                    {
+                        'url': '/category/' + 4,
+                        'name': 'ШОУ-БИЗНЕС'
+                    },
+                    {
+                        'url': '/category/' + 5,
+                        'name': 'ЗДОРОВЬЕ'
+                    }
+                ]
             }
         },
         methods: {},
@@ -202,6 +223,7 @@
     }
 
 
+
     .content_top {
         width: 100%;
         border: 1px solid #EBEBEB;
@@ -211,7 +233,7 @@
     }
 
     .head {
-        background: url('/images/logo.png');
+        background: url(/images/logo.png);
         background-position: left center;
         background-size: auto 60px;
         background-repeat: no-repeat;
@@ -307,6 +329,9 @@
     #page-2 .colum_center {
         width: calc(100% - 290px);
     }
+    #page-4 .colum_center {
+        width:100%;
+    }
 
     .cont_colum h2 {
         font-weight: bold;
@@ -343,6 +368,7 @@
         text-decoration: none;
         min-height: 30px;
     }
+
 
 
     .ul_left_colum a:before {
@@ -397,6 +423,28 @@
         min-height: 200px;
     }
 
+    #page-4 .item_2 .text_img {
+        padding: 0px;
+        bottom: 0px;
+        left: 20px;
+        position: absolute;
+    }
+
+    #page-4 .item_2 .center_img {
+        min-height: 200px;
+    }
+
+    #page-4 .item_3 .text_img {
+        padding: 0px;
+        bottom: 0px;
+        left: 20px;
+        position: relative;
+    }
+
+    #page-4 .item_3 .center_img {
+        min-height: 200px;
+    }
+
     .text_img {
         position: relative;
         z-index: 5;
@@ -419,8 +467,7 @@
         width: 100%;
     }
 
-    .colum {
-    }
+    .colum {}
 
     .button_img {
         display: table;
@@ -535,17 +582,14 @@
         margin: 0px 5px
     }
 
-    #page-2 .item .title_item {
-    }
+    #page-2 .item .title_item {}
 
     #page-2 .item .title_item h4 {
         font-weight: bold;
-        padding: 0px 20px;
-        font-size: 16px;
+        padding: 0px 20px
     }
 
-    #page-2 .item .title_item span {
-    }
+    #page-2 .item .title_item span {}
 
     #page-2 .colum_center {
         display: -webkit-box;
@@ -650,6 +694,197 @@
         color: red;
     }
 
+    #page-4 .content .item_1 {
+        width: 46%;
+    }
+
+    #page-4 .bottom_content .item_1 .text_img {
+        padding: 0px;
+        bottom: 0px;
+        left: 20px;
+        position: absolute;
+    }
+
+    #page-4 .bottom_content .item_1 .center_img {
+        min-height: 200px;
+    }
+
+    #page-4 .bottom_content .item_1 {
+        width: 32%;
+    }
+
+    #page-4 .content .item_2 {
+        width: 27%;
+    }
+
+    #page-4 .bottom_content .item_2 {
+        width: 32%;
+    }
+
+    #page-4 .content .item_3 {
+        width: 27%;
+    }
+
+    #page-4 .bottom_content .item_3 {
+        width: 32%;
+    }
+
+    #page-4 .text_img_p span {
+        display: inline;
+        background-color: rgba(0, 0, 0, 0.5);
+        -webkit-box-shadow: -10px 0 0 rgba(0, 0, 0, 0.5), 10px 0 0 rgba(0, 0, 0, 0.5);
+        box-shadow: -10px 0 0 rgba(0, 0, 0, 0.5), 10px 0 0 rgba(0, 0, 0, 0.5);
+        line-height: 1.30;
+    }
+
+    #page-4 .titl_cat {
+        display: table;
+        background-color: #FF0101;
+        padding: 5px 10px;
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: 400;
+        line-height: 1.1;
+    }
+
+    #page-4 .text_img_p {
+        padding-left: 10px;
+        max-width: 85%;
+    }
+
+    #page-4 .text_img_p span.data {
+        display: table;
+        color: darkgray;
+        font-weight: 300;
+        font-size: 15px;
+        margin-top: 3px;
+    }
+
+    #page-4 .item .title_item span.data {
+        display: table;
+        color: darkgray;
+        font-weight: 300;
+        font-size: 14px;
+        margin-top: 10px;
+        padding: 0px 20px;
+    }
+
+    #page-4 .item {
+        margin: 0px 5px
+    }
+
+    #page-4 .item .title_item {}
+
+    #page-4 .item .title_item h4 {
+        font-weight: bold;
+        padding: 0px 20px
+    }
+
+    #page-4 .item .title_item span {}
+
+    #page-4 .colum_center {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    }
+
+    #page-4 .colum_center .item {
+        width: calc(25% - 10px);
+        margin-bottom: 50px;
+    }
+
+    #page-4 .colum_center .text_img {
+        padding: 0px;
+        bottom: 0px;
+        left: 20px;
+        position: absolute;
+    }
+
+    #page-4 .center_img {
+        min-height: 150px;
+    }
+
+    #page-4 .title_colum_center {
+        width: 100%;
+
+    }
+
+    #page-4 h2.title_colum_center {
+        position: relative;
+        font-weight: bold;
+        font-size: 20px;
+        line-height: 23px;
+        text-decoration: none;
+        text-transform: uppercase;
+        color: #000;
+        margin-bottom: 20px;
+
+    }
+
+    #page-4 h2.title_colum_center:before {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        height: 1px;
+        left: 0;
+        right: 0;
+        background: #1c1c1c;
+        z-index: 4;
+    }
+
+    #page-4 .cont_colum h2 {
+        color: #000;
+        position: relative;
+        text-decoration: none;
+    }
+
+    #page-4 .cont_colum h2:before {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        height: 1px;
+        left: 0;
+        right: 0;
+        background: #1c1c1c;
+        z-index: 4;
+    }
+
+    #page-4 .li_right_img {
+        display: block;
+        width: 90px
+    }
+
+    #page-4 .colum_cont .ul_right_colum li {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        border-top: 1px solid #ddd;
+        margin-top: 10px;
+        padding-top: 10px;
+    }
+
+    #page-4 .text_li_r {
+        font-family: Roboto;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 16px;
+        line-height: 19px;
+        font-weight: bold;
+        padding-left: 15px;
+    }
+
+    #page-4 .text_li_r span {
+        display: block;
+        font-size: 13px;
+        line-height: 19px;
+        color: red;
+    }
+
     #page-3 .colum_center .text_img {
         display: block;
         padding: 40px 10px;
@@ -668,7 +903,7 @@
         z-index: 1;
     }
 
-    #page-3 h1 {
+    #page-3 h1{
         color: #000;
         display: block;
         font-size: 30px;
@@ -677,11 +912,11 @@
         margin-bottom: 20px;
     }
 
-    #page-3 .colum_cont p {
+    #page-3 .colum_cont p{
         color: #222;
         font-weight: 500;
         line-height: 140%;
-        font-family: 'Merriweather', serif;
+        font-family: 'Merriweather',serif;
         margin-bottom: 25px
     }
 
@@ -702,6 +937,13 @@
         left: 0;
         right: 0;
         bottom: 0;
+    }
+
+    .footer {
+        display: block;
+        padding: 20px;
+        background-color: #111;
+        color: #999;
     }
 
     .footer {
@@ -816,6 +1058,57 @@
         #page-2 .bottom_content .item_3 {
             width: 32%;
         }
+        #page-4 .content .item_1 {
+            width: 100%;
+        }
+
+        #page-4 .content .item_2 {
+            width: 48%;
+        }
+
+        #page-4 .content .item_3 {
+            width: 48%;
+        }
+
+        #page-4 .colum_center {
+            width: 100%;    -webkit-box-pack: center;    -ms-flex-pack: center;    justify-content: center;
+        }
+
+        #page-4 .colum_right {
+            width: 100%;
+        }
+
+        #page-4 .colum_cont .ul_right_colum {
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex-wrap: wrap;
+            flex-wrap: wrap;
+            -ms-flex-pack: distribute;
+            justify-content: space-around;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            align-items: top;
+        }
+
+        #page-4 .colum_cont .ul_right_colum li {
+            width: 45%;
+        }
+
+        #page-4 .bottom_content .item_1 {
+            width: 32%;
+        }
+
+        #page-4 .bottom_content .item_2 {
+            width: 32%;
+        }
+
+        #page-4 .bottom_content .item_3 {
+            width: 32%;
+        }
+        #page-4 .colum_center .item {
+            width: calc(33% - 8px);
+        }
     }
 
     @media screen and (max-width: 768px) {
@@ -892,6 +1185,25 @@
         #page-2 .colum_cont .ul_right_colum li {
             width: 100%;
         }
+        #page-4 .content .item_1 {
+            width: 100%;
+        }
+
+        #page-4 .content .item_2 {
+            width: 100%;
+        }
+
+        #page-4 .content .item_3 {
+            width: 100%;
+        }
+
+        #page-4 .colum_center .item {
+            width: 100%;
+        }
+
+        #page-4 .colum_cont .ul_right_colum li {
+            width: 100%;
+        }
     }
 
     /*
@@ -907,6 +1219,7 @@
         src: local('Roboto Thin Italic'), local('Roboto-ThinItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOiCnqEu92Fr1Mu51QrEz0dL_nz.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -916,6 +1229,7 @@
         src: local('Roboto Thin Italic'), local('Roboto-ThinItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOiCnqEu92Fr1Mu51QrEzQdL_nz.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -925,6 +1239,7 @@
         src: local('Roboto Thin Italic'), local('Roboto-ThinItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOiCnqEu92Fr1Mu51QrEzwdL_nz.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -934,6 +1249,7 @@
         src: local('Roboto Thin Italic'), local('Roboto-ThinItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOiCnqEu92Fr1Mu51QrEzMdL_nz.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -943,6 +1259,7 @@
         src: local('Roboto Thin Italic'), local('Roboto-ThinItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOiCnqEu92Fr1Mu51QrEz8dL_nz.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -952,6 +1269,7 @@
         src: local('Roboto Thin Italic'), local('Roboto-ThinItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOiCnqEu92Fr1Mu51QrEz4dL_nz.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -961,6 +1279,7 @@
         src: local('Roboto Thin Italic'), local('Roboto-ThinItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOiCnqEu92Fr1Mu51QrEzAdLw.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -970,6 +1289,7 @@
         src: local('Roboto Light Italic'), local('Roboto-LightItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TjASc3CsTKlA.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -979,6 +1299,7 @@
         src: local('Roboto Light Italic'), local('Roboto-LightItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TjASc-CsTKlA.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -988,6 +1309,7 @@
         src: local('Roboto Light Italic'), local('Roboto-LightItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TjASc2CsTKlA.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -997,6 +1319,7 @@
         src: local('Roboto Light Italic'), local('Roboto-LightItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TjASc5CsTKlA.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1006,6 +1329,7 @@
         src: local('Roboto Light Italic'), local('Roboto-LightItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TjASc1CsTKlA.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1015,6 +1339,7 @@
         src: local('Roboto Light Italic'), local('Roboto-LightItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TjASc0CsTKlA.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -1024,6 +1349,7 @@
         src: local('Roboto Light Italic'), local('Roboto-LightItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TjASc6CsQ.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1033,6 +1359,7 @@
         src: local('Roboto Italic'), local('Roboto-Italic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1Mu51xFIzIFKw.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -1042,6 +1369,7 @@
         src: local('Roboto Italic'), local('Roboto-Italic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1Mu51xMIzIFKw.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1051,6 +1379,7 @@
         src: local('Roboto Italic'), local('Roboto-Italic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1Mu51xEIzIFKw.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -1060,6 +1389,7 @@
         src: local('Roboto Italic'), local('Roboto-Italic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1Mu51xLIzIFKw.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1069,6 +1399,7 @@
         src: local('Roboto Italic'), local('Roboto-Italic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1Mu51xHIzIFKw.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1078,6 +1409,7 @@
         src: local('Roboto Italic'), local('Roboto-Italic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1Mu51xGIzIFKw.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -1087,6 +1419,7 @@
         src: local('Roboto Italic'), local('Roboto-Italic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1Mu51xIIzI.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1096,6 +1429,7 @@
         src: local('Roboto Medium Italic'), local('Roboto-MediumItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51S7ACc3CsTKlA.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -1105,6 +1439,7 @@
         src: local('Roboto Medium Italic'), local('Roboto-MediumItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51S7ACc-CsTKlA.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1114,6 +1449,7 @@
         src: local('Roboto Medium Italic'), local('Roboto-MediumItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51S7ACc2CsTKlA.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -1123,6 +1459,7 @@
         src: local('Roboto Medium Italic'), local('Roboto-MediumItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51S7ACc5CsTKlA.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1132,6 +1469,7 @@
         src: local('Roboto Medium Italic'), local('Roboto-MediumItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51S7ACc1CsTKlA.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1141,6 +1479,7 @@
         src: local('Roboto Medium Italic'), local('Roboto-MediumItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51S7ACc0CsTKlA.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -1150,6 +1489,7 @@
         src: local('Roboto Medium Italic'), local('Roboto-MediumItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51S7ACc6CsQ.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1159,6 +1499,7 @@
         src: local('Roboto Bold Italic'), local('Roboto-BoldItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TzBic3CsTKlA.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -1168,6 +1509,7 @@
         src: local('Roboto Bold Italic'), local('Roboto-BoldItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TzBic-CsTKlA.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1177,6 +1519,7 @@
         src: local('Roboto Bold Italic'), local('Roboto-BoldItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TzBic2CsTKlA.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -1186,6 +1529,7 @@
         src: local('Roboto Bold Italic'), local('Roboto-BoldItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TzBic5CsTKlA.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1195,6 +1539,7 @@
         src: local('Roboto Bold Italic'), local('Roboto-BoldItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TzBic1CsTKlA.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1204,6 +1549,7 @@
         src: local('Roboto Bold Italic'), local('Roboto-BoldItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TzBic0CsTKlA.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -1213,6 +1559,7 @@
         src: local('Roboto Bold Italic'), local('Roboto-BoldItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TzBic6CsQ.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1222,6 +1569,7 @@
         src: local('Roboto Black Italic'), local('Roboto-BlackItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TLBCc3CsTKlA.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -1231,6 +1579,7 @@
         src: local('Roboto Black Italic'), local('Roboto-BlackItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TLBCc-CsTKlA.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1240,6 +1589,7 @@
         src: local('Roboto Black Italic'), local('Roboto-BlackItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TLBCc2CsTKlA.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -1249,6 +1599,7 @@
         src: local('Roboto Black Italic'), local('Roboto-BlackItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TLBCc5CsTKlA.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1258,6 +1609,7 @@
         src: local('Roboto Black Italic'), local('Roboto-BlackItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TLBCc1CsTKlA.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1267,6 +1619,7 @@
         src: local('Roboto Black Italic'), local('Roboto-BlackItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TLBCc0CsTKlA.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -1276,6 +1629,7 @@
         src: local('Roboto Black Italic'), local('Roboto-BlackItalic'), url(https://fonts.gstatic.com/s/roboto/v20/KFOjCnqEu92Fr1Mu51TLBCc6CsQ.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1285,6 +1639,7 @@
         src: local('Roboto Thin'), local('Roboto-Thin'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1MmgVxFIzIFKw.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -1294,6 +1649,7 @@
         src: local('Roboto Thin'), local('Roboto-Thin'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1MmgVxMIzIFKw.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1303,6 +1659,7 @@
         src: local('Roboto Thin'), local('Roboto-Thin'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1MmgVxEIzIFKw.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -1312,6 +1669,7 @@
         src: local('Roboto Thin'), local('Roboto-Thin'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1MmgVxLIzIFKw.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1321,6 +1679,7 @@
         src: local('Roboto Thin'), local('Roboto-Thin'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1MmgVxHIzIFKw.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1330,6 +1689,7 @@
         src: local('Roboto Thin'), local('Roboto-Thin'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1MmgVxGIzIFKw.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -1339,6 +1699,7 @@
         src: local('Roboto Thin'), local('Roboto-Thin'), url(https://fonts.gstatic.com/s/roboto/v20/KFOkCnqEu92Fr1MmgVxIIzI.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1348,6 +1709,7 @@
         src: local('Roboto Light'), local('Roboto-Light'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmSU5fCRc4EsA.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -1357,6 +1719,7 @@
         src: local('Roboto Light'), local('Roboto-Light'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmSU5fABc4EsA.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1366,6 +1729,7 @@
         src: local('Roboto Light'), local('Roboto-Light'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmSU5fCBc4EsA.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -1375,6 +1739,7 @@
         src: local('Roboto Light'), local('Roboto-Light'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmSU5fBxc4EsA.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1384,6 +1749,7 @@
         src: local('Roboto Light'), local('Roboto-Light'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmSU5fCxc4EsA.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1393,6 +1759,7 @@
         src: local('Roboto Light'), local('Roboto-Light'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmSU5fChc4EsA.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -1402,6 +1769,7 @@
         src: local('Roboto Light'), local('Roboto-Light'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmSU5fBBc4.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1411,6 +1779,7 @@
         src: local('Roboto'), local('Roboto-Regular'), url(https://fonts.gstatic.com/s/roboto/v20/KFOmCnqEu92Fr1Mu72xKOzY.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -1420,6 +1789,7 @@
         src: local('Roboto'), local('Roboto-Regular'), url(https://fonts.gstatic.com/s/roboto/v20/KFOmCnqEu92Fr1Mu5mxKOzY.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1429,6 +1799,7 @@
         src: local('Roboto'), local('Roboto-Regular'), url(https://fonts.gstatic.com/s/roboto/v20/KFOmCnqEu92Fr1Mu7mxKOzY.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -1438,6 +1809,7 @@
         src: local('Roboto'), local('Roboto-Regular'), url(https://fonts.gstatic.com/s/roboto/v20/KFOmCnqEu92Fr1Mu4WxKOzY.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1447,6 +1819,7 @@
         src: local('Roboto'), local('Roboto-Regular'), url(https://fonts.gstatic.com/s/roboto/v20/KFOmCnqEu92Fr1Mu7WxKOzY.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1456,6 +1829,7 @@
         src: local('Roboto'), local('Roboto-Regular'), url(https://fonts.gstatic.com/s/roboto/v20/KFOmCnqEu92Fr1Mu7GxKOzY.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -1465,6 +1839,7 @@
         src: local('Roboto'), local('Roboto-Regular'), url(https://fonts.gstatic.com/s/roboto/v20/KFOmCnqEu92Fr1Mu4mxK.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1474,6 +1849,7 @@
         src: local('Roboto Medium'), local('Roboto-Medium'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmEU9fCRc4EsA.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -1483,6 +1859,7 @@
         src: local('Roboto Medium'), local('Roboto-Medium'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmEU9fABc4EsA.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1492,6 +1869,7 @@
         src: local('Roboto Medium'), local('Roboto-Medium'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmEU9fCBc4EsA.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -1501,6 +1879,7 @@
         src: local('Roboto Medium'), local('Roboto-Medium'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmEU9fBxc4EsA.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1510,6 +1889,7 @@
         src: local('Roboto Medium'), local('Roboto-Medium'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmEU9fCxc4EsA.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1519,6 +1899,7 @@
         src: local('Roboto Medium'), local('Roboto-Medium'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmEU9fChc4EsA.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -1528,6 +1909,7 @@
         src: local('Roboto Medium'), local('Roboto-Medium'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmEU9fBBc4.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1537,6 +1919,7 @@
         src: local('Roboto Bold'), local('Roboto-Bold'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmWUlfCRc4EsA.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -1546,6 +1929,7 @@
         src: local('Roboto Bold'), local('Roboto-Bold'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmWUlfABc4EsA.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1555,6 +1939,7 @@
         src: local('Roboto Bold'), local('Roboto-Bold'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmWUlfCBc4EsA.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -1564,6 +1949,7 @@
         src: local('Roboto Bold'), local('Roboto-Bold'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmWUlfBxc4EsA.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1573,6 +1959,7 @@
         src: local('Roboto Bold'), local('Roboto-Bold'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmWUlfCxc4EsA.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1582,6 +1969,7 @@
         src: local('Roboto Bold'), local('Roboto-Bold'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmWUlfChc4EsA.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';
@@ -1591,6 +1979,7 @@
         src: local('Roboto Bold'), local('Roboto-Bold'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmWUlfBBc4.woff2) format('woff2');
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     /* cyrillic-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1600,6 +1989,7 @@
         src: local('Roboto Black'), local('Roboto-Black'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmYUtfCRc4EsA.woff2) format('woff2');
         unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
     }
+
     /* cyrillic */
     @font-face {
         font-family: 'Roboto';
@@ -1609,6 +1999,7 @@
         src: local('Roboto Black'), local('Roboto-Black'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmYUtfABc4EsA.woff2) format('woff2');
         unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
     }
+
     /* greek-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1618,6 +2009,7 @@
         src: local('Roboto Black'), local('Roboto-Black'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmYUtfCBc4EsA.woff2) format('woff2');
         unicode-range: U+1F00-1FFF;
     }
+
     /* greek */
     @font-face {
         font-family: 'Roboto';
@@ -1627,6 +2019,7 @@
         src: local('Roboto Black'), local('Roboto-Black'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmYUtfBxc4EsA.woff2) format('woff2');
         unicode-range: U+0370-03FF;
     }
+
     /* vietnamese */
     @font-face {
         font-family: 'Roboto';
@@ -1636,6 +2029,7 @@
         src: local('Roboto Black'), local('Roboto-Black'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmYUtfCxc4EsA.woff2) format('woff2');
         unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
     }
+
     /* latin-ext */
     @font-face {
         font-family: 'Roboto';
@@ -1645,6 +2039,7 @@
         src: local('Roboto Black'), local('Roboto-Black'), url(https://fonts.gstatic.com/s/roboto/v20/KFOlCnqEu92Fr1MmYUtfChc4EsA.woff2) format('woff2');
         unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
     }
+
     /* latin */
     @font-face {
         font-family: 'Roboto';

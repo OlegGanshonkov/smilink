@@ -20,6 +20,11 @@ const routes = [
         path: '/fullnews/:newsId',
         component: view('FullNews'),
         props: true
+    },
+    {
+        path: '/category/:categoryId',
+        component: view('Category'),
+        props: true
     }
 ];
 
