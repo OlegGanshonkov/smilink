@@ -22,7 +22,7 @@ class NewsViewJob extends BaseObject implements JobInterface, RetryableJobInterf
     /**
      * @var integer
      */
-    public $id;
+    public $id, $timestamp;
 
     /**
      * @var yii\web\Request
@@ -44,38 +44,32 @@ class NewsViewJob extends BaseObject implements JobInterface, RetryableJobInterf
             /**
              * @var Stats $stat
              */
-            list($news, $ua, $md5, $stat, $ip, $views, $u_views) = [
+            list($news, $ua, $md5, $ip, $views, $created_at) = [
                 /** ID новости */
                 $this->id,
                 /** Строка user agent */
                 $this->request->userAgent,
                 /** Хеш user agent */
                 md5($this->request->userAgent),
-                /** Модель сатистики */
-                new Stats(),
                 /** IP адрес */
                 $this->ip,
                 /** Это просмотр? */
                 true,
-                /** Это уникальный просмотр? */
-                false
+                /** Timestamp */
+                $this->timestamp
             ];
 
             $ua = $this->createUA($md5, $ua);
             $ip = $this->createIP($ip);
 
-            $ip = $ip->id;
-            $ua = $ua->id;
-
-            $stat->setAttributes(compact(
-                'views', 'u_views', 'news', 'ua', 'ip'
-            ));
-            if (!$stat->save()) {
+            $stat = Yii::$app->db->createCommand()
+                ->insert(
+                    Stats::tableName(), compact('views', 'news', 'ua', 'ip', 'created_at')
+                );
+            if (!$stat->execute()) {
                 throw new \Exception(
                     'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500
                 );
-            } else {
-                $stat->createUniqueView();
             }
             $transaction->commit();
         } catch (\Exception $exception) {

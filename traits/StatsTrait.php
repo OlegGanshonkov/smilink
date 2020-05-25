@@ -14,7 +14,7 @@ trait StatsTrait
     /**
      * @param $md5
      * @param $ua
-     * @return StatsUserAgent
+     * @return integer
      * @throws \Exception
      */
     public function createUA($md5, $ua)
@@ -35,12 +35,12 @@ trait StatsTrait
                 }
             }
         }
-        return $ua;
+        return $ua->primaryKey;
     }
 
     /**
      * @param $ip
-     * @return StatsIP
+     * @return integer
      * @throws \Exception
      */
     public function createIP($ip)
@@ -58,7 +58,7 @@ trait StatsTrait
                     );
                 }
             }
-            return $statIP;
+            return $statIP->primaryKey;
         }
     }
 }

@@ -155,21 +155,36 @@ class Stats extends ActiveRecord
     }
 
     /**
+     * @param int $limit
      * @param bool $u_views
+     * @param bool $u_clicks
+     * @return bool
      */
-    public function createUniqueView($u_views = true)
+    public function setUnique($limit = 2000, $u_views = true, $u_clicks = true)
     {
         $query =
             (new self())::find()
                 ->groupBy('ua, news, ip')
+                ->where('DATE_FORMAT(FROM_UNIXTIME(`created_at`), "%Y-%m-%d") = CURDATE()')
                 ->orderBy(
-                    'u_views ASC'
+                    "u_views ASC, u_clicks ASC"
+                )->limit(
+                    $limit
                 );
-        if ($stat = $query->one()) {
-            $stat->updateAttributes(compact(
-                'u_views'
-            ));
+        if ($query->count()) {
+            foreach ($query->all() as $item) {
+                if ($item->u_clicks || $item->u_views)
+                    exit;
+                if ($item->views) {
+                    if (!$item->u_views)
+                        $item->updateAttributes(compact('u_views'));
+                }
+                if ($item->clicks) {
+                    if (!$item->u_clicks)
+                        $item->updateAttributes(compact('u_clicks'));
+                }
+            }
         }
-
+        return true;
     }
 }
