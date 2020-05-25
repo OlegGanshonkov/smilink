@@ -39,6 +39,7 @@ class News extends ActiveRecord
     const BLOCK_TYPE_LEFT = 2;
     const BLOCK_TYPE_RIGHT = 3;
     const BLOCK_TYPE_BOTTOM = 4;
+    const BLOCK_TYPE_LAST = 5;
     const BLOCK_TYPES = [
         self::BLOCK_TYPE_TOP => 'blockTypeTop',
         self::BLOCK_TYPE_LEFT => 'blockTypeLeft',

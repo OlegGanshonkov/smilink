@@ -99,6 +99,10 @@ class NewsSearch extends News
                 $query->orderBy(['news.id' => SORT_ASC]);
                 $query->limit(3);
                 break;
+            case News::BLOCK_TYPE_LAST:
+                $query->orderBy(['news.id' => SORT_DESC]);
+                $query->limit(8);
+                break;
         }
 
         return $query->all();

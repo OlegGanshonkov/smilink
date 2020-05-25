@@ -7,6 +7,7 @@ use app\modules\panel\models\News;
 use app\modules\panel\models\NewsSearch;
 use yii\rest\ViewAction;
 use yii\rest\IndexAction;
+use yii\web\NotFoundHttpException;
 
 /**
  * Class NewsController
@@ -66,6 +67,7 @@ class NewsController extends BaseApiController
     /**
      * @param $id
      * @return News
+     * @throws NotFoundHttpException
      */
     public function findModel($id)
     {
