@@ -39,9 +39,7 @@
                     <div id="M584751ScriptRootC906911"></div>
                     <!-- Composite End -->
 
-                    <!-- Composite Start -->
-                    <div id="M584751ScriptRootC906908"></div>
-                    <!-- Composite End -->
+
                 </div>
             </div>
             <div class="colum colum_right">
@@ -53,6 +51,11 @@
                 <div class="cont_colum">
                     <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                 </div>
+            </div>
+            <div class="full_center" >
+                <!-- Composite Start -->
+                <div id="M584751ScriptRootC906908"></div>
+                <!-- Composite End -->
             </div>
         </div>
         <layout-footer></layout-footer>
@@ -170,5 +173,12 @@
         background-color: #35ae35;
     }
 
+    .content{
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    }
+    .full_center {
+        width: 100%;
+    }
 
 </style>
