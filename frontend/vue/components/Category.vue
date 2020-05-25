@@ -63,7 +63,7 @@
         },
         methods: {
             showNews(newsId) {
-                let routeData = this.$router.resolve({path: 'news/' + newsId});
+                let routeData = this.$router.resolve({path: '/news/' + newsId});
                 window.open(routeData.href, '_blank');
             },
         },
@@ -80,5 +80,18 @@
 </script>
 
 <style scoped>
+
+    .center_img a {
+        text-decoration: none !important;
+        color: #fff !important;
+    }
+
+    .center_img:hover {
+        cursor: pointer;
+    }
+
+    .center_img a:hover, .center_img:hover a {
+        background-color: #35ae35;
+    }
 
 </style>
