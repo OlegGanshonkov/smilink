@@ -29,7 +29,7 @@ class StatsUserAgentQuery extends \yii\db\ActiveQuery
 
     /**
      * {@inheritdoc}
-     * @return StatsUserAgent|array|null
+     * @return StatsUserAgentQuery|array|null
      */
     public function byMd5($md5)
     {

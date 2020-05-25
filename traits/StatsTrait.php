@@ -20,7 +20,7 @@ trait StatsTrait
     public function createUA($md5, $ua)
     {
         if ($uaModel = StatsUserAgent::find()->byMd5($md5)->one()) {
-            $ua = $uaModel;
+            $ua = $uaModel->id;
         } else {
             if ($uaModel = new StatsUserAgent()) {
                 $uaModel->setAttributes(compact(
@@ -46,7 +46,7 @@ trait StatsTrait
     public function createIP($ip)
     {
         if ($statIP = StatsIP::find()->byIP($ip)->one()) {
-            return $statIP;
+            return $statIP->id;
         } else {
             if ($statIP = new StatsIP()) {
                 $statIP->setAttributes(compact(
