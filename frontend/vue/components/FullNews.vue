@@ -3,10 +3,6 @@
         <layout-head></layout-head>
         <div class="content">
             <div class="colum colum_left">
-                <div class="cont_colum number_block">
-                    <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                </div>
-
                 <div class="cont_colum">
                     <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
 
@@ -53,9 +49,6 @@
                     <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
                 </div>
 
-                <div class="cont_colum">
-                    <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                </div>
             </div>
             <div class="full_center" >
                 <!-- Composite Start -->
@@ -117,14 +110,6 @@
                 scriptSecondSource.async = true;
                 scriptSecond.after(scriptSecondSource);
 
-                var sc = document.createElement('script');
-                sc.type = 'text/javascript';
-                sc.async = true;
-                sc.src = '//smi2.ru/data/js/95618.js';
-                sc.charset = 'utf-8';
-                var s = document.getElementsByTagName('script')[0];
-                s.parentNode.insertBefore(sc, s);
-
                 var sc2 = document.createElement('script');
                 sc2.type = 'text/javascript';
                 sc2.async = true;
@@ -132,15 +117,6 @@
                 sc2.charset = 'utf-8';
                 var s2 = document.getElementsByTagName('script')[0];
                 s2.parentNode.insertBefore(sc2, s2);
-
-
-                var sc3 = document.createElement('script');
-                sc3.type = 'text/javascript';
-                sc3.async = true;
-                sc3.src = '//smi2.ru/data/js/95619.js';
-                sc3.charset = 'utf-8';
-                var s3 = document.getElementsByTagName('script')[0];
-                s3.parentNode.insertBefore(sc3, s3);
 
                 let script5 = document.getElementById('M584751ScriptRootC906908');
                 let script5Source = document.createElement('script');

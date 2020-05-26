@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h2>Последние новости</h2>
+        <h2>ЧИТАЮТ СЕЙЧАС</h2>
         <div id="teaserBlockCenter" class="row">
             <div class="teaser col-md-4" v-for="(item, index) in teasers">
                 <a :href="item.url" target="_blank">
@@ -47,7 +47,6 @@
 
     #teaserBlockCenter .teaser {
         overflow: visible;
-        margin-bottom: 15px;
         text-align: left;
     }
 
@@ -71,6 +70,15 @@
 
     .teaser p {
         margin-bottom: 0px;
+    }
+
+    @media screen and (max-width: 768px) {
+
+        #teaserBlockCenter .teaser {
+            overflow: visible;
+            text-align: left;
+            margin-bottom: 15px;
+        }
     }
 
 

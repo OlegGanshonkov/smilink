@@ -12,8 +12,6 @@
                 <ul class="top_ul ul_currency">
                     <li class="ittem li-1"><span class="red_text bold">USD</span> <span id="usd">73,86</span></li>
                     <li class="ittem li-2"><span class="red_text bold">EUR</span> <span id="eur">79,93</span></li>
-                    <li class="ittem li-3"><span class="red_text bold">НЕФТЬ</span> <span id="neft">29,91</span>
-                    </li>
                 </ul>
                 <span style="display: none;" class="date date-0">7 мая 2020</span>
             </div>

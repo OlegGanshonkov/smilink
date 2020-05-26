@@ -60,11 +60,6 @@
         color: rgb(0, 123, 255);
     }
 
-    .teaser .image {
-        padding-right: 5px;
-        padding-left: 5px;
-    }
-
     .teaser .image img {
     }
 
@@ -72,6 +67,23 @@
         padding-right: 5px;
         padding-left: 5px;
         margin-bottom: 0px;
+    }
+
+    @media screen and (min-width: 768px) {
+        .teaser .image {
+            padding-right: 10px;
+            padding-left: 0px;
+        }
+
+        .teaserBlockCenter {
+            margin-right: 0px;
+            margin-left: 0px;
+        }
+
+        .teaser.col-md-4 {
+            padding-right: 21px;
+            padding-left: 0px;
+        }
     }
 
 

@@ -8,7 +8,7 @@ use yii\helpers\Html;
 use app\assets\FrontAsset;
 
 FrontAsset::register($this);
-$this->title = 'smn24';
+$this->title = 'SMN24 - Новостной портал';
 $uaLighthouse = stripos(@$_SERVER['HTTP_USER_AGENT'], 'Lighthouse');
 ?>
 <?php $this->beginPage() ?>
