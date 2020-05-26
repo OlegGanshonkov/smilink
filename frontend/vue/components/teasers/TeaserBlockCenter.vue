@@ -72,6 +72,18 @@
         margin-bottom: 0px;
     }
 
+    @media screen and (min-width: 768px) {
+        #teaserBlockCenter {
+            margin-right: 0px;
+            margin-left: 0px;
+        }
+
+        .teaser.col-md-4 {
+            padding-right: 21px;
+            padding-left: 0px;
+        }
+    }
+
     @media screen and (max-width: 768px) {
 
         #teaserBlockCenter .teaser {
@@ -80,6 +92,7 @@
             margin-bottom: 15px;
         }
     }
+
 
 
 </style>
