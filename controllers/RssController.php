@@ -21,7 +21,8 @@ class RssController extends Controller
     /**
      * Counts news item
      */
-    const PAGE_SIZE = 10;
+    const PAGE_SIZE = 30;
+
     /**
      * {@inheritdoc}
      */
@@ -41,11 +42,15 @@ class RssController extends Controller
     public function actionIndex($rss)
     {
         $dataProvider = new ActiveDataProvider([
-            'query' => NewsCompanyRelation::find()->byRssCompany($rss)
-                ->orderBy(['created_at' => SORT_DESC]),
+            'query' => NewsCompanyRelation::find()->byRssCompany($rss),
             'pagination' => [
                 'pageSize' => self::PAGE_SIZE
             ],
+            'sort' => [
+                'defaultOrder' => [
+                    'news' => SORT_DESC
+                ]
+            ]
         ]);
 
         $response = Yii::$app->getResponse();
