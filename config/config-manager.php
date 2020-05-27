@@ -18,35 +18,108 @@ return [
         ],
         'seo_robots' => [
             'label' => 'Robots TXT',
-            'description' => '(код robots.txt)',
+            'description' => '(код)',
             'rules' => [
                 ['string'],
             ],
             'value' => '',
             'inputOptions' => [
-                'type' => 'codeMirrorText',
+                'type' => 'codeMirrorText'
+            ],
+        ],
+        'seo_meta_tags' => [
+            'label' => 'Дополнительные метаданные',
+            'description' => '(код)',
+            'rules' => [
+                ['string'],
+            ],
+            'value' => '',
+            'inputOptions' => [
+                'type' => 'codeMirrorText'
             ],
         ],
         'seo_google_analytic' => [
             'label' => 'Код Google аналитик',
-            'description' => '(код GoogleAnalytics)',
+            'description' => '(код)',
             'rules' => [
                 ['string'],
             ],
             'value' => '',
             'inputOptions' => [
                 'type' => 'codeMirrorJS',
+                'options' => [
+                    'class' => 'col-sm-6'
+                ]
+            ],
+        ],
+        'seo_google_tm_head' => [
+            'label' => 'Код GTM (GoogleTagManager) в Head',
+            'description' => '(код)',
+            'rules' => [
+                ['string'],
+            ],
+            'value' => '',
+            'inputOptions' => [
+                'type' => 'codeMirrorJS',
+                'options' => [
+                    'class' => 'col-sm-6'
+                ]
+            ],
+        ],
+        'seo_google_tm_body' => [
+            'label' => 'Код GTM (GoogleTagManager) в Body',
+            'description' => '(код)',
+            'rules' => [
+                ['string'],
+            ],
+            'value' => '',
+            'inputOptions' => [
+                'type' => 'codeMirrorJS',
+                'options' => [
+                    'class' => 'col-sm-6'
+                ]
             ],
         ],
         'seo_yandex_metrika' => [
             'label' => 'Код Яндекс метрики',
-            'description' => '(код yandexMetrika)',
+            'description' => '(код)',
             'rules' => [
                 ['string'],
             ],
             'value' => '',
             'inputOptions' => [
                 'type' => 'codeMirrorJS',
+                'options' => [
+                    'class' => 'col-sm-6'
+                ]
+            ]
+        ],
+        'seo_yandex_rtb' => [
+            'label' => 'Код Яндекс RTB',
+            'description' => '(код)',
+            'rules' => [
+                ['string'],
+            ],
+            'value' => '',
+            'inputOptions' => [
+                'type' => 'codeMirrorJS',
+                'options' => [
+                    'class' => 'col-sm-6'
+                ]
+            ],
+        ],
+        'seo_yandex_rtb_before_content' => [
+            'label' => 'Код Яндекс RTB (перед контентом)',
+            'description' => '(код)',
+            'rules' => [
+                ['string'],
+            ],
+            'value' => '',
+            'inputOptions' => [
+                'type' => 'codeMirrorJS',
+                'options' => [
+                    'class' => 'col-sm-6'
+                ]
             ],
         ]
     ],

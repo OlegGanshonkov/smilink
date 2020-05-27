@@ -23,7 +23,11 @@ class FormHelper
      */
     public static function getInput($form, $model, $key)
     {
-        $field = $form->field($model, "[{$key}]value");
+        if ($options = ArrayHelper::remove($model->inputOptions, 'options')) {
+            $field = $form->field($model, "[{$key}]value", compact('options'));
+        } else {
+            $field = $form->field($model, "[{$key}]value");
+        }
         $field->hint(Html::tag(
             'small',
             $model->description,
