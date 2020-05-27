@@ -10,6 +10,7 @@ use app\assets\FrontAsset;
 FrontAsset::register($this);
 $this->title = 'SMN24 - Новостной портал';
 $uaLighthouse = stripos(@$_SERVER['HTTP_USER_AGENT'], 'Lighthouse');
+$mainUrl = @explode('/', Yii::$app->request->pathInfo)[0];
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -50,6 +51,8 @@ $uaLighthouse = stripos(@$_SERVER['HTTP_USER_AGENT'], 'Lighthouse');
     </noscript>
     <!-- End Google Tag Manager (noscript) -->
 <?php endif; ?>
+<!-- Yandex.RTB R-A-582462-1 -->
+<div id="yandex_rtb_R-A-582462-1"></div>
 
 <?= $content ?>
 
@@ -77,6 +80,29 @@ $uaLighthouse = stripos(@$_SERVER['HTTP_USER_AGENT'], 'Lighthouse');
     </noscript>
     <!-- /Yandex.Metrika counter . -->
 <?php endif; ?>
+
+<?php if ($mainUrl == 'fullnews') { ?>
+
+<?php } ?>
+<!-- Yandex.RTB R-A-582462-1 -->
+<script type="text/javascript">
+    (function(w, d, n, s, t) {
+        w[n] = w[n] || [];
+        w[n].push(function() {
+            Ya.Context.AdvManager.render({
+                blockId: "R-A-582462-1",
+                renderTo: "yandex_rtb_R-A-582462-1",
+                async: true
+            });
+        });
+        t = d.getElementsByTagName("script")[0];
+        s = d.createElement("script");
+        s.type = "text/javascript";
+        s.src = "//an.yandex.ru/system/context.js";
+        s.async = true;
+        t.parentNode.insertBefore(s, t);
+    })(this, this.document, "yandexContextAsyncCallbacks");
+</script>
 
 <?php $this->endBody() ?>
 </body>
