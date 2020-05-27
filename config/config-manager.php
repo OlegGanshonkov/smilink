@@ -121,6 +121,17 @@ return [
                     'class' => 'col-sm-6'
                 ]
             ],
+        ],
+        'seo_simple_js_code' => [
+            'label' => 'Код JS',
+            'description' => '(код)',
+            'rules' => [
+                ['string'],
+            ],
+            'value' => '',
+            'inputOptions' => [
+                'type' => 'codeMirrorJS'
+            ],
         ]
     ],
 ];

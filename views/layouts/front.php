@@ -12,6 +12,11 @@ FrontAsset::register($this);
 $this->title = 'SMN24 - Новостной портал';
 $uaLighthouse = stripos(@$_SERVER['HTTP_USER_AGENT'], 'Lighthouse');
 $mainUrl = @explode('/', Yii::$app->request->pathInfo)[0];
+
+$this->registerJs(
+    ParamsHelper::getParam('seo_simple_js_code'),
+    \yii\web\View::POS_END
+);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
