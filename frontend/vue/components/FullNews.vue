@@ -126,6 +126,26 @@
                 script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
                 script5Source.async = true;
                 script5.after(script5Source);
+
+                let scriptYandex = document.getElementById('yandex_rtb_R-A-582462-2');
+                let scriptYandexSource = document.createElement('script');
+                scriptYandexSource.innerHTML = '(function(w, d, n, s, t) {\n' +
+                    '            w[n] = w[n] || [];\n' +
+                    '            w[n].push(function() {\n' +
+                    '                Ya.Context.AdvManager.render({\n' +
+                    '                    blockId: "R-A-582462-2",\n' +
+                    '                    renderTo: "yandex_rtb_R-A-582462-2",\n' +
+                    '                    async: true\n' +
+                    '                });\n' +
+                    '            });\n' +
+                    '            t = d.getElementsByTagName("script")[0];\n' +
+                    '            s = d.createElement("script");\n' +
+                    '            s.type = "text/javascript";\n' +
+                    '            s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '            s.async = true;\n' +
+                    '            t.parentNode.insertBefore(s, t);\n' +
+                    '        })(this, this.document, "yandexContextAsyncCallbacks");';
+                scriptYandex.after(scriptYandexSource);
             }
         }
     }
