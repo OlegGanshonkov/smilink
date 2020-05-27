@@ -34,7 +34,10 @@
                                 </template>
                             </li>
                         </ul>
+                        <div>&nbsp;</div>
                     </div>
+                    <!-- Yandex.RTB R-A-582462-2 -->
+                    <div id="yandex_rtb_R-A-582462-2"></div>
 
                     <!-- Composite Start -->
                     <div id="M584751ScriptRootC906906"></div>
