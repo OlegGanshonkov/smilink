@@ -9,6 +9,13 @@ use \kartik\select2\Select2;
 /* @var $model \app\modules\panel\models\News */
 /* @var $form yii\widgets\ActiveForm */
 ?>
+<?php $this->registerCss(<<<CSS
+    html {
+        background: #ffffff !important;
+    }
+CSS
+);
+?>
 <?php $this->registerJs(<<<JS
     new Vue({
         el: '.user-form',
@@ -46,7 +53,7 @@ JS
     <span class="col-sm-offset-2 col-sm-10">{error}</span>
 HTML;
 ?>
-<div class="user-form">
+<div class="user-form" v-cloak>
     <?php $form = ActiveForm::begin(); ?>
         <?php if ($model->errors): ?>
             <?php $this->registerJs("
@@ -67,6 +74,7 @@ HTML;
                                     [
                                         'id' => 'featured-image',
                                         'class' => 'img-responsive',
+                                        'style' => 'max-height: 165px'
                                     ]
                                 ) ?>
                             </div>
@@ -93,19 +101,19 @@ HTML;
                 <div class="col-sm-12">
                     <?= $form->field($model, 'url', [
                             'template' => '
-                                <div class="col-sm-2">{label}</div>
-                                <div class="col-sm-3">
+                                <div class="col-sm-2 hidden">{label}</div>
+                                <div class="col-sm-3 hidden">
                                     <input v-model="urlCat" disabled="disabled" type="text" class="form-control">
                                 </div>
-                                <div class="col-sm-1">
+                                <div class="col-sm-1 hidden">
                                     <input name="News[urlCategory]" value="/" disabled="disabled"
                                      type="text" class="form-control text-center">
                                 </div>
-                                <div class="col-sm-6">{input}</div>
-                                <span class="col-sm-offset-6 col-sm-6">{error}</span>
+                                <div class="col-sm-6 hidden">{input}</div>
+                                <span class="col-sm-offset-6 col-sm-6 hidden">{error}</span>
                             '
                             ])->textInput([
-                                'v-model' => 'url'
+                                'v-model' => 'url',
                             ]
                         );
                     ?>

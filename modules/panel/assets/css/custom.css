@@ -1,3 +1,6 @@
+[v-cloak] > * {
+    display:none
+}
 .loader {
     background: url("../img/loader.gif") no-repeat center center;
     background-size: 15%;
