@@ -43,7 +43,9 @@
                     <!-- Composite End -->
 
                     <!-- Yandex.RTB R-A-582462-2 -->
-                    <div id="yandex_rtb_R-A-582462-2"></div>
+                    <div style="padding-right: 21px;">
+                        <div id="yandex_rtb_R-A-582462-2"></div>
+                    </div>
 
                     <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                 </div>
