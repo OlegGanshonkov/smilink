@@ -49,3 +49,5 @@ config/config-manager-values.php
 /web/*.js
 
 /web/js/tag.js
+
+/web/sitemap.xml
