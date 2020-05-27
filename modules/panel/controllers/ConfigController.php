@@ -13,27 +13,47 @@ use yii\base\Model;
 class ConfigController extends BaseController
 {
     /**
-     * Performs batch update of application configuration records.
+     * @var object
      */
-    public function actionIndex()
+    public $configManager, $models;
+
+    /**
+     * @return \yii\web\Response
+     */
+    public function init()
     {
         /* @var $configManager \yii2tech\config\Manager */
-        $configManager = Yii::$app->get('configManager');
+        $this->configManager = Yii::$app->get('configManager');
 
-        $models = $configManager->getItems();
+        $this->models = $this->configManager->getItems();
 
-        if (Model::loadMultiple($models, Yii::$app->request->post()) && Model::validateMultiple($models)) {
-            $configManager->saveValues();
+        if (Model::loadMultiple($this->models, Yii::$app->request->post()) && Model::validateMultiple($this->models)) {
+            $this->configManager->saveValues();
             Yii::$app->session->setFlash(
                 'success',
                 'Настройки конфигурации успешно обновлены.'
             );
-
             return $this->refresh();
         }
+    }
 
-        return $this->render('index', [
-            'models' => $models,
+    /**
+     * Performs batch update of application configuration records.
+     */
+    public function actionNews()
+    {
+        return $this->render('news', [
+            'models' => $this->models,
+        ]);
+    }
+
+    /**
+     * Performs batch update of application configuration records.
+     */
+    public function actionSeo()
+    {
+        return $this->render('seo', [
+            'models' => $this->models,
         ]);
     }
 

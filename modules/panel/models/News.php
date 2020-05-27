@@ -3,6 +3,7 @@
 namespace app\modules\panel\models;
 
 use app\job\NewsViewJob;
+use app\modules\panel\behaviors\SiteMap;
 use app\modules\common\queue\CompanyRelationJob;
 use Imagine\Image\ManipulatorInterface;
 use yii\behaviors\TimestampBehavior;
@@ -70,6 +71,10 @@ class News extends ActiveRecord
             [
                 'timestamp' => [
                     'class' => TimestampBehavior::class,
+                ],
+                'sitemap' => [
+                    'class' => SiteMap::class,
+                    'group' => 'news' // Обязательно! Необходим для URL
                 ],
                 'image_upload' => [
                     'class' => \mohorev\file\UploadImageBehavior::class,
@@ -322,10 +327,10 @@ class News extends ActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         if (!empty($this->listCompany)) {
-                Yii::$app->queue->push(new CompanyRelationJob([
-                    'news' => $this,
-                    'listCompany' => $this->listCompany,
-                ]));
+            Yii::$app->queue->push(new CompanyRelationJob([
+                'news' => $this,
+                'listCompany' => $this->listCompany,
+            ]));
         }
         parent::afterSave($insert, $changedAttributes);
     }

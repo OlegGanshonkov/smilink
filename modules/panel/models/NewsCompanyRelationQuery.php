@@ -30,7 +30,7 @@ class NewsCompanyRelationQuery extends \yii\db\ActiveQuery
 
     /**
      * {@inheritdoc}
-     * @return NewsCompanyRelation|array|null
+     * @return NewsCompanyRelationQuery|array|null
      */
     public function byRssCompany($rss)
     {

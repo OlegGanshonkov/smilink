@@ -25,5 +25,10 @@ return [
         '/news/<id:\d+>' => 'site/index',
         '/fullnews/<id:\d+>' => 'site/index',
         '/category/<id:\d+>' => 'site/index',
+        [
+            'pattern' => '/robots',
+            'route' => 'robots/index',
+            'suffix' => '.txt',
+        ],
     ]
 ];

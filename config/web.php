@@ -84,6 +84,11 @@ $config = [
             'as log' => \yii\queue\LogBehavior::class,
         ],
         */
+        'response' => [
+            'formatters' => [
+                'text' => 'app\components\headers\TextPlainHeader',
+            ],
+        ],
         'db' => $db,
         'configManager' => $configManager,
     ],

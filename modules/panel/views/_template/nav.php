@@ -8,6 +8,21 @@ use yii\widgets\Menu;
         Yii::$app->controller->action->id
     ];
 ?>
+<?php $this->registerJs(<<<JS
+    $(document).ready(function() {
+        if ($('.active-sub').hasClass('active')) {
+            $('.active-sub .collapse').collapse('show');
+        }
+    })
+    $(document).on('click','[href="#settings"]',function(e) {
+        if ($('.settings.collapse').hasClass('in')) {
+            $('.settings.collapse').collapse('hide');
+        } else {
+            $('.settings.collapse').collapse('show');
+        }
+    });
+JS
+) ?>
 <nav id="mainnav-container">
     <div id="mainnav">
         <div id="mainnav-menu-wrap">
@@ -58,7 +73,6 @@ use yii\widgets\Menu;
                                 'url' => ['stats/index'],
                             ],
                         ];
-
                         echo Menu::widget([
                             'items' => $items,
                             'options' => [
@@ -85,19 +99,28 @@ use yii\widgets\Menu;
                                 'url' => ['default/index'],
                             ],
                             [
-                                'label' =>
-                                    Html::tag('span', 'Настройки', ['class' => 'menu-title']),
-                                'url' => ['config/index'],
+                                'label' => Html::tag('span', 'Настройки', ['class' => 'menu-title']) .
+                                    Html::tag('i', '', ['class' => 'arrow']),
+                                'url' => '#settings',
+                                'items' => [
+                                    [
+                                        'label' => 'Новости',
+                                        'url' => ['config/news'],
+                                    ],
+                                    [
+                                        'label' => 'SEO',
+                                        'url' => ['config/seo'],
+                                    ]
+                                ],
                             ]
                         ];
-
                         echo Menu::widget([
                             'items' => $items,
                             'options' => [
                                 'id' => 'mainnav-menu',
-                                'class' => 'list-group',
+                                'class' => 'list-group settings',
                             ],
-                            'submenuTemplate' => "\n<ul class=\"collapse\">\n{items}\n</ul>\n",
+                            'submenuTemplate' => "<ul class=\"settings collapse\">{items}</ul>",
                             'activateParents' => true,
                             'activeCssClass' => 'active-sub active',
                             'encodeLabels' => false,

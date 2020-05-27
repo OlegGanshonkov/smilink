@@ -40,7 +40,7 @@ class SetUpNewsCompanyJob extends BaseObject implements JobInterface, RetryableJ
     public function init()
     {
         if (!$this->limit) {
-            $this->limit = Yii::$app->params['rss_company'];
+            $this->limit = Yii::$app->params['news_rssCompany'];
         }
     }
 
