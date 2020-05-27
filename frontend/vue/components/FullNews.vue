@@ -43,7 +43,7 @@
                     <!-- Composite End -->
 
                     <!-- Yandex.RTB R-A-582462-2 -->
-                    <div style="padding-right: 21px;">
+                    <div style="padding-right: 21px; margin-bottom: 10px;">
                         <div id="yandex_rtb_R-A-582462-2"></div>
                     </div>
 
