@@ -51,6 +51,8 @@ $mainUrl = @explode('/', Yii::$app->request->pathInfo)[0];
     </noscript>
     <!-- End Google Tag Manager (noscript) -->
 <?php endif; ?>
+<!-- Yandex.RTB R-A-582462-1 -->
+<div id="yandex_rtb_R-A-582462-1"></div>
 
 <?= $content ?>
 
@@ -101,7 +103,6 @@ $mainUrl = @explode('/', Yii::$app->request->pathInfo)[0];
     </script>
 <?php } ?>
 <!-- Yandex.RTB R-A-582462-1 -->
-<div id="yandex_rtb_R-A-582462-1"></div>
 <script type="text/javascript">
     (function(w, d, n, s, t) {
         w[n] = w[n] || [];
