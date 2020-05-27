@@ -16,6 +16,17 @@ return [
             ],
             'value' => '',
         ],
+        'news_yandex_rtb' => [
+            'label' => 'Код Yandex RTB',
+            'description' => '(код)',
+            'rules' => [
+                ['string'],
+            ],
+            'value' => '',
+            'inputOptions' => [
+                'type' => 'codeMirrorJS'
+            ],
+        ],
         'seo_robots' => [
             'label' => 'Robots TXT',
             'description' => '(код)',
