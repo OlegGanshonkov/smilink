@@ -46,5 +46,11 @@ const router = new VueRouter({
 new Vue({
     router,
     el: '#app',
+    data: {
+        yandexRtb01: null
+    },
+    beforeMount: function() {
+        this.yandexRtb01 = this.$el.getAttribute('data-yandexRtb01');
+    },
     render: h => h(App)
 });

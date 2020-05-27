@@ -89,6 +89,9 @@
                 let routeData = this.$router.resolve({path: '/fullnews/' + newsId});
                 window.open(routeData.href, '_blank');
             },
+            urlDecode(str) {
+                return decodeURIComponent((str + '').replace(/\+/g, '%20'));
+            }
         },
         mounted() {
             let vm = this;

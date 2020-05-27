@@ -4,6 +4,8 @@
         <div class="content">
             <div class="colum colum_left">
                 <div class="cont_colum">
+                    <div id="yandex_rtb_R-A-582462-3"></div>
+
                     <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
 
                     <div class="colum_cont">
@@ -85,7 +87,11 @@
                 teasers: [],
             }
         },
-        methods: {},
+        methods: {
+            urlDecode(str) {
+                return decodeURIComponent((str + '').replace(/\+/g, '%20'));
+            }
+        },
         mounted() {
             let vm = this;
 
@@ -146,6 +152,14 @@
                     '            t.parentNode.insertBefore(s, t);\n' +
                     '        })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex.after(scriptYandexSource);
+
+                let yandexRtb01Id = document.getElementById('yandex_rtb_R-A-582462-3');
+                let yandexRtb01 = vm.urlDecode(vm.$root.yandexRtb01);
+                if(yandexRtb01){
+                    let yandexRtb01Source = document.createElement('script');
+                    yandexRtb01Source.innerHTML = yandexRtb01;
+                    yandexRtb01Id.after(yandexRtb01Source);
+                }
             }
         }
     }
