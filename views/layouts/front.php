@@ -31,9 +31,6 @@ $this->registerJs(
     <?php $this->head() ?>
     <?php if ($uaLighthouse === false): ?>
         <?= ParamsHelper::getParam('seo_google_tm_head') ?>
-        <?php if (\Yii::$app->devicedetect->isMobile()): ?>
-            <script src="https://yastatic.net/pcode/adfox/loader.js" crossorigin="anonymous"></script>
-        <?php endif; ?>
     <?php endif; ?>
 </head>
 <body>
@@ -43,27 +40,25 @@ $this->registerJs(
 <?php endif; ?>
 
 <?php if (\Yii::$app->devicedetect->isMobile()): ?>
-    <!--AdFox START-->
-    <!--yandex_med4good-->
-    <!--Площадка: SMN24 / * / *-->
-    <!--Тип баннера: Rich Media-->
-    <!--Расположение: <верх страницы>-->
-    <div id="adfox_15906686365492452"></div>
-    <script>
-        window.Ya.adfoxCode.create({
-            ownerId: 339668,
-            containerId: 'adfox_15906686365492452',
-            params: {
-                pp: 'g',
-                ps: 'ecfo',
-                p2: 'p',
-                insertAfter: 'undefined',
-                insertPosition: '0',
-                stick: false,
-                stickTo: 'auto',
-                stickyColorScheme: 'light'
-            }
-        });
+    <!-- Yandex.RTB R-A-582462-8 -->
+    <div id="yandex_rtb_R-A-582462-8"></div>
+    <script type="text/javascript">
+        (function(w, d, n, s, t) {
+            w[n] = w[n] || [];
+            w[n].push(function() {
+                Ya.Context.AdvManager.render({
+                    blockId: "R-A-582462-8",
+                    renderTo: "yandex_rtb_R-A-582462-8",
+                    async: true
+                });
+            });
+            t = d.getElementsByTagName("script")[0];
+            s = d.createElement("script");
+            s.type = "text/javascript";
+            s.src = "//an.yandex.ru/system/context.js";
+            s.async = true;
+            t.parentNode.insertBefore(s, t);
+        })(this, this.document, "yandexContextAsyncCallbacks");
     </script>
 <?php else: ?>
     <?= ParamsHelper::getParam('seo_yandex_rtb_before_content') ?>
