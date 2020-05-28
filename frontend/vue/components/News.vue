@@ -1,76 +1,132 @@
 <template>
     <div>
         <layout-head></layout-head>
-        <div class="content">
-            <div class="colum colum_left">
-                <div class="cont_colum number_block">
-                    <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                </div>
 
-                <div class="cont_colum">
-                    <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
+        <div v-if="$isMobile()">
+            <div class="content">
+                <div class="colum colum_left">
+                    <div class="cont_colum number_block">
 
-                    <div class="colum_cont">
-                        <!-- Composite Start -->
-                        <div id="M584751ScriptRootC906903"></div>
-                        <!-- Composite End -->
                     </div>
 
-                    <!-- Yandex.RTB R-A-582462-7 -->
-                    <div id="yandex_rtb_R-A-582462-7"></div>
-                </div>
-            </div>
+                    <div class="cont_colum">
+                        <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
 
-            <div class="colum colum_center">
-                <div class="center_img" @click="showNews(news.id)"
-                     :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
-                    <div class="text_img">
-                        <p class="text_img_p">{{ news.name }}</p>
-                        <a href="" class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
+                        <div class="colum_cont">
+
+                        </div>
+
+
                     </div>
-                    <div class="mask"></div>
                 </div>
 
-                <div class="cont_colum">
-                    <!-- Yandex.RTB R-A-582462-2 -->
-                    <div style="margin-bottom: 15px;">
-                        <div id="yandex_rtb_R-A-582462-2"></div>
+                <div class="colum colum_center">
+                    <div class="center_img" @click="showNews(news.id)"
+                         :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
+                        <div class="text_img">
+                            <p class="text_img_p">{{ news.name }}</p>
+                            <a href="" class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
+                        </div>
+                        <div class="mask"></div>
                     </div>
 
-                    <!-- Composite Start -->
-                    <div id="M584751ScriptRootC906906"></div>
-                    <!-- Composite End -->
+                    <div class="cont_colum">
 
-                    <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+                        <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
 
-                    <!-- Composite Start -->
-                    <div id="M584751ScriptRootC906911"></div>
-                    <!-- Composite End -->
+                    </div>
+                </div>
+                <div class="colum colum_right">
 
+                    <div class="cont_colum">
+
+                    </div>
+
+                    <div class="cont_colum">
+
+                    </div>
 
                 </div>
-            </div>
-            <div class="colum colum_right">
+                <div class="full_center" >
 
-                <div class="cont_colum">
-                    <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
                 </div>
-
-                <div class="cont_colum">
-                    <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                </div>
-
-                <!-- Yandex.RTB R-A-582462-6 -->
-                <div id="yandex_rtb_R-A-582462-6"></div>
-            </div>
-            <div class="full_center" >
-                <!-- Yandex.RTB R-A-582462-5 -->
-                <div id="yandex_rtb_R-A-582462-5"></div>
-                <!-- Composite Start -->
-                <div id="M584751ScriptRootC906908"></div>
-                <!-- Composite End -->
             </div>
         </div>
+        <div v-else>
+            <div class="content">
+                <div class="colum colum_left">
+                    <div class="cont_colum number_block">
+
+                        <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                    </div>
+
+                    <div class="cont_colum">
+                        <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
+
+                        <div class="colum_cont">
+                            <!-- Composite Start -->
+                            <div id="M584751ScriptRootC906903"></div>
+                            <!-- Composite End -->
+                        </div>
+
+                        <!-- Yandex.RTB R-A-582462-7 -->
+                        <div id="yandex_rtb_R-A-582462-7"></div>
+                    </div>
+                </div>
+
+                <div class="colum colum_center">
+                    <div class="center_img" @click="showNews(news.id)"
+                         :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
+                        <div class="text_img">
+                            <p class="text_img_p">{{ news.name }}</p>
+                            <a href="" class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
+                        </div>
+                        <div class="mask"></div>
+                    </div>
+
+                    <div class="cont_colum">
+                        <!-- Yandex.RTB R-A-582462-2 -->
+                        <div style="margin-bottom: 15px;">
+                            <div id="yandex_rtb_R-A-582462-2"></div>
+                        </div>
+
+                        <!-- Composite Start -->
+                        <div id="M584751ScriptRootC906906"></div>
+                        <!-- Composite End -->
+
+                        <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+
+                        <!-- Composite Start -->
+                        <div id="M584751ScriptRootC906911"></div>
+                        <!-- Composite End -->
+
+
+                    </div>
+                </div>
+                <div class="colum colum_right">
+
+                    <div class="cont_colum">
+                        <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
+                    </div>
+
+                    <div class="cont_colum">
+                        <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                    </div>
+
+                    <!-- Yandex.RTB R-A-582462-6 -->
+                    <div id="yandex_rtb_R-A-582462-6"></div>
+                </div>
+                <div class="full_center" >
+                    <!-- Yandex.RTB R-A-582462-5 -->
+                    <div id="yandex_rtb_R-A-582462-5"></div>
+                    <!-- Composite Start -->
+                    <div id="M584751ScriptRootC906908"></div>
+                    <!-- Composite End -->
+                </div>
+            </div>
+        </div>
+
+
         <layout-footer></layout-footer>
     </div>
 </template>
@@ -120,7 +176,9 @@
             });
 
             // Подгрузка сторонних ресурсов
-            if (document.domain !== 'smilist.local') {
+            if ($isMobile()) {
+
+            } else {
                 let scriptFirst = document.getElementById('M584751ScriptRootC906903');
                 let scriptFirstSource = document.createElement('script');
                 scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906903.js');

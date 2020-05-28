@@ -1,78 +1,135 @@
 <template>
     <div>
         <layout-head></layout-head>
-        <div class="content">
-            <div class="colum colum_left">
-                <div class="cont_colum">
-                    <div id="yandex_rtb_R-A-582462-3"></div>
 
-                    <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
+        <div v-if="$isMobile()">
+            <div class="content">
+                <div class="colum colum_left">
+                    <div class="cont_colum">
+                        <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
 
-                    <div class="colum_cont">
-                        <!-- Composite Start -->
-                        <div id="M584751ScriptRootC906903"></div>
-                        <!-- Composite End -->
+                        <div class="colum_cont">
+
+                        </div>
                     </div>
-
-                    <!-- Yandex.RTB R-A-582462-7 -->
-                    <div id="yandex_rtb_R-A-582462-7"></div>
-                </div>
-            </div>
-
-            <div class="colum colum_center">
-                <div class="center_img"
-                     :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
-                    <div class="text_img">
-                        <p class="text_img_p">{{ news.name }}</p>
-                    </div>
-                    <div class="mask"></div>
                 </div>
 
-                <div class="cont_colum">
-                    <!-- Yandex.RTB R-A-582462-2 -->
-                    <div style="margin-bottom: 15px;">
-                        <div id="yandex_rtb_R-A-582462-2"></div>
+                <div class="colum colum_center">
+                    <div class="center_img"
+                         :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
+                        <div class="text_img">
+                            <p class="text_img_p">{{ news.name }}</p>
+                        </div>
+                        <div class="mask"></div>
                     </div>
 
-                    <div class="colum_cont">
-                        <ul class="ul_center_colum">
-                            <li>
-                                <template>
-                                    <div>
-                                        <span v-html="news.content"></span>
-                                    </div>
-                                </template>
-                            </li>
-                        </ul>
-                        <div>&nbsp;</div>
+                    <div class="cont_colum">
+
+                        <div class="colum_cont">
+                            <ul class="ul_center_colum">
+                                <li>
+                                    <template>
+                                        <div>
+                                            <span v-html="news.content"></span>
+                                        </div>
+                                    </template>
+                                </li>
+                            </ul>
+                            <div>&nbsp;</div>
+                        </div>
+
+                        <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                     </div>
-                    <!-- Composite Start -->
-                    <div id="M584751ScriptRootC906906"></div>
-                    <!-- Composite End -->
-
-                    <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                 </div>
-            </div>
-            <div class="colum colum_right">
-                <!-- Yandex.RTB R-A-582462-4 -->
-                <div id="yandex_rtb_R-A-582462-4"></div>
+                <div class="colum colum_right">
 
-                <div class="cont_colum">
-                    <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
+                    <div class="cont_colum">
+
+                    </div>
+
                 </div>
+                <div class="full_center">
 
-                <!-- Yandex.RTB R-A-582462-6 -->
-                <div id="yandex_rtb_R-A-582462-6"></div>
-            </div>
-            <div class="full_center">
-                <!-- Yandex.RTB R-A-582462-5 -->
-                <div id="yandex_rtb_R-A-582462-5"></div>
-
-                <!-- Composite Start -->
-                <div id="M584751ScriptRootC906908"></div>
-                <!-- Composite End -->
+                </div>
             </div>
         </div>
+
+        <div v-else>
+            <div class="content">
+                <div class="colum colum_left">
+                    <div class="cont_colum">
+                        <div id="yandex_rtb_R-A-582462-3"></div>
+
+                        <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
+
+                        <div class="colum_cont">
+                            <!-- Composite Start -->
+                            <div id="M584751ScriptRootC906903"></div>
+                            <!-- Composite End -->
+                        </div>
+
+                        <!-- Yandex.RTB R-A-582462-7 -->
+                        <div id="yandex_rtb_R-A-582462-7"></div>
+                    </div>
+                </div>
+
+                <div class="colum colum_center">
+                    <div class="center_img"
+                         :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
+                        <div class="text_img">
+                            <p class="text_img_p">{{ news.name }}</p>
+                        </div>
+                        <div class="mask"></div>
+                    </div>
+
+                    <div class="cont_colum">
+                        <!-- Yandex.RTB R-A-582462-2 -->
+                        <div style="margin-bottom: 15px;">
+                            <div id="yandex_rtb_R-A-582462-2"></div>
+                        </div>
+
+                        <div class="colum_cont">
+                            <ul class="ul_center_colum">
+                                <li>
+                                    <template>
+                                        <div>
+                                            <span v-html="news.content"></span>
+                                        </div>
+                                    </template>
+                                </li>
+                            </ul>
+                            <div>&nbsp;</div>
+                        </div>
+                        <!-- Composite Start -->
+                        <div id="M584751ScriptRootC906906"></div>
+                        <!-- Composite End -->
+
+                        <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+                    </div>
+                </div>
+                <div class="colum colum_right">
+                    <!-- Yandex.RTB R-A-582462-4 -->
+                    <div id="yandex_rtb_R-A-582462-4"></div>
+
+                    <div class="cont_colum">
+                        <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
+                    </div>
+
+                    <!-- Yandex.RTB R-A-582462-6 -->
+                    <div id="yandex_rtb_R-A-582462-6"></div>
+                </div>
+                <div class="full_center">
+                    <!-- Yandex.RTB R-A-582462-5 -->
+                    <div id="yandex_rtb_R-A-582462-5"></div>
+
+                    <!-- Composite Start -->
+                    <div id="M584751ScriptRootC906908"></div>
+                    <!-- Composite End -->
+                </div>
+            </div>
+        </div>
+
+
         <layout-footer></layout-footer>
     </div>
 </template>
@@ -118,7 +175,9 @@
             });
 
             // Подгрузка сторонних ресурсов
-            if (document.domain !== 'smilist.local') {
+            if ($isMobile()) {
+
+            } else {
                 let scriptFirst = document.getElementById('M584751ScriptRootC906903');
                 let scriptFirstSource = document.createElement('script');
                 scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906903.js');

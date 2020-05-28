@@ -3,7 +3,9 @@ import "regenerator-runtime/runtime";
 import Vue from 'vue';
 import VueRouter from 'vue-router';
 import App from './components/App.vue';
+import VueMobileDetection from 'vue-mobile-detection'
 
+Vue.use(VueMobileDetection)
 Vue.use(VueRouter);
 
 const routes = [

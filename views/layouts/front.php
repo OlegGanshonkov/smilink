@@ -31,30 +31,60 @@ $this->registerJs(
     <?php $this->head() ?>
     <?php if ($uaLighthouse === false): ?>
         <?= ParamsHelper::getParam('seo_google_tm_head') ?>
+        <?php if (\Yii::$app->devicedetect->isMobile()): ?>
+            <script src="https://yastatic.net/pcode/adfox/loader.js" crossorigin="anonymous"></script>
+        <?php endif; ?>
     <?php endif; ?>
 </head>
 <body>
-    <?php if ($uaLighthouse === false): ?>
-        <?php $this->beginBody() ?>
-        <?= ParamsHelper::getParam('seo_google_tm_body') ?>
-    <?php endif; ?>
+<?php $this->beginBody() ?>
+<?php if ($uaLighthouse === false): ?>
+    <?= ParamsHelper::getParam('seo_google_tm_body') ?>
+<?php endif; ?>
 
+<?php if (\Yii::$app->devicedetect->isMobile()): ?>
+    <!--AdFox START-->
+    <!--yandex_med4good-->
+    <!--Площадка: SMN24 / * / *-->
+    <!--Тип баннера: Rich Media-->
+    <!--Расположение: <верх страницы>-->
+    <div id="adfox_15906686365492452"></div>
+    <script>
+        window.Ya.adfoxCode.create({
+            ownerId: 339668,
+            containerId: 'adfox_15906686365492452',
+            params: {
+                pp: 'g',
+                ps: 'ecfo',
+                p2: 'p',
+                insertAfter: 'undefined',
+                insertPosition: '0',
+                stick: false,
+                stickTo: 'auto',
+                stickyColorScheme: 'light'
+            }
+        });
+    </script>
+<?php else: ?>
     <?= ParamsHelper::getParam('seo_yandex_rtb_before_content') ?>
+<?php endif; ?>
 
-    <?= $content ?>
+<?= $content ?>
 
-    <?php if ($uaLighthouse === false): ?>
-        <?= ParamsHelper::getParam('seo_yandex_metrika') ?>
-    <?php endif; ?>
+<?php if ($uaLighthouse === false): ?>
+    <?= ParamsHelper::getParam('seo_yandex_metrika') ?>
+<?php endif; ?>
 
-    <?php if ($mainUrl == 'fullnews') { ?>
+<?php if (\Yii::$app->devicedetect->isMobile()): ?>
 
-    <?php } ?>
-
+<?php else: ?>
     <?= ParamsHelper::getParam('seo_yandex_rtb') ?>
-    <?= ParamsHelper::getParam('seo_google_analytic') ?>
+<?php endif; ?>
 
-    <?php $this->endBody() ?>
+
+<?= ParamsHelper::getParam('seo_google_analytic') ?>
+
+<?php $this->endBody() ?>
 </body>
 </html>
 <?php $this->endPage() ?>

@@ -11,7 +11,8 @@ $config = [
     'bootstrap' => [
         'log',
         'queue',
-        'configManager'
+        'configManager',
+        'devicedetect'
     ],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
@@ -88,6 +89,9 @@ $config = [
             'formatters' => [
                 'text' => 'app\components\headers\TextPlainHeader',
             ],
+        ],
+        'devicedetect' => [
+            'class' => 'alexandernst\devicedetect\DeviceDetect'
         ],
         'db' => $db,
         'configManager' => $configManager,
