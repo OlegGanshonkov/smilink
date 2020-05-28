@@ -60,7 +60,6 @@
             <div class="full_center" >
                 <!-- Yandex.RTB R-A-582462-5 -->
                 <div id="yandex_rtb_R-A-582462-5"></div>
-                
                 <!-- Composite Start -->
                 <div id="M584751ScriptRootC906908"></div>
                 <!-- Composite End -->

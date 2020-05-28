@@ -171,21 +171,21 @@
                 let scriptYandex4 = document.getElementById('yandex_rtb_R-A-582462-4');
                 let scriptYandex4Source = document.createElement('script');
                 scriptYandex4Source.innerHTML = '(function(w, d, n, s, t) {\n' +
-                    '                        w[n] = w[n] || [];\n' +
-                    '                        w[n].push(function() {\n' +
-                    '                            Ya.Context.AdvManager.render({\n' +
-                    '                                blockId: "R-A-582462-4",\n' +
-                    '                                renderTo: "yandex_rtb_R-A-582462-4",\n' +
-                    '                                async: true\n' +
-                    '                            });\n' +
-                    '                        });\n' +
-                    '                        t = d.getElementsByTagName("script")[0];\n' +
-                    '                        s = d.createElement("script");\n' +
-                    '                        s.type = "text/javascript";\n' +
-                    '                        s.src = "//an.yandex.ru/system/context.js";\n' +
-                    '                        s.async = true;\n' +
-                    '                        t.parentNode.insertBefore(s, t);\n' +
-                    '                    })(this, this.document, "yandexContextAsyncCallbacks");';
+                    '        w[n] = w[n] || [];\n' +
+                    '        w[n].push(function() {\n' +
+                    '            Ya.Context.AdvManager.render({\n' +
+                    '                blockId: "R-A-582462-4",\n' +
+                    '                renderTo: "yandex_rtb_R-A-582462-4",\n' +
+                    '                async: true\n' +
+                    '            });\n' +
+                    '        });\n' +
+                    '        t = d.getElementsByTagName("script")[0];\n' +
+                    '        s = d.createElement("script");\n' +
+                    '        s.type = "text/javascript";\n' +
+                    '        s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '        s.async = true;\n' +
+                    '        t.parentNode.insertBefore(s, t);\n' +
+                    '    })(this, this.document, "yandexContextAsyncCallbacks");\n';
                 scriptYandex4.after(scriptYandex4Source);
 
                 let scriptYandex5 = document.getElementById('yandex_rtb_R-A-582462-5');
