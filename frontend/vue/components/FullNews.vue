@@ -13,6 +13,9 @@
                         <div id="M584751ScriptRootC906903"></div>
                         <!-- Composite End -->
                     </div>
+
+                    <!-- Yandex.RTB R-A-582462-7 -->
+                    <div id="yandex_rtb_R-A-582462-7"></div>
                 </div>
             </div>
 
@@ -58,8 +61,10 @@
                     <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
                 </div>
 
+                <!-- Yandex.RTB R-A-582462-6 -->
+                <div id="yandex_rtb_R-A-582462-6"></div>
             </div>
-            <div class="full_center" >
+            <div class="full_center">
                 <!-- Yandex.RTB R-A-582462-5 -->
                 <div id="yandex_rtb_R-A-582462-5"></div>
 
@@ -162,7 +167,7 @@
 
                 let yandexRtb01Id = document.getElementById('yandex_rtb_R-A-582462-3');
                 let yandexRtb01 = vm.urlDecode(vm.$root.yandexRtb01);
-                if(yandexRtb01){
+                if (yandexRtb01) {
                     let yandexRtb01Source = document.createElement('script');
                     yandexRtb01Source.innerHTML = yandexRtb01;
                     yandexRtb01Id.after(yandexRtb01Source);
@@ -208,6 +213,45 @@
                     '                    })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex5.after(scriptYandex5Source);
 
+                let scriptYandex6 = document.getElementById('yandex_rtb_R-A-582462-6');
+                let scriptYandex6Source = document.createElement('script');
+                scriptYandex6Source.innerHTML = '(function(w, d, n, s, t) {\n' +
+                    '                        w[n] = w[n] || [];\n' +
+                    '                        w[n].push(function() {\n' +
+                    '                            Ya.Context.AdvManager.render({\n' +
+                    '                                blockId: "R-A-582462-6",\n' +
+                    '                                renderTo: "yandex_rtb_R-A-582462-6",\n' +
+                    '                                async: true\n' +
+                    '                            });\n' +
+                    '                        });\n' +
+                    '                        t = d.getElementsByTagName("script")[0];\n' +
+                    '                        s = d.createElement("script");\n' +
+                    '                        s.type = "text/javascript";\n' +
+                    '                        s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '                        s.async = true;\n' +
+                    '                        t.parentNode.insertBefore(s, t);\n' +
+                    '                    })(this, this.document, "yandexContextAsyncCallbacks");';
+                scriptYandex6.after(scriptYandex6Source);
+
+                let scriptYandex7 = document.getElementById('yandex_rtb_R-A-582462-7');
+                let scriptYandex7Source = document.createElement('script');
+                scriptYandex7Source.innerHTML = '(function(w, d, n, s, t) {\n' +
+                    '                        w[n] = w[n] || [];\n' +
+                    '                        w[n].push(function() {\n' +
+                    '                            Ya.Context.AdvManager.render({\n' +
+                    '                                blockId: "R-A-582462-7",\n' +
+                    '                                renderTo: "yandex_rtb_R-A-582462-7",\n' +
+                    '                                async: true\n' +
+                    '                            });\n' +
+                    '                        });\n' +
+                    '                        t = d.getElementsByTagName("script")[0];\n' +
+                    '                        s = d.createElement("script");\n' +
+                    '                        s.type = "text/javascript";\n' +
+                    '                        s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '                        s.async = true;\n' +
+                    '                        t.parentNode.insertBefore(s, t);\n' +
+                    '                    })(this, this.document, "yandexContextAsyncCallbacks");';
+                scriptYandex7.after(scriptYandex7Source);
             }
         }
     }
@@ -215,10 +259,11 @@
 
 <style scoped>
 
-    .content{
+    .content {
         -ms-flex-wrap: wrap;
         flex-wrap: wrap;
     }
+
     .full_center {
         width: 100%;
     }
