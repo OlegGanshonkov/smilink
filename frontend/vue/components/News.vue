@@ -58,6 +58,9 @@
                 </div>
             </div>
             <div class="full_center" >
+                <!-- Yandex.RTB R-A-582462-5 -->
+                <div id="yandex_rtb_R-A-582462-5"></div>
+                
                 <!-- Composite Start -->
                 <div id="M584751ScriptRootC906908"></div>
                 <!-- Composite End -->
@@ -181,6 +184,26 @@
                     '            t.parentNode.insertBefore(s, t);\n' +
                     '        })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex.after(scriptYandexSource);
+
+                let scriptYandex5 = document.getElementById('yandex_rtb_R-A-582462-5');
+                let scriptYandex5Source = document.createElement('script');
+                scriptYandex5Source.innerHTML = '(function(w, d, n, s, t) {\n' +
+                    '                        w[n] = w[n] || [];\n' +
+                    '                        w[n].push(function() {\n' +
+                    '                            Ya.Context.AdvManager.render({\n' +
+                    '                                blockId: "R-A-582462-5",\n' +
+                    '                                renderTo: "yandex_rtb_R-A-582462-5",\n' +
+                    '                                async: true\n' +
+                    '                            });\n' +
+                    '                        });\n' +
+                    '                        t = d.getElementsByTagName("script")[0];\n' +
+                    '                        s = d.createElement("script");\n' +
+                    '                        s.type = "text/javascript";\n' +
+                    '                        s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '                        s.async = true;\n' +
+                    '                        t.parentNode.insertBefore(s, t);\n' +
+                    '                    })(this, this.document, "yandexContextAsyncCallbacks");';
+                scriptYandex5.after(scriptYandex5Source);
             }
         }
     }
