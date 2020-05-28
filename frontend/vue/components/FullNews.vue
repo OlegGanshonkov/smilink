@@ -27,7 +27,7 @@
 
                 <div class="cont_colum">
                     <!-- Yandex.RTB R-A-582462-2 -->
-                    <div style="padding-right: 21px; margin-bottom: 15px;">
+                    <div style="margin-bottom: 15px;">
                         <div id="yandex_rtb_R-A-582462-2"></div>
                     </div>
 
