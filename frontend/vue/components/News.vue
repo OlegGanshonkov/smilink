@@ -6,16 +6,17 @@
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum number_block">
-
+                        <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                     </div>
 
                     <div class="cont_colum">
                         <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
 
                         <div class="colum_cont">
-
+                            <!-- Composite Start -->
+                            <div id="M584751ScriptRootC906903"></div>
+                            <!-- Composite End -->
                         </div>
-
 
                     </div>
                 </div>
@@ -34,23 +35,33 @@
                         <!-- Yandex.RTB R-A-582462-9 -->
                         <div id="yandex_rtb_R-A-582462-9"></div>
 
+                        <!-- Composite Start -->
+                        <div id="M584751ScriptRootC906906"></div>
+                        <!-- Composite End -->
+
                         <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+
+                        <!-- Composite Start -->
+                        <div id="M584751ScriptRootC906911"></div>
+                        <!-- Composite End -->
 
                     </div>
                 </div>
                 <div class="colum colum_right">
 
                     <div class="cont_colum">
-
+                        <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
                     </div>
 
                     <div class="cont_colum">
-
+                        <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                     </div>
 
                 </div>
                 <div class="full_center" >
-
+                    <!-- Composite Start -->
+                    <div id="M584751ScriptRootC906908"></div>
+                    <!-- Composite End -->
                 </div>
             </div>
         </div>
@@ -101,7 +112,6 @@
                         <!-- Composite Start -->
                         <div id="M584751ScriptRootC906911"></div>
                         <!-- Composite End -->
-
 
                     </div>
                 </div>
@@ -180,6 +190,55 @@
             });
 
             // Подгрузка сторонних ресурсов
+            let scriptFirst = document.getElementById('M584751ScriptRootC906903');
+            let scriptFirstSource = document.createElement('script');
+            scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906903.js');
+            scriptFirstSource.async = true;
+            scriptFirst.after(scriptFirstSource);
+
+            let scriptSecond = document.getElementById('M584751ScriptRootC906906');
+            let scriptSecondSource = document.createElement('script');
+            scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906906.js');
+            scriptSecondSource.async = true;
+            scriptSecond.after(scriptSecondSource);
+
+            var sc = document.createElement('script');
+            sc.type = 'text/javascript';
+            sc.async = true;
+            sc.src = '//smi2.ru/data/js/95618.js';
+            sc.charset = 'utf-8';
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(sc, s);
+
+            var sc2 = document.createElement('script');
+            sc2.type = 'text/javascript';
+            sc2.async = true;
+            sc2.src = '//news.mirtesen.ru/data/js/95621.js';
+            sc2.charset = 'utf-8';
+            var s2 = document.getElementsByTagName('script')[0];
+            s2.parentNode.insertBefore(sc2, s2);
+
+
+            var sc3 = document.createElement('script');
+            sc3.type = 'text/javascript';
+            sc3.async = true;
+            sc3.src = '//smi2.ru/data/js/95619.js';
+            sc3.charset = 'utf-8';
+            var s3 = document.getElementsByTagName('script')[0];
+            s3.parentNode.insertBefore(sc3, s3);
+
+            let script5 = document.getElementById('M584751ScriptRootC906911');
+            let script5Source = document.createElement('script');
+            script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906911.js');
+            script5Source.async = true;
+            script5.after(script5Source);
+
+            let script6 = document.getElementById('M584751ScriptRootC906908');
+            let script6Source = document.createElement('script');
+            script6Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
+            script6Source.async = true;
+            script6.after(script6Source);
+
             if (vm.$isMobile()) {
                 let scriptYandex9 = document.getElementById('yandex_rtb_R-A-582462-9');
                 let scriptYandex9Source = document.createElement('script');
@@ -202,54 +261,6 @@
                 scriptYandex9.after(scriptYandex9Source);
 
             } else {
-                let scriptFirst = document.getElementById('M584751ScriptRootC906903');
-                let scriptFirstSource = document.createElement('script');
-                scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906903.js');
-                scriptFirstSource.async = true;
-                scriptFirst.after(scriptFirstSource);
-
-                let scriptSecond = document.getElementById('M584751ScriptRootC906906');
-                let scriptSecondSource = document.createElement('script');
-                scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906906.js');
-                scriptSecondSource.async = true;
-                scriptSecond.after(scriptSecondSource);
-
-                var sc = document.createElement('script');
-                sc.type = 'text/javascript';
-                sc.async = true;
-                sc.src = '//smi2.ru/data/js/95618.js';
-                sc.charset = 'utf-8';
-                var s = document.getElementsByTagName('script')[0];
-                s.parentNode.insertBefore(sc, s);
-
-                var sc2 = document.createElement('script');
-                sc2.type = 'text/javascript';
-                sc2.async = true;
-                sc2.src = '//news.mirtesen.ru/data/js/95621.js';
-                sc2.charset = 'utf-8';
-                var s2 = document.getElementsByTagName('script')[0];
-                s2.parentNode.insertBefore(sc2, s2);
-
-
-                var sc3 = document.createElement('script');
-                sc3.type = 'text/javascript';
-                sc3.async = true;
-                sc3.src = '//smi2.ru/data/js/95619.js';
-                sc3.charset = 'utf-8';
-                var s3 = document.getElementsByTagName('script')[0];
-                s3.parentNode.insertBefore(sc3, s3);
-
-                let script5 = document.getElementById('M584751ScriptRootC906911');
-                let script5Source = document.createElement('script');
-                script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906911.js');
-                script5Source.async = true;
-                script5.after(script5Source);
-
-                let script6 = document.getElementById('M584751ScriptRootC906908');
-                let script6Source = document.createElement('script');
-                script6Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
-                script6Source.async = true;
-                script6.after(script6Source);
 
                 let scriptYandex = document.getElementById('yandex_rtb_R-A-582462-2');
                 let scriptYandexSource = document.createElement('script');
