@@ -26,6 +26,11 @@
                 </div>
 
                 <div class="cont_colum">
+                    <!-- Yandex.RTB R-A-582462-2 -->
+                    <div style="padding-right: 21px; margin-bottom: 15px;">
+                        <div id="yandex_rtb_R-A-582462-2"></div>
+                    </div>
+
                     <div class="colum_cont">
                         <ul class="ul_center_colum">
                             <li>
@@ -41,11 +46,6 @@
                     <!-- Composite Start -->
                     <div id="M584751ScriptRootC906906"></div>
                     <!-- Composite End -->
-
-                    <!-- Yandex.RTB R-A-582462-2 -->
-                    <div style="padding-right: 21px; margin-bottom: 10px;">
-                        <div id="yandex_rtb_R-A-582462-2"></div>
-                    </div>
 
                     <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                 </div>
