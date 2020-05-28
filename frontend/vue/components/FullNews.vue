@@ -141,7 +141,9 @@
     import TeaserBlockCenter from './teasers/TeaserBlockCenter';
     import LayoutHead from "./LayoutHead";
     import LayoutFooter from './LayoutFooter';
+    import VueMobileDetection from 'vue-mobile-detection';
 
+    Vue.use(VueMobileDetection);
     Vue.component('LayoutHead', LayoutHead);
     Vue.component('LayoutFooter', LayoutFooter);
     Vue.component('TeaserBlockLeft', TeaserBlockLeft);
@@ -175,7 +177,7 @@
             });
 
             // Подгрузка сторонних ресурсов
-            if ($isMobile()) {
+            if (vm.$isMobile()) {
 
             } else {
                 let scriptFirst = document.getElementById('M584751ScriptRootC906903');
