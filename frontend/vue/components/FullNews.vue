@@ -37,6 +37,8 @@
                             </ul>
                             <div>&nbsp;</div>
                         </div>
+                        <!-- Yandex.RTB R-A-582462-9 -->
+                        <div id="yandex_rtb_R-A-582462-9"></div>
 
                         <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                     </div>
@@ -178,7 +180,25 @@
 
             // Подгрузка сторонних ресурсов
             if (vm.$isMobile()) {
-
+                let scriptYandex9 = document.getElementById('yandex_rtb_R-A-582462-9');
+                let scriptYandex9Source = document.createElement('script');
+                scriptYandex9Source.innerHTML = '(function(w, d, n, s, t) {\n' +
+                    '                        w[n] = w[n] || [];\n' +
+                    '                        w[n].push(function() {\n' +
+                    '                            Ya.Context.AdvManager.render({\n' +
+                    '                                blockId: "R-A-582462-9",\n' +
+                    '                                renderTo: "yandex_rtb_R-A-582462-9",\n' +
+                    '                                async: true\n' +
+                    '                            });\n' +
+                    '                        });\n' +
+                    '                        t = d.getElementsByTagName("script")[0];\n' +
+                    '                        s = d.createElement("script");\n' +
+                    '                        s.type = "text/javascript";\n' +
+                    '                        s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '                        s.async = true;\n' +
+                    '                        t.parentNode.insertBefore(s, t);\n' +
+                    '                    })(this, this.document, "yandexContextAsyncCallbacks");';
+                scriptYandex9.after(scriptYandex9Source);
             } else {
                 let scriptFirst = document.getElementById('M584751ScriptRootC906903');
                 let scriptFirstSource = document.createElement('script');
