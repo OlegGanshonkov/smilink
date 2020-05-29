@@ -2,15 +2,13 @@
 
 namespace app\modules\panel\models;
 
-use yii\db\ActiveRecord;
-
 /**
  * StatsIP model
  *
  * @property integer $id
  * @property string $ip
  */
-class StatsIP extends ActiveRecord
+class StatsIP extends StatsActiveRecord
 {
     /**
      * @inheritdoc

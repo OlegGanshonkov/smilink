@@ -3,40 +3,45 @@
 namespace app\modules\panel\models;
 
 use yii\behaviors\TimestampBehavior;
-use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
-use yii\db\Query;
 
 /**
  * Stats model
  *
  * @property integer $id
  * @property string $ua
- * @property string $md5
- * @property integer $views
- * @property integer $u_views
- * @property integer $clicks
- * @property integer $u_clicks
+ * @property string $ip
+ * @property string $item ID целевой записи
+ * @property integer $v Просмотр
+ * @property integer $uv Уникальный просмотр
+ * @property integer $c Клик
+ * @property integer $uc Уникальные клик
  * @property float $ctr
  * @property integer $created_at
- * @property integer $updated_at
  *
- * @property integer $totalViews
- * @property integer $totalUViews
- * @property integer $totalClicks
- * @property integer $totalUClicks
+ * @property integer $totalV
+ * @property integer $totalUV
+ * @property integer $totalC
+ * @property integer $totalUC
  *
- * @property News $newsItem
+ * @property Model $recordItem
  * @property StatsUserAgent $uaItem
  * @property StatsIP $ipItem
  */
-class Stats extends ActiveRecord
+class Stats extends StatsActiveRecord
 {
+    /**
+     * Имя категорий
+     */
+    const ITEM_CATEGORY_NEWS = 'news';
+    const ITEM_CATEGORY_FULL_NEWS = 'full_news';
+    const ITEM_CATEGORY_TEASER = 'teaser';
+
     /**
      * @var integer
      * See StatsSearch
      */
-    public $totalViews, $totalUViews, $totalClicks, $totalUClicks;
+    public $totalV, $totalUV, $totalC, $totalUC;
 
     /**
      * @inheritdoc
@@ -75,16 +80,19 @@ class Stats extends ActiveRecord
             ],
             [
                 [
-                    'clicks', 'u_clicks', 'views', 'u_views'
+                    'c', 'uc', 'v', 'uv'
                 ],
                 'default',
                 'value' => false
             ],
             [
-                'news',
-                'exist',
-                'targetClass' => News::class,
-                'targetAttribute' => 'id',
+                'category',
+                'in',
+                'range' => [
+                    self::ITEM_CATEGORY_NEWS,
+                    self::ITEM_CATEGORY_FULL_NEWS,
+                    self::ITEM_CATEGORY_TEASER,
+                ],
             ],
             [
                 'ctr',
@@ -100,10 +108,10 @@ class Stats extends ActiveRecord
     {
         return [
             'news' => 'ID новости',
-            'totalViews' => 'Показы',
-            'totalUViews' => 'Уник. показы',
-            'totalClicks' => 'Клики',
-            'totalUClicks' => 'Уник. клики',
+            'totalV' => 'Показы',
+            'totalUV' => 'Уник. показы',
+            'totalC' => 'Клики',
+            'totalUC' => 'Уник. клики',
         ];
     }
 
@@ -119,10 +127,10 @@ class Stats extends ActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getNewsItem()
+    public function getRecordItem()
     {
         return $this->hasOne(
-            News::class, ['id' => 'news']
+            News::class, ['id' => 'item']
         );
     }
 
@@ -156,32 +164,34 @@ class Stats extends ActiveRecord
 
     /**
      * @param int $limit
-     * @param bool $u_views
-     * @param bool $u_clicks
+     * @param bool $uv
+     * @param bool $uc
      * @return bool
      */
-    public function setUnique($limit = 2000, $u_views = true, $u_clicks = true)
+    public function setUnique($limit = 2000, $uv = true, $uc = true)
     {
         $query =
             (new self())::find()
-                ->groupBy('ua, news, ip')
-                ->where('DATE_FORMAT(FROM_UNIXTIME(`created_at`), "%Y-%m-%d") = CURDATE()')
-                ->orderBy(
-                    "u_views ASC, u_clicks ASC"
+                ->where(
+                    'DATE_FORMAT(FROM_UNIXTIME(`created_at`), "%Y-%m-%d") = CURDATE()'
+                )->groupBy(
+                    'ua, item, ip'
+                )->orderBy(
+                    "uv ASC, uc ASC"
                 )->limit(
                     $limit
                 );
         if ($query->count()) {
             foreach ($query->all() as $item) {
-                if ($item->u_clicks || $item->u_views)
-                    exit;
-                if ($item->views) {
-                    if (!$item->u_views)
-                        $item->updateAttributes(compact('u_views'));
+                if ($item->uv)
+                    continue;
+                if ($item->uc)
+                    return true;
+                if ($item->v) {
+                    $item->updateAttributes(compact('uv'));
                 }
-                if ($item->clicks) {
-                    if (!$item->u_clicks)
-                        $item->updateAttributes(compact('u_clicks'));
+                if ($item->c) {
+                    $item->updateAttributes(compact('uc'));
                 }
             }
         }

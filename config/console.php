@@ -2,6 +2,7 @@
 
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
+$statsDb = require __DIR__ . '/statsDb.php';
 
 $config = [
     'id' => 'basic-console',
@@ -61,6 +62,7 @@ $config = [
         ],
         */
         'db' => $db,
+        'statsDb' => $statsDb,
     ],
     'modules' => [
         'rbac' => [

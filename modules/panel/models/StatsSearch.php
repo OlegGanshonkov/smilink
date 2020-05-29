@@ -62,16 +62,16 @@ class StatsSearch extends Stats
 
         $query->select([
             'id' => new Expression('id'),
-            'news' => new Expression('news'),
-            'totalClicks' => new Expression('SUM(CASE WHEN clicks = 1 THEN 1 ELSE 0 END)'),
-            'totalUClicks' => new Expression('SUM(CASE WHEN u_clicks = 1 THEN 1 ELSE 0 END)'),
-            'totalViews' => new Expression('SUM(CASE WHEN views = 1 THEN 1 ELSE 0 END)'),
-            'totalUViews' => new Expression('SUM(CASE WHEN u_views = 1 THEN 1 ELSE 0 END)'),
+            'item' => new Expression('item'),
+            'totalC' => new Expression('SUM(CASE WHEN c = 1 THEN 1 ELSE 0 END)'),
+            'totalUC' => new Expression('SUM(CASE WHEN uc = 1 THEN 1 ELSE 0 END)'),
+            'totalV' => new Expression('SUM(CASE WHEN v = 1 THEN 1 ELSE 0 END)'),
+            'totalUV' => new Expression('SUM(CASE WHEN uv = 1 THEN 1 ELSE 0 END)'),
         ]);
 
-        // group by news
+        // group by item
         $query->groupBy(
-            'news'
+            'item'
         );
 
         return $dataProvider;

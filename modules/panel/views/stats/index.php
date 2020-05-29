@@ -23,47 +23,47 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'attribute' => 'news', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    return $model->newsItem->id;
+                                    return $model->recordItem->id;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
                                 ]
                             ],
                             [
-                                'attribute' => 'totalViews', 'format' => 'raw',
+                                'attribute' => 'totalV', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    return $model->totalViews;
+                                    return $model->totalV;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
                                 ]
                             ],
                             [
-                                'attribute' => 'totalUViews', 'format' => 'raw',
+                                'attribute' => 'totalUV', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    return $model->totalUViews;
+                                    return $model->totalUV;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
                                 ]
                             ],
                             [
-                                'attribute' => 'totalClicks', 'format' => 'raw',
+                                'attribute' => 'totalC', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    return $model->totalClicks;
+                                    return $model->totalC;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
                                 ]
                             ],
                             [
-                                'attribute' => 'totalUClicks', 'format' => 'raw',
+                                'attribute' => 'totalUC', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    return $model->totalUClicks;
+                                    return $model->totalUC;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'

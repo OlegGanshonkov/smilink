@@ -2,8 +2,6 @@
 
 namespace app\modules\panel\models;
 
-use yii\db\ActiveRecord;
-
 /**
  * StatsUserAgent model
  *
@@ -11,7 +9,7 @@ use yii\db\ActiveRecord;
  * @property string $ua
  * @property string $md5
  */
-class StatsUserAgent extends ActiveRecord
+class StatsUserAgent extends StatsActiveRecord
 {
     /**
      * @inheritdoc

@@ -20,6 +20,11 @@ class NewsViewJob extends BaseObject implements JobInterface, RetryableJobInterf
     use StatsTrait;
 
     /**
+     * @var yii\db\Connection
+     */
+    private $db;
+
+    /**
      * @var integer
      */
     public $id, $timestamp;
@@ -35,41 +40,50 @@ class NewsViewJob extends BaseObject implements JobInterface, RetryableJobInterf
     public $ip;
 
     /**
+     * @inheritdoc
+     */
+    public function init()
+    {
+        $this->db = Yii::$app->statsDb;
+    }
+
+    /**
      * @param \yii\queue\Queue $queue
      */
     public function execute($queue)
     {
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
-            /**
-             * @var Stats $stat
-             */
-            list($news, $ua, $md5, $ip, $views, $created_at) = [
-                /** ID новости */
+            list($item, $category, $ua, $md5, $ip, $v, $created_at) = [
+                /** ID целевой записи */
                 $this->id,
+                /** Категория */
+                'news',
                 /** Строка user agent */
                 $this->request->userAgent,
                 /** Хеш user agent */
                 md5($this->request->userAgent),
                 /** IP адрес */
-                $this->ip,
+                ip2long($this->ip),
                 /** Это просмотр? */
                 true,
                 /** Timestamp */
                 $this->timestamp
             ];
-
-            $ua = $this->createUA($md5, $ua);
-            $ip = $this->createIP($ip);
-
-            $stat = Yii::$app->db->createCommand()
-                ->insert(
-                    Stats::tableName(), compact('views', 'news', 'ua', 'ip', 'created_at')
-                );
-            if (!$stat->execute()) {
-                throw new \Exception(
-                    'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500
-                );
+            if ($ip) {
+                if ($ua = $this->createUA($md5, $ua) && $ip = $this->createIP($ip)) {
+                    $stat = $this->db->createCommand()
+                        ->insert(
+                            Stats::tableName(), compact('v', 'item', 'category', 'ua', 'ip', 'created_at')
+                        );
+                    if (!$stat->execute()) {
+                        throw new \Exception(
+                            'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500
+                        );
+                    }
+                } else {
+                    throw new \Exception('Что то пошло не так', 500);
+                }
             }
             $transaction->commit();
         } catch (\Exception $exception) {

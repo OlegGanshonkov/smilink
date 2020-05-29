@@ -2,6 +2,7 @@
 
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
+$statsDb = require __DIR__ . '/statsDb.php';
 $configManager = require __DIR__ . '/config-manager.php';
 
 $config = [
@@ -90,6 +91,7 @@ $config = [
             ],
         ],
         'db' => $db,
+        'statsDb' => $statsDb,
         'configManager' => $configManager,
     ],
     'modules' => [

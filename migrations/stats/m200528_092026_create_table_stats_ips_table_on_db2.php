@@ -3,14 +3,14 @@
 use yii\db\Migration;
 
 /**
- * Handles the creation of table `{{%stats_user_agent}}`.
+ * Class m200528_092026_create_table_ips_table_on_db2
  */
-class m200521_072829_create_stats_user_agent_table extends Migration
+class m200528_092026_create_table_stats_ips_table_on_db2 extends Migration
 {
     /**
      * @var string
      */
-    const TABLE_NAME = '{{%stats_user_agent}}';
+    const TABLE_NAME = '{{%stats_ips}}';
 
     /**
      * {@inheritdoc}
@@ -19,9 +19,9 @@ class m200521_072829_create_stats_user_agent_table extends Migration
     {
         $this->createTable(self::TABLE_NAME, [
             'id' => $this->primaryKey(11)->unsigned()->comment('ID'),
-            'ua' => $this->string(255)->notNull()->comment('User Agent'),
-            'md5' => $this->string(100)->unique()->notNull()->comment('MD5 User Agent'),
+            'ip' => $this->integer(10)->unsigned()->comment('IP Адрес'),
         ]);
+        $this->createIndex('IP-ips',self::TABLE_NAME, ['ip'], true);
     }
 
     /**
@@ -29,6 +29,7 @@ class m200521_072829_create_stats_user_agent_table extends Migration
      */
     public function safeDown()
     {
+        $this->dropIndex('IP-ips',self::TABLE_NAME);
         $this->dropTable(self::TABLE_NAME);
     }
 }
