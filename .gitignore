@@ -35,7 +35,8 @@ tests/_support/_generated
 /* configs */
 
 .env.php
-config/db.php
+config/db*
+config/statsDb.php
 config/config-manager-values.php
 /deploy
 /web/deploy.txt
