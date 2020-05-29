@@ -393,10 +393,15 @@
         margin-bottom: 15px;
     }
 
+    .center_img {
+        min-height: 250px;
+    }
     .img_top_right {
         float: right;
         overflow: visible;
         margin-right: 25px;
+        position: relative;
+        z-index: 6;
     }
 
 </style>
