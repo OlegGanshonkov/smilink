@@ -58,6 +58,7 @@ $config = [
                 ]
             ],
         ],
+        'i18n' => require(__DIR__ . '/i18n.php'),
         'authManager' => [
             'class' => 'yii\rbac\DbManager',
             'defaultRoles' => [
