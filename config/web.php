@@ -28,7 +28,8 @@ $config = [
             'cookieValidationKey' => 'CXscVCf6VuY6TM-qJoairuFFAvRknD3M',
         ],
         'cache' => [
-            'class' => 'yii\caching\FileCache',
+            'class' => 'yii\redis\Cache',
+            'redis' => 'redis'
         ],
         'user' => [
             'identityClass' => 'app\models\User',

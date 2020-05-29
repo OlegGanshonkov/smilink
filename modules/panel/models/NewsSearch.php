@@ -2,8 +2,10 @@
 
 namespace app\modules\panel\models;
 
+use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
+use yii\caching\TagDependency;
 
 /**
  * NewsSearch represents the model behind the search form of `app\modules\panel\models\NewsSearch`.
@@ -109,6 +111,11 @@ class NewsSearch extends News
                 break;
         }
 
-        return $query->all();
+        $cache = Yii::$app->cache;
+        $key = News::TAG_NEWS_SEARCH_FRONT . $this->blockType;
+
+        return $cache->getOrSet($key, function () use ($query) {
+            return $query->all();
+        }, 0, new TagDependency(['tags' => self::TAG_NEWS_SEARCH_FRONT]));
     }
 }

@@ -11,6 +11,7 @@ use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 use Yii;
 use yii\web\Application;
+use yii\caching\TagDependency;
 
 /**
  * News model
@@ -47,6 +48,8 @@ class News extends ActiveRecord
         self::BLOCK_TYPE_RIGHT => 'blockTypeRight',
         self::BLOCK_TYPE_BOTTOM => 'blockTypeBottom'
     ];
+
+    const TAG_NEWS_SEARCH_FRONT = 'newsSearchFront';
 
     /**
      * @var string виртуальное поле id компаний
@@ -333,6 +336,10 @@ class News extends ActiveRecord
             ]));
         }
         parent::afterSave($insert, $changedAttributes);
+
+        if(!$insert) {
+            TagDependency::invalidate(Yii::$app->cache, News::TAG_NEWS_SEARCH_FRONT);
+        }
     }
 
     /**

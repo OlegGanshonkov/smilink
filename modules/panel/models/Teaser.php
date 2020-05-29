@@ -2,8 +2,10 @@
 
 namespace app\modules\panel\models;
 
+use app\modules\common\queue\CompanyRelationJob;
 use Yii;
 use yii\behaviors\TimestampBehavior;
+use yii\caching\TagDependency;
 
 /**
  * This is the model class for table "teaser".
@@ -41,6 +43,9 @@ class Teaser extends \yii\db\ActiveRecord
         self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
         self::BLOCK_TYPE_CENTER => 'blockTypeCenter',
     ];
+
+    const TAG_TEASER_SEARCH_FRONT = 'teaserSearchFront';
+
     /**
      * {@inheritdoc}
      */
@@ -99,6 +104,19 @@ class Teaser extends \yii\db\ActiveRecord
     public function getTeaserCategory()
     {
         return $this->hasOne(TeaserCategory::class, ['id' => 'category']);
+    }
+
+    /**
+     * @param bool $insert
+     * @param array $changedAttributes
+     */
+    public function afterSave($insert, $changedAttributes)
+    {
+        parent::afterSave($insert, $changedAttributes);
+
+        if(!$insert) {
+            TagDependency::invalidate(Yii::$app->cache, Teaser::TAG_TEASER_SEARCH_FRONT);
+        }
     }
 
 }
