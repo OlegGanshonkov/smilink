@@ -97,8 +97,6 @@
                             <p>&nbsp;</p>
                             <p>&nbsp;</p>
                         </div>
-                        <div class="mask">
-                        </div>
                     </div>
 
                     <div class="cont_colum">
