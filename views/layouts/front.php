@@ -31,6 +31,11 @@ $this->registerJs(
     <?php $this->head() ?>
     <?php if ($uaLighthouse === false): ?>
         <?= ParamsHelper::getParam('seo_google_tm_head') ?>
+
+        <?php if (\Yii::$app->devicedetect->isMobile()): ?>
+            <!--В head сайта один раз подключите библиотеку-->
+            <script src="https://yastatic.net/pcode/adfox/loader.js" crossorigin="anonymous"></script>
+        <?php endif; ?>
     <?php endif; ?>
 </head>
 <body>
@@ -40,6 +45,24 @@ $this->registerJs(
 <?php endif; ?>
 
 <?php if (\Yii::$app->devicedetect->isMobile()): ?>
+    <!--AdFox START-->
+    <!--yandex_med4good-->
+    <!--Площадка: SMN24 / * / *-->
+    <!--Тип баннера: Перетяжка 100%-->
+    <!--Расположение: <верх страницы>-->
+    <div id="adfox_159075001138844167"></div>
+    <script>
+        window.Ya.adfoxCode.create({
+            ownerId: 339668,
+            containerId: 'adfox_159075001138844167',
+            params: {
+                pp: 'g',
+                ps: 'ecfo',
+                p2: 'y'
+            }
+        });
+    </script>
+
     <!-- Yandex.RTB R-A-582462-8 -->
     <div id="yandex_rtb_R-A-582462-8"></div>
     <script type="text/javascript">
