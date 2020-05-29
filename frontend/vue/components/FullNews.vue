@@ -84,12 +84,21 @@
                 </div>
 
                 <div class="colum colum_center">
+                    <h1>{{ news.name }}</h1>
                     <div class="center_img"
                          :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
-                        <div class="text_img">
-                            <p class="text_img_p">{{ news.name }}</p>
+                        <div class="img_top_right">
+                            <!-- Yandex.RTB R-A-582462-10 -->
+                            <div id="yandex_rtb_R-A-582462-10"></div>
                         </div>
-                        <div class="mask"></div>
+                        <div class="text_img">
+                            <p>&nbsp;</p>
+                            <p>&nbsp;</p>
+                            <p>&nbsp;</p>
+                            <p>&nbsp;</p>
+                        </div>
+                        <div class="mask">
+                        </div>
                     </div>
 
                     <div class="cont_colum">
@@ -343,6 +352,27 @@
                     '                        t.parentNode.insertBefore(s, t);\n' +
                     '                    })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex7.after(scriptYandex7Source);
+
+                let scriptYandex10 = document.getElementById('yandex_rtb_R-A-582462-10');
+                let scriptYandex10Source = document.createElement('script');
+                scriptYandex10Source.innerHTML = '(function(w, d, n, s, t) {\n' +
+                    '                        w[n] = w[n] || [];\n' +
+                    '                        w[n].push(function() {\n' +
+                    '                            Ya.Context.AdvManager.render({\n' +
+                    '                                blockId: "R-A-582462-10",\n' +
+                    '                                renderTo: "yandex_rtb_R-A-582462-10",\n' +
+                    '                                async: true\n' +
+                    '                            });\n' +
+                    '                        });\n' +
+                    '                        t = d.getElementsByTagName("script")[0];\n' +
+                    '                        s = d.createElement("script");\n' +
+                    '                        s.type = "text/javascript";\n' +
+                    '                        s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '                        s.async = true;\n' +
+                    '                        t.parentNode.insertBefore(s, t);\n' +
+                    '                    })(this, this.document, "yandexContextAsyncCallbacks");';
+                scriptYandex10.after(scriptYandex10Source);
+
             }
         }
     }
@@ -357,6 +387,18 @@
 
     .full_center {
         width: 100%;
+    }
+
+    .colum.colum_center h1 {
+        font-weight: bold;
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .img_top_right {
+        float: right;
+        overflow: visible;
+        margin-right: 25px;
     }
 
 </style>
