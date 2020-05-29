@@ -3,8 +3,10 @@
 namespace app\modules\panel\models;
 
 use yii\base\Model;
+use yii\caching\TagDependency;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use Yii;
 
 /**
  * TeaserSearch represents the model behind the search form of `app\modules\panel\models\Teaser`.
@@ -102,6 +104,11 @@ class TeaserSearch extends Teaser
                 break;
         }
 
-        return $query->all();
+        $cache = Yii::$app->cache;
+        $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType;
+
+        return $cache->getOrSet($key, function () use ($query) {
+            return $query->all();
+        }, 0, new TagDependency(['tags' => Teaser::TAG_TEASER_SEARCH_FRONT]));
     }
 }

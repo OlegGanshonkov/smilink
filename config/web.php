@@ -12,7 +12,8 @@ $config = [
     'bootstrap' => [
         'log',
         'queue',
-        'configManager'
+        'configManager',
+        'devicedetect'
     ],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
@@ -28,7 +29,8 @@ $config = [
             'cookieValidationKey' => 'CXscVCf6VuY6TM-qJoairuFFAvRknD3M',
         ],
         'cache' => [
-            'class' => 'yii\caching\FileCache',
+            'class' => 'yii\redis\Cache',
+            'redis' => 'redis'
         ],
         'user' => [
             'identityClass' => 'app\models\User',
@@ -57,6 +59,7 @@ $config = [
                 ]
             ],
         ],
+        'i18n' => require(__DIR__ . '/i18n.php'),
         'authManager' => [
             'class' => 'yii\rbac\DbManager',
             'defaultRoles' => [
@@ -89,6 +92,9 @@ $config = [
             'formatters' => [
                 'text' => 'app\components\headers\TextPlainHeader',
             ],
+        ],
+        'devicedetect' => [
+            'class' => 'alexandernst\devicedetect\DeviceDetect'
         ],
         'db' => $db,
         'statsDb' => $statsDb,

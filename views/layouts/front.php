@@ -31,30 +31,77 @@ $this->registerJs(
     <?php $this->head() ?>
     <?php if ($uaLighthouse === false): ?>
         <?= ParamsHelper::getParam('seo_google_tm_head') ?>
+
+        <?php if (\Yii::$app->devicedetect->isMobile()): ?>
+            <!--В head сайта один раз подключите библиотеку-->
+            <script src="https://yastatic.net/pcode/adfox/loader.js" crossorigin="anonymous"></script>
+        <?php endif; ?>
     <?php endif; ?>
 </head>
 <body>
-    <?php if ($uaLighthouse === false): ?>
-        <?php $this->beginBody() ?>
-        <?= ParamsHelper::getParam('seo_google_tm_body') ?>
+<?php $this->beginBody() ?>
+<?php if ($uaLighthouse === false): ?>
+    <?= ParamsHelper::getParam('seo_google_tm_body') ?>
+
+    <?php if (\Yii::$app->devicedetect->isMobile()): ?>
+        <!--AdFox START-->
+        <!--yandex_med4good-->
+        <!--Площадка: SMN24 / * / *-->
+        <!--Тип баннера: Перетяжка 100%-->
+        <!--Расположение: <верх страницы>-->
+        <div id="adfox_159075001138844167"></div>
+        <script>
+            window.Ya.adfoxCode.create({
+                ownerId: 339668,
+                containerId: 'adfox_159075001138844167',
+                params: {
+                    pp: 'g',
+                    ps: 'ecfo',
+                    p2: 'y'
+                }
+            });
+        </script>
+
+        <!-- Yandex.RTB R-A-582462-8 -->
+        <div id="yandex_rtb_R-A-582462-8"></div>
+        <script type="text/javascript">
+            (function (w, d, n, s, t) {
+                w[n] = w[n] || [];
+                w[n].push(function () {
+                    Ya.Context.AdvManager.render({
+                        blockId: "R-A-582462-8",
+                        renderTo: "yandex_rtb_R-A-582462-8",
+                        async: true
+                    });
+                });
+                t = d.getElementsByTagName("script")[0];
+                s = d.createElement("script");
+                s.type = "text/javascript";
+                s.src = "//an.yandex.ru/system/context.js";
+                s.async = true;
+                t.parentNode.insertBefore(s, t);
+            })(this, this.document, "yandexContextAsyncCallbacks");
+        </script>
+    <?php else: ?>
+        <?= ParamsHelper::getParam('seo_yandex_rtb_before_content') ?>
+    <?php endif; ?>
+<?php endif; ?>
+
+<?= $content ?>
+
+<?php if ($uaLighthouse === false): ?>
+    <?= ParamsHelper::getParam('seo_yandex_metrika') ?>
+
+    <?php if (\Yii::$app->devicedetect->isMobile()): ?>
+
+    <?php else: ?>
+        <?= ParamsHelper::getParam('seo_yandex_rtb') ?>
     <?php endif; ?>
 
-    <?= ParamsHelper::getParam('seo_yandex_rtb_before_content') ?>
-
-    <?= $content ?>
-
-    <?php if ($uaLighthouse === false): ?>
-        <?= ParamsHelper::getParam('seo_yandex_metrika') ?>
-    <?php endif; ?>
-
-    <?php if ($mainUrl == 'fullnews') { ?>
-
-    <?php } ?>
-
-    <?= ParamsHelper::getParam('seo_yandex_rtb') ?>
     <?= ParamsHelper::getParam('seo_google_analytic') ?>
 
-    <?php $this->endBody() ?>
+<?php endif; ?>
+<?php $this->endBody() ?>
 </body>
 </html>
 <?php $this->endPage() ?>

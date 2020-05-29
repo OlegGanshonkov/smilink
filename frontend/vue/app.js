@@ -3,9 +3,35 @@ import "regenerator-runtime/runtime";
 import Vue from 'vue';
 import VueRouter from 'vue-router';
 import App from './components/App.vue';
+import Main from './components/Main.vue';
+import News from './components/News.vue';
+import FullNews from './components/FullNews.vue';
+import Category from './components/Category.vue';
 
 Vue.use(VueRouter);
 
+const routes = [
+    {
+        path: '/',
+        component: Main
+    },
+    {
+        path: '/news/:newsId',
+        component: News,
+        props: true
+    },
+    {
+        path: '/fullnews/:newsId',
+        component: FullNews,
+        props: true
+    },
+    {
+        path: '/category/:categoryId',
+        component: Category,
+        props: true
+    },
+];
+/*
 const routes = [
     {
         path: '/',
@@ -27,7 +53,7 @@ const routes = [
         props: true
     }
 ];
-
+*/
 /**
  * Asynchronously load view (Webpack Lazy loading compatible)
  * @param {string} name the filename (basename) of the view to load.
@@ -46,5 +72,11 @@ const router = new VueRouter({
 new Vue({
     router,
     el: '#app',
+    data: {
+        yandexRtb01: null
+    },
+    beforeMount: function() {
+        this.yandexRtb01 = this.$el.getAttribute('data-yandexRtb01');
+    },
     render: h => h(App)
 });
