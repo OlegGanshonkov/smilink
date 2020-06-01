@@ -133,6 +133,10 @@
                         <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
                     </div>
 
+                    <div class="cont_colum">
+                        <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                    </div>
+
                     <!-- Yandex.RTB R-A-584591-6 -->
                     <div id="yandex_rtb_R-A-584591-6"></div>
                 </div>
@@ -214,6 +218,13 @@
             sc2.charset = 'utf-8';
             var s2 = document.getElementsByTagName('script')[0];
             s2.parentNode.insertBefore(sc2, s2);
+
+            var sc3 = document.createElement('script');
+            sc3.type = 'text/javascript';
+            sc3.async = true;
+            sc3.src = '//smi2.ru/data/js/95619.js';
+            sc3.charset = 'utf-8';
+            var s3 = document.getElementsByTagName('script')[0];
 
             let script5 = document.getElementById('M584751ScriptRootC906908');
             let script5Source = document.createElement('script');
