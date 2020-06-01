@@ -59,13 +59,13 @@ class RssController extends Controller
         $headers->set('Content-Type', 'application/rss+xml; charset=utf-8');
 
         if ($dataProvider->getCount()) {
-            $response->content = RssView::widget([
+            $content = RssView::widget([
                 'dataProvider' => $dataProvider,
                 'channel' => [
                     'title' => Yii::$app->params['project']['name'],
                     'link' => Url::toRoute('/', true),
                     'description' => 'Новости ',
-                    'language' => Yii::$app->language
+                    'language' => Yii::$app->language,
                 ],
                 'items' => [
                     'title' => function ($model, $widget, \Zelenin\Feed $feed) {
@@ -87,7 +87,7 @@ class RssController extends Controller
                     },
                     'link' => function ($model) {
                         /** @var NewsCompanyRelation $model */
-                        return Url::toRoute(["fullnews/{$model->newsItem->id}"], true);
+                        return Url::toRoute([implode('/', ['fullnews', $model->newsItem->id])], true);
                     },
                     'category' => function ($model) {
                         /** @var NewsCompanyRelation $model */
@@ -100,9 +100,13 @@ class RssController extends Controller
                         return \DateTime::createFromFormat(
                             'Y-m-d H:i:s', date('Y-m-d H:i:s', $model->newsItem->created_at)
                         )->format(DATE_RSS);
-                    },
-                ]
+                    }
+                ],
+
             ]);
+            $response->content = str_replace(
+                ['<item>'], ['<item turbo=true>'], $content
+            ); // Вынужденный костыль
 
         } else {
             throw new NotFoundHttpException('Страница не найдена', 404);
