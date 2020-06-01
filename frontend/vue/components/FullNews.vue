@@ -52,7 +52,7 @@
                 <div class="colum colum_right">
 
                     <div class="cont_colum">
-                        <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
+                        <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                     </div>
 
                 </div>
@@ -128,10 +128,6 @@
                 <div class="colum colum_right">
                     <!-- Yandex.RTB R-A-584591-4 -->
                     <div id="yandex_rtb_R-A-584591-4"></div>
-
-                    <div class="cont_colum">
-                        <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
-                    </div>
 
                     <div class="cont_colum">
                         <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
@@ -211,6 +207,8 @@
             scriptSecondSource.async = true;
             scriptSecond.after(scriptSecondSource);
 
+            /*
+            <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
             var sc2 = document.createElement('script');
             sc2.type = 'text/javascript';
             sc2.async = true;
@@ -218,6 +216,7 @@
             sc2.charset = 'utf-8';
             var s2 = document.getElementsByTagName('script')[0];
             s2.parentNode.insertBefore(sc2, s2);
+            */
 
             var sc3 = document.createElement('script');
             sc3.type = 'text/javascript';
