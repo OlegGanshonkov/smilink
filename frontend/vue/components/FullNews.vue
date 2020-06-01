@@ -264,6 +264,7 @@
                     '        })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex.after(scriptYandexSource);
 
+                /*
                 let yandexRtb01Id = document.getElementById('yandex_rtb_R-A-582462-3');
                 let yandexRtb01 = vm.urlDecode(vm.$root.yandexRtb01);
                 if (yandexRtb01) {
@@ -271,6 +272,7 @@
                     yandexRtb01Source.innerHTML = yandexRtb01;
                     yandexRtb01Id.after(yandexRtb01Source);
                 }
+                 */
 
                 let scriptYandex3 = document.getElementById('yandex_rtb_R-A-584591-3');
                 let scriptYandex3Source = document.createElement('script');
