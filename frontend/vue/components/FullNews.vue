@@ -225,6 +225,7 @@
             sc3.src = '//smi2.ru/data/js/95619.js';
             sc3.charset = 'utf-8';
             var s3 = document.getElementsByTagName('script')[0];
+            s3.parentNode.insertBefore(sc3, s3);
 
             let script5 = document.getElementById('M584751ScriptRootC906908');
             let script5Source = document.createElement('script');
