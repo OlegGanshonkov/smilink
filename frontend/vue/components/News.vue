@@ -32,8 +32,10 @@
                     </div>
 
                     <div class="cont_colum">
-                        <!-- Yandex.RTB R-A-582462-9 -->
-                        <div id="yandex_rtb_R-A-582462-9"></div>
+                        <div style="margin-bottom: 15px;">
+                            <!-- Yandex.RTB R-A-584591-12 -->
+                            <div id="yandex_rtb_R-A-584591-12"></div>
+                        </div>
 
                         <!-- Composite Start -->
                         <div id="M584751ScriptRootC906906"></div>
@@ -241,25 +243,25 @@
             script6.after(script6Source);
 
             if (vm.$isMobile()) {
-                let scriptYandex9 = document.getElementById('yandex_rtb_R-A-582462-9');
-                let scriptYandex9Source = document.createElement('script');
-                scriptYandex9Source.innerHTML = '(function(w, d, n, s, t) {\n' +
-                    '                        w[n] = w[n] || [];\n' +
-                    '                        w[n].push(function() {\n' +
-                    '                            Ya.Context.AdvManager.render({\n' +
-                    '                                blockId: "R-A-582462-9",\n' +
-                    '                                renderTo: "yandex_rtb_R-A-582462-9",\n' +
-                    '                                async: true\n' +
-                    '                            });\n' +
+                let scriptYandex12 = document.getElementById('yandex_rtb_R-A-584591-12');
+                let scriptYandex12Source = document.createElement('script');
+                scriptYandex12Source.innerHTML = '(function(w, d, n, s, t) {\n' +
+                    '                    w[n] = w[n] || [];\n' +
+                    '                    w[n].push(function() {\n' +
+                    '                        Ya.Context.AdvManager.render({\n' +
+                    '                            blockId: "R-A-584591-12",\n' +
+                    '                            renderTo: "yandex_rtb_R-A-584591-12",\n' +
+                    '                            async: true\n' +
                     '                        });\n' +
-                    '                        t = d.getElementsByTagName("script")[0];\n' +
-                    '                        s = d.createElement("script");\n' +
-                    '                        s.type = "text/javascript";\n' +
-                    '                        s.src = "//an.yandex.ru/system/context.js";\n' +
-                    '                        s.async = true;\n' +
-                    '                        t.parentNode.insertBefore(s, t);\n' +
-                    '                    })(this, this.document, "yandexContextAsyncCallbacks");';
-                scriptYandex9.after(scriptYandex9Source);
+                    '                    });\n' +
+                    '                    t = d.getElementsByTagName("script")[0];\n' +
+                    '                    s = d.createElement("script");\n' +
+                    '                    s.type = "text/javascript";\n' +
+                    '                    s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '                    s.async = true;\n' +
+                    '                    t.parentNode.insertBefore(s, t);\n' +
+                    '                })(this, this.document, "yandexContextAsyncCallbacks");';
+                scriptYandex12.after(scriptYandex12Source);
 
             } else {
                 let scriptYandex2 = document.getElementById('yandex_rtb_R-A-584591-2');
