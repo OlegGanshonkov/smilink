@@ -105,7 +105,7 @@ class RssController extends Controller
 
             ]);
             $response->content = str_replace(
-                ['<item>'], ['<item turbo="true>"'], $content
+                ['<item>'], ['<item turbo="true">'], $content
             ); // Вынужденный костыль
 
         } else {
