@@ -2,6 +2,7 @@
 
 namespace app\modules\common\queue;
 
+use app\traits\StatsTrait;
 use yii\base\BaseObject;
 use yii\queue\JobInterface;
 use yii\queue\RetryableJobInterface;
@@ -35,7 +36,7 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     public $ip;
 
     /**
-     * @var yii\base\Model
+     * @var StatsTrait
      */
     public $model;
 
@@ -50,7 +51,9 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
             }
             if (method_exists($this->model, 'insertStat')) {
                 if (
-                    !$this->model->insertStat($this->ip, $this->request, $this->timestamp, $this->category, $this->action)
+                    !$this->model->insertStat(
+                        $this->ip, $this->request, $this->timestamp, $this->category, $this->action, true
+                    )
                 ) {
                     throw new \Exception(
                         'Stat has not created!', 500

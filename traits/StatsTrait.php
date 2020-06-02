@@ -20,9 +20,10 @@ trait StatsTrait
      * @param $timestamp
      * @param string $category
      * @param string $action
+     * @param boolean $noQueue
      * @return bool
      */
-    public function insertStat($ip, $request, $timestamp, $category = 'news', $action = 'view')
+    public function insertStat($ip, $request, $timestamp, $category = 'news', $action = 'view', $noQueue = false)
     {
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
@@ -67,14 +68,16 @@ trait StatsTrait
                 throw new \Exception('IP is not valid', 500);
             }
         } catch (\Exception $exception) {
-            Yii::$app->get('queue')->push(new StatsJob(
-                array_merge(
-                    compact('timestamp', 'ip', 'request', 'category', 'action'),
-                    [
-                        'model' => $this
-                    ]
-                )
-            ));
+            if (!$noQueue) {
+                Yii::$app->get('queue')->push(new StatsJob(
+                    array_merge(
+                        compact('timestamp', 'ip', 'request', 'category', 'action'),
+                        [
+                            'model' => $this
+                        ]
+                    )
+                ));
+            }
             $transaction->rollBack();
         }
     }
