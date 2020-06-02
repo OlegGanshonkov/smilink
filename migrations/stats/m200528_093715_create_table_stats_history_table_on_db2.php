@@ -21,10 +21,10 @@ class m200528_093715_create_table_stats_history_table_on_db2 extends Migration
             'id' => $this->primaryKey(11)->unsigned()->comment('ID'),
             'item' => $this->integer(11)->unsigned()->comment('ID целевой записи'),
             'category' => $this->string(10)->notNull()->comment('Категория'),
-            'c'  => $this->boolean(1)->defaultValue(false)->comment('Кликов'),
-            'v'  => $this->boolean(1)->defaultValue(false)->comment('Просмотров'),
-            'uc' => $this->boolean(1)->defaultValue(false)->comment('Уникальных кликов'),
-            'uv' => $this->boolean(1)->defaultValue(false)->comment('Уникальных просмотров'),
+            'c'  => $this->integer(10)->defaultValue(false)->comment('Кликов'),
+            'v'  => $this->integer(10)->defaultValue(false)->comment('Просмотров'),
+            'uc' => $this->integer(10)->defaultValue(false)->comment('Уникальных кликов'),
+            'uv' => $this->integer(10)->defaultValue(false)->comment('Уникальных просмотров'),
             'created_at' => $this->integer()->unsigned()->comment('Дата создания (unix)'),
         ]);
         $this->createIndex('STATS_HISTORY-item',self::TABLE_NAME, ['item']);

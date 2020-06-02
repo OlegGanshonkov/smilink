@@ -45,24 +45,23 @@ trait StatsTrait
                 $timestamp
             ];
             if ($ip) {
-                if ($ua = $this->createUA($md5, $ua) && $ip = $this->createIP($ip)) {
-                    $stat = Yii::$app->statsDb->createCommand()
-                        ->insert(
-                            Stats::tableName(), compact(
-                                'v', 'c', 'item', 'category', 'ua', 'ip', 'created_at'
-                            )
-                        );
-                    if (!$stat->execute()) {
-                        throw new \Exception(
-                            'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500
-                        );
-                    } else {
-                        $transaction->commit();
-                        return
-                            true;
-                    }
+                $ua = $this->createUA($md5, $ua);
+                $ip = $this->createIP($ip);
+
+                $stat = Yii::$app->statsDb->createCommand()
+                    ->insert(
+                        Stats::tableName(), compact(
+                            'v', 'c', 'item', 'category', 'ua', 'ip', 'created_at'
+                        )
+                    );
+                if (!$stat->execute()) {
+                    throw new \Exception(
+                        'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500
+                    );
                 } else {
-                    throw new \Exception('не удалось получить ID - IP или UA', 500);
+                    $transaction->commit();
+                    return
+                        true;
                 }
             } else {
                 throw new \Exception('IP is not valid', 500);
