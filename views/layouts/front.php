@@ -62,15 +62,15 @@ $this->registerJs(
             });
         </script>
 
-        <!-- Yandex.RTB R-A-582462-8 -->
-        <div id="yandex_rtb_R-A-582462-8"></div>
+        <!-- Yandex.RTB R-A-584591-11 -->
+        <div id="yandex_rtb_R-A-584591-11"></div>
         <script type="text/javascript">
-            (function (w, d, n, s, t) {
+            (function(w, d, n, s, t) {
                 w[n] = w[n] || [];
-                w[n].push(function () {
+                w[n].push(function() {
                     Ya.Context.AdvManager.render({
-                        blockId: "R-A-582462-8",
-                        renderTo: "yandex_rtb_R-A-582462-8",
+                        blockId: "R-A-584591-11",
+                        renderTo: "yandex_rtb_R-A-584591-11",
                         async: true
                     });
                 });
