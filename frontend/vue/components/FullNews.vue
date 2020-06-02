@@ -65,6 +65,9 @@
         </div>
 
         <div v-else>
+            <!-- Yandex.RTB R-A-584591-10 -->
+            <div id="yandex_rtb_R-A-584591-10"></div>
+
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum">
@@ -402,6 +405,26 @@
                     '                                    t.parentNode.insertBefore(s, t);\n' +
                     '                                })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex8.after(scriptYandex8Source);
+
+                let scriptYandex10 = document.getElementById('yandex_rtb_R-A-584591-10');
+                let scriptYandex10Source = document.createElement('script');
+                scriptYandex10Source.innerHTML = '(function(w, d, n, s, t) {\n' +
+                    '                    w[n] = w[n] || [];\n' +
+                    '                    w[n].push(function() {\n' +
+                    '                        Ya.Context.AdvManager.render({\n' +
+                    '                            blockId: "R-A-584591-10",\n' +
+                    '                            renderTo: "yandex_rtb_R-A-584591-10",\n' +
+                    '                            async: true\n' +
+                    '                        });\n' +
+                    '                    });\n' +
+                    '                    t = d.getElementsByTagName("script")[0];\n' +
+                    '                    s = d.createElement("script");\n' +
+                    '                    s.type = "text/javascript";\n' +
+                    '                    s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '                    s.async = true;\n' +
+                    '                    t.parentNode.insertBefore(s, t);\n' +
+                    '                })(this, this.document, "yandexContextAsyncCallbacks");';
+                scriptYandex10.after(scriptYandex10Source);
 
             }
         }

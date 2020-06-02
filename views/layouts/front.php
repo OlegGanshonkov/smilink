@@ -45,18 +45,18 @@ $this->registerJs(
 
     <?php if (\Yii::$app->devicedetect->isMobile()): ?>
         <!--AdFox START-->
-        <!--yandex_med4good-->
+        <!--yandex_lifesmi-->
         <!--Площадка: SMN24 / * / *-->
         <!--Тип баннера: Перетяжка 100%-->
         <!--Расположение: <верх страницы>-->
-        <div id="adfox_159075001138844167"></div>
+        <div id="adfox_159107925185369444"></div>
         <script>
             window.Ya.adfoxCode.create({
-                ownerId: 339668,
-                containerId: 'adfox_159075001138844167',
+                ownerId: 352224,
+                containerId: 'adfox_159107925185369444',
                 params: {
                     pp: 'g',
-                    ps: 'ecfo',
+                    ps: 'ecrk',
                     p2: 'y'
                 }
             });
