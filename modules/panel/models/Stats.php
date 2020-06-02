@@ -38,6 +38,12 @@ class Stats extends StatsActiveRecord
     const ITEM_CATEGORY_TEASER = 'teaser';
 
     /**
+     * Действие
+     */
+    const ACTION_VIEW = 'view';
+    const ACTION_CLICK = 'click';
+
+    /**
      * @var integer
      * See StatsSearch
      */

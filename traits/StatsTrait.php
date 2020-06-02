@@ -2,15 +2,83 @@
 
 namespace app\traits;
 
+use app\modules\common\queue\StatsJob;
+use app\modules\panel\models\Stats;
 use app\modules\panel\models\StatsIP;
 use app\modules\panel\models\StatsUserAgent;
 use yii\helpers\Html;
+use yii;
 
 /**
  * For stats
  */
 trait StatsTrait
 {
+    /**
+     * @param $ip
+     * @param $request
+     * @param $timestamp
+     * @param string $category
+     * @param string $action
+     * @return bool
+     */
+    public function insertStat($ip, $request, $timestamp, $category = 'news', $action = 'view')
+    {
+        $transaction = Yii::$app->getDb()->beginTransaction();
+        try {
+            list($item, $category, $ua, $md5, $ip, $v, $c, $created_at) = [
+                /** ID целевой записи */
+                $this->id,
+                /** Категория */
+                $category,
+                /** Строка user agent */
+                $request->userAgent,
+                /** Хеш user agent */
+                md5($request->userAgent),
+                /** IP адрес */
+                ip2long($ip),
+                /** Клик/Просмотр */
+                $action == Stats::ACTION_VIEW  ? true : false,
+                $action == Stats::ACTION_CLICK ? true : false,
+                /** Timestamp */
+                $timestamp
+            ];
+            if ($ip) {
+                if ($ua = $this->createUA($md5, $ua) && $ip = $this->createIP($ip)) {
+                    $stat = Yii::$app->statsDb->createCommand()
+                        ->insert(
+                            Stats::tableName(), compact(
+                                'v', 'c', 'item', 'category', 'ua', 'ip', 'created_at'
+                            )
+                        );
+                    if (!$stat->execute()) {
+                        throw new \Exception(
+                            'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500
+                        );
+                    } else {
+                        $transaction->commit();
+                        return
+                            true;
+                    }
+                } else {
+                    throw new \Exception('не удалось получить ID - IP или UA', 500);
+                }
+            } else {
+                throw new \Exception('IP is not valid', 500);
+            }
+        } catch (\Exception $exception) {
+            Yii::$app->get('queue')->push(new StatsJob(
+                array_merge(
+                    compact('timestamp', 'ip', 'request', 'category', 'action'),
+                    [
+                        'model' => $this
+                    ]
+                )
+            ));
+            $transaction->rollBack();
+        }
+    }
+
     /**
      * @param $md5
      * @param $ua
@@ -54,5 +122,18 @@ trait StatsTrait
                 }
             }
         }
+    }
+
+    /**
+     * @param $ip
+     * @param $request
+     * @param $timestamp
+     * @param string $category
+     * @param string $action
+     * @return bool
+     */
+    public function manually($ip, $request, $timestamp, $category = 'news', $action = 'view')
+    {
+        return $this->insertStat($ip, $request, $timestamp, $category, $action);
     }
 }

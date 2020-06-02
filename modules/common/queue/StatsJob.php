@@ -1,0 +1,85 @@
+<?php
+
+namespace app\modules\common\queue;
+
+use yii\base\BaseObject;
+use yii\queue\JobInterface;
+use yii\queue\RetryableJobInterface;
+use yii;
+
+/**
+ * Class StatsJob
+ *
+ * @package app\modules\common\queue
+ */
+class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
+{
+    /**
+     * @var string
+     */
+    public $category, $action;
+
+    /**
+     * @var integer
+     */
+    public $timestamp;
+
+    /**
+     * @var yii\web\Request
+     */
+    public $request;
+
+    /**
+     * @var array
+     */
+    public $ip;
+
+    /**
+     * @var yii\base\Model
+     */
+    public $model;
+
+    /**
+     * @param \yii\queue\Queue $queue
+     */
+    public function execute($queue)
+    {
+        try {
+            if (is_int($this->ip)) {
+                $this->ip = long2ip($this->ip);
+            }
+            if (method_exists($this->model, 'insertStat')) {
+                if (
+                    !$this->model->insertStat($this->ip, $this->request, $this->timestamp, $this->category, $this->action)
+                ) {
+                    throw new \Exception(
+                        'Stat has not created!', 500
+                    );
+                }
+            } else {
+                throw new \Exception(
+                    'Method - insertStat, has not exist in model: ' . get_class($this->model), 500
+                );
+            }
+        } catch (\Exception $exception) {
+            throw new
+                \RuntimeException($exception->getMessage(), $exception->getCode());
+        }
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function getTtr()
+    {
+        return 1 * 60;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function canRetry($attempt, $error)
+    {
+        return $error instanceof \RuntimeException;
+    }
+}
