@@ -65,6 +65,9 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
                 );
             }
         } catch (\Exception $exception) {
+            Yii::error(
+                $exception->getMessage(), __METHOD__
+            );
             throw new
                 \RuntimeException($exception->getMessage(), $exception->getCode());
         }
