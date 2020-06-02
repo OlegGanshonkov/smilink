@@ -3,11 +3,15 @@
 namespace app\controllers\api\v1;
 
 use app\controllers\api\BaseApiController;
+use app\modules\panel\models\News;
 use app\modules\panel\models\NewsSearch;
+use app\modules\panel\models\Stats;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 use yii\rest\ViewAction;
 use yii\rest\IndexAction;
+use yii\web\NotFoundHttpException;
 
 /**
  * Class FullnewsController
@@ -33,9 +37,65 @@ class FullnewsController extends BaseApiController
         return [
             'view' => [
                 'class' => ViewAction::class,
-                'modelClass' => $this->modelClass,
+                'findModel' => function ($id) {
+                    return $this->findModel($id);
+                },
+                'modelClass' => News::class
             ],
         ];
+    }
+
+    /**
+     * @return array
+     */
+    public function verbs()
+    {
+        return [
+            'view' => ['get'],
+            'stat' => ['post'],
+        ];
+    }
+
+    /**
+     * @param $id
+     * @return News
+     * @throws NotFoundHttpException
+     */
+    public function findModel($id)
+    {
+        $model = $this->modelClass::findOne($id);
+        if ($model === null) {
+            throw new NotFoundHttpException();
+        }
+
+        $model->insertStat(
+            $_SERVER['REMOTE_ADDR'],
+            \Yii::$app->request,
+            (new \DateTime())->getTimestamp(),
+            Stats::ITEM_CATEGORY_FULL_NEWS,
+            Stats::ACTION_VIEW
+        );
+
+        return $model;
+    }
+
+    public function actionStat()
+    {
+        $post = json_decode(file_get_contents('php://input'), true);
+        $id = ArrayHelper::getValue($post, 'id');
+
+        $model = $this->modelClass::findOne($id);
+        if ($model === null) {
+            throw new NotFoundHttpException();
+        }
+
+        return $model->insertStat(
+            $_SERVER['REMOTE_ADDR'],
+            \Yii::$app->request,
+            (new \DateTime())->getTimestamp(),
+            Stats::ITEM_CATEGORY_FULL_NEWS,
+            Stats::ACTION_CLICK
+        );
     }
 
 }

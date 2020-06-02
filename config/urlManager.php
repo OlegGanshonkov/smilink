@@ -8,11 +8,23 @@ return [
     'rules' => [
         ['class' => 'yii\rest\UrlRule',
             'controller' => [
-                'api/v1/news',
-                'api/v1/fullnews',
                 'api/v1/teaser',
                 'api/v1/categories',
             ]
+        ],
+        [
+            'class' => 'yii\rest\UrlRule',
+            'controller' => ['api/v1/news',],
+            'extraPatterns' => [
+                'POST /stat' => 'stat',
+            ],
+        ],
+        [
+            'class' => 'yii\rest\UrlRule',
+            'controller' => ['api/v1/fullnews',],
+            'extraPatterns' => [
+                'POST /stat' => 'stat',
+            ],
         ],
         [
             'class' => 'app\components\NewsUrlRule',

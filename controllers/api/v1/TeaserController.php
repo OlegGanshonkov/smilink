@@ -43,7 +43,7 @@ class TeaserController extends BaseApiController
     public function verbs()
     {
         return [
-            'index' => ['GET'],
+            'index' => ['get'],
         ];
     }
 

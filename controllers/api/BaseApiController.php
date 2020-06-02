@@ -3,6 +3,7 @@
 namespace app\controllers\api;
 
 use yii\filters\ContentNegotiator;
+use yii\filters\VerbFilter;
 use yii\rest\ActiveController;
 use yii\web\Response;
 
@@ -23,7 +24,11 @@ class BaseApiController extends ActiveController
                 'formats' => [
                     'application/json' => Response::FORMAT_JSON
                 ],
-            ]
+            ],
+            [
+                'class' => VerbFilter::className(),
+                'actions' => $this->verbs(),
+            ],
         ];
     }
 }

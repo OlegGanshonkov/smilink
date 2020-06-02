@@ -26,7 +26,7 @@
                          :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
                         <div class="text_img">
                             <p class="text_img_p">{{ news.name }}</p>
-                            <a href="" class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
+                            <a class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
                         </div>
                         <div class="mask"></div>
                     </div>
@@ -94,7 +94,7 @@
                          :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
                         <div class="text_img">
                             <p class="text_img_p">{{ news.name }}</p>
-                            <a href="" class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
+                            <a class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
                         </div>
                         <div class="mask"></div>
                     </div>
@@ -172,8 +172,16 @@
         },
         methods: {
             showNews(newsId) {
-                let routeData = this.$router.resolve({path: '/fullnews/' + newsId});
-                window.open(routeData.href, '_blank');
+                let vm = this;
+
+                axios.post('/api/v1/' + 'fullnews/stat', {
+                    id: newsId,
+                }).then(function (response) {
+                    let routeData = vm.$router.resolve({path: '/fullnews/' + newsId});
+                    window.open(routeData.href, '_blank');
+                }).catch(function (error) {
+                    console.log(error);
+                });
             },
             urlDecode(str) {
                 return decodeURIComponent((str + '').replace(/\+/g, '%20'));

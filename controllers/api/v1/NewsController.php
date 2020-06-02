@@ -5,6 +5,8 @@ namespace app\controllers\api\v1;
 use app\controllers\api\BaseApiController;
 use app\modules\panel\models\News;
 use app\modules\panel\models\NewsSearch;
+use app\modules\panel\models\Stats;
+use yii\helpers\ArrayHelper;
 use yii\rest\ViewAction;
 use yii\rest\IndexAction;
 use yii\web\NotFoundHttpException;
@@ -51,13 +53,25 @@ class NewsController extends BaseApiController
     /**
      * @return array
      */
+    public function verbs()
+    {
+        return [
+            'index' => ['get'],
+            'view' => ['get'],
+            'stat' => ['post'],
+        ];
+    }
+
+    /**
+     * @return array
+     */
     protected function prepareData()
     {
         $modelClass = $this->modelClass;
         /** @var NewsSearch $searchModel */
         $searchModel = new $modelClass();
         $result = [];
-        foreach (News::BLOCK_TYPES as $key => $blockType){
+        foreach (News::BLOCK_TYPES as $key => $blockType) {
             $searchModel->blockType = $key;
             $result[$key] = $searchModel->searchFront();
         }
@@ -76,7 +90,34 @@ class NewsController extends BaseApiController
             throw new NotFoundHttpException();
         }
 
+        $model->insertStat(
+            $_SERVER['REMOTE_ADDR'],
+            \Yii::$app->request,
+            (new \DateTime())->getTimestamp(),
+            Stats::ITEM_CATEGORY_NEWS,
+            Stats::ACTION_VIEW
+        );
+
         return $model;
+    }
+
+    public function actionStat()
+    {
+        $post = json_decode(file_get_contents('php://input'), true);
+        $id = ArrayHelper::getValue($post, 'id');
+
+        $model = $this->modelClass::findOne($id);
+        if ($model === null) {
+            throw new NotFoundHttpException();
+        }
+
+        return $model->insertStat(
+            $_SERVER['REMOTE_ADDR'],
+            \Yii::$app->request,
+            (new \DateTime())->getTimestamp(),
+            Stats::ITEM_CATEGORY_NEWS,
+            Stats::ACTION_CLICK
+        );
     }
 
 }

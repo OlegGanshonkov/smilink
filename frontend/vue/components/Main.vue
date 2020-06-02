@@ -91,8 +91,16 @@
         },
         methods: {
             showNews(newsId) {
-                let routeData = this.$router.resolve({path: 'news/' + newsId});
-                window.open(routeData.href, '_blank');
+                let vm = this;
+
+                axios.post('/api/v1/' + 'news/stat', {
+                    id: newsId,
+                }).then(function (response) {
+                    let routeData = vm.$router.resolve({path: 'news/' + newsId});
+                    window.open(routeData.href, '_blank');
+                }).catch(function (error) {
+                    console.log(error);
+                });
             },
         },
         mounted() {

@@ -37,6 +37,15 @@ class CategoriesController extends BaseApiController
         ];
     }
 
+    /**
+     * @return array
+     */
+    public function verbs()
+    {
+        return [
+            'view' => ['get'],
+        ];
+    }
 
     /**
      * @param $id
