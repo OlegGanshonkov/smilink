@@ -1,6 +1,7 @@
 <?php
 
 use yii\db\Migration;
+use yii\helpers\Console;
 
 /**
  * Class m200528_112845_migrate_stat_table
