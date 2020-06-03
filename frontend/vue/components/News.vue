@@ -176,12 +176,10 @@
 
                 axios.post('/api/v1/' + 'fullnews/stat', {
                     id: newsId,
-                }).then(function (response) {
-                    let routeData = vm.$router.resolve({path: '/fullnews/' + newsId});
-                    window.open(routeData.href, '_blank');
-                }).catch(function (error) {
-                    console.log(error);
                 });
+
+                let routeData = vm.$router.resolve({path: '/fullnews/' + newsId});
+                window.open(routeData.href, '_blank');
             },
             urlDecode(str) {
                 return decodeURIComponent((str + '').replace(/\+/g, '%20'));
