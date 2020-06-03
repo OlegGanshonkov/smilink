@@ -112,7 +112,7 @@
                         </div>
 
                         <div class="colum_cont">
-                            <ul class="ul_center_colum">
+                            <ul id="content_container" class="ul_center_colum">
                                 <li>
                                     <template>
                                         <div>
@@ -237,7 +237,7 @@
             script5Source.async = true;
             script5.after(script5Source);
 
-            let script906908 = document.getElementById('M584751ScriptRootC918257');
+            let script906908 = document.getElementById('content_container');
             let script906908Source = document.createElement('script');
             script906908Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.918257.js');
             script906908Source.async = true;
