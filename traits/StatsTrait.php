@@ -22,14 +22,14 @@ trait StatsTrait
     /**
      * @return array
      */
-    private function getInsertIds() {
+    public function getInsertIds() {
         return $this->insertIds;
     }
 
     /**
      * @param array $insertIds
      */
-    private function setInsertIds($insertIds) {
+    public function setInsertIds($insertIds) {
         $this->insertIds = $insertIds;
     }
 
@@ -67,12 +67,24 @@ trait StatsTrait
                 $ua = $this->createUA($md5, $ua);
                 $ip = $this->createIP($ip);
 
-                $stat = Yii::$app->statsDb->createCommand()
-                    ->insert(
-                        Stats::tableName(), compact(
-                            'v', 'c', 'item', 'category', 'ua', 'ip', 'created_at'
-                        )
-                    );
+                if ($this->getInsertIds()){
+                    $columns = ['v', 'c', 'item', 'category', 'ua', 'ip', 'created_at'];
+                    $data = [];
+                    foreach ($this->getInsertIds() as $insertId){
+                        $data[] = [$v, $c, $insertId, $category, $ua, $ip, $created_at];
+
+                    }
+                    $stat = Yii::$app->statsDb->createCommand()
+                        ->batchInsert(Stats::tableName(), $columns, $data);
+                } else {
+                    $stat = Yii::$app->statsDb->createCommand()
+                        ->insert(
+                            Stats::tableName(), compact(
+                                'v', 'c', 'item', 'category', 'ua', 'ip', 'created_at'
+                            )
+                        );
+                }
+
                 if (!$stat->execute()) {
                     throw new \Exception(
                         'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500
