@@ -60,7 +60,7 @@ class StatsSearch extends Stats
             'id' => $this->id,
         ]);
 
-        $query->cache(3600)->select([
+        $query->select([
             'id' => new Expression('id'),
             'item' => new Expression('item'),
             'totalC' => new Expression('SUM(CASE WHEN c = 1 THEN 1 ELSE 0 END)'),
