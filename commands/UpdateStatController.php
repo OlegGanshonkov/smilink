@@ -124,16 +124,21 @@ class UpdateStatController extends Controller
      */
     public function baseStatQuery($item, $category, $limit, $interval)
     {
-        return Stats::find()
-            ->where(
-                compact('item', 'category')
-            )->andWhere(
-                "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
-            )->groupBy(
-                'ua, item, ip'
-            )->orderBy(
-                "uv ASC, uc ASC"
-            )->limit($limit);
+        $stat =
+            Stats::find()
+                ->where(
+                    compact('item', 'category')
+                )->andWhere(
+                    "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
+                )->groupBy(
+                    'ua, item, ip'
+                )->orderBy(
+                    "uv ASC, uc ASC"
+                );
+        if ($limit) {
+            $stat->limit($limit);
+        }
+        return $stat;
     }
 
     /**
