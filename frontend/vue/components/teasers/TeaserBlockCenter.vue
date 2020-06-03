@@ -97,6 +97,7 @@
         .teaser {
             border:2px dashed #FF4742;
             margin-bottom: 10px;
+            padding: 0px;
         }
 
         .teaser a {

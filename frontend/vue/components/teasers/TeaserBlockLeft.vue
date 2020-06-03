@@ -4,8 +4,8 @@
         <div id="teaserBlockLeft">
             <div class="teaser" v-for="(item, index) in teasers">
                 <a :href="item.url" target="_blank">
-                    <div class="image col-xs-4"><img :src="item.image"/></div>
-                    <p class="col-xs-8">{{ item.name }}</p>
+                    <div class="image col-md-4 col-xs-4"><img :src="item.image"/></div>
+                    <p class="col-md-8 col-xs-8">{{ item.name }}</p>
                 </a>
                 <div class="endItem"></div>
             </div>
@@ -96,6 +96,7 @@
             height: 75px;
             width: 100px;
             overflow: hidden;
+            padding: 0px;
         }
         .teaser p {
             flex: 1 0;
