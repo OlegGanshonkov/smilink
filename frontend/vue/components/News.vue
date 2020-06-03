@@ -10,7 +10,7 @@
                     </div>
 
                     <div class="cont_colum">
-                        <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
+                        <!-- <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left> -->
 
                         <div class="colum_cont">
                             <!-- Composite Start -->
@@ -41,7 +41,7 @@
                         <div id="M584751ScriptRootC906906"></div>
                         <!-- Composite End -->
 
-                        <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+                        <!-- <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center> -->
 
                         <!-- Composite Start -->
                         <div id="M584751ScriptRootC906911"></div>
