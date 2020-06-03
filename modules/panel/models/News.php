@@ -297,7 +297,7 @@ class News extends ActiveRecord
                 return $model->getThumbUploadUrl('image', 'thumb_big');
             },
             'content' => function ($model) {
-                $code = '<div id="M584751ScriptRootC918257"></div>';
+                $code = '<div style="padding: 10px 0px;"><div id="M584751ScriptRootC918257"></div></div>';
                 preg_match_all("#<p>(.*)</p>#", $model->content, $matches);
                 $p = count(ArrayHelper::getValue($matches, '0'));
                 $num = round($p/2);

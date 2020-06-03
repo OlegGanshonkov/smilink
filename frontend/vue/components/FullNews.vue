@@ -32,7 +32,7 @@
                         </div>
 
                         <div class="colum_cont">
-                            <ul class="ul_center_colum">
+                            <ul id="content_container" class="ul_center_colum">
                                 <li>
                                     <template>
                                         <div>
