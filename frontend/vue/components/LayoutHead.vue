@@ -2,6 +2,9 @@
     <div>
         <div class="content_top">
             <div class="head">
+                <div id="logo">
+                    <a href="/" target="_blank"><img src="/images/logo.png" /></a>
+                </div>
                 <ul class="top_ul ul_menu">
                     <li :class="'ittem li-' + index" v-for="(item, index) in category">
                         <a :href="item.url" target="_blank">
@@ -231,10 +234,12 @@
     }
 
     .head {
+        /*
         background: url(/images/logo.png);
         background-position: left center;
         background-size: auto 60px;
         background-repeat: no-repeat;
+        */
         display: -webkit-box;
         display: -ms-flexbox;
         display: flex;
@@ -246,7 +251,7 @@
         align-items: center;
         width: 1200px;
         max-width: 100%;
-        padding: 20px 0px;
+        padding: 0px;
         margin: 0 auto;
     }
 
@@ -277,7 +282,7 @@
         -webkit-box-flex: 1;
         -ms-flex-positive: 1;
         flex-grow: 1;
-        padding-left: 220px;
+        padding-left: 50px;
     }
 
     .ul_menu li {
