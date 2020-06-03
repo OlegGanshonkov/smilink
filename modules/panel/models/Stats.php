@@ -11,6 +11,7 @@ use yii\helpers\ArrayHelper;
  * @property integer $id
  * @property string $ua
  * @property string $ip
+ * @property string $category
  * @property string $item ID целевой записи
  * @property integer $v Просмотр
  * @property integer $uv Уникальный просмотр
@@ -166,41 +167,5 @@ class Stats extends StatsActiveRecord
     public function getId()
     {
         return $this->getPrimaryKey();
-    }
-
-    /**
-     * @param int $limit
-     * @param bool $uv
-     * @param bool $uc
-     * @return bool
-     */
-    public function setUnique($limit = 2000, $uv = true, $uc = true)
-    {
-        $query =
-            (new self())::find()
-                ->where(
-                    'DATE_FORMAT(FROM_UNIXTIME(`created_at`), "%Y-%m-%d") = CURDATE()'
-                )->groupBy(
-                    'ua, item, ip'
-                )->orderBy(
-                    "uv ASC, uc ASC"
-                )->limit(
-                    $limit
-                );
-        if ($query->count()) {
-            foreach ($query->all() as $item) {
-                if ($item->uv)
-                    continue;
-                if ($item->uc)
-                    return true;
-                if ($item->v) {
-                    $item->updateAttributes(compact('uv'));
-                }
-                if ($item->c) {
-                    $item->updateAttributes(compact('uc'));
-                }
-            }
-        }
-        return true;
     }
 }

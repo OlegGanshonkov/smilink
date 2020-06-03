@@ -2,8 +2,13 @@
 
 namespace app\commands;
 
+use app\modules\panel\models\News;
+use app\modules\panel\models\NewsQuery;
 use app\modules\panel\models\Stats;
+use app\modules\panel\models\StatsHistory;
 use yii\console\Controller;
+use yii\db\Expression;
+use yii\helpers\Console;
 
 /**
  * Class UpdateStatController
@@ -12,12 +17,151 @@ use yii\console\Controller;
  */
 class UpdateStatController extends Controller
 {
+    public $runningProcess;
+
+    /**
+     * @inheritdoc
+     */
+    public function init()
+    {
+        $this->runningProcess =
+            exec('ps aux | grep -i "php yii update-stat/move-history" | grep -v grep | wc -l');
+    }
+
+    /**
+     * @param int $countsProcess
+     */
+    public function actionIndex($countsProcess = 20)
+    {
+        if (!$this->runningProcess) {
+            exec("php yii update-stat/move-history > /dev/null &");
+        }
+        for ($i = 1; $i <= $countsProcess; $i++) {
+            system("php yii update-stat/set-unique > /dev/null &");
+        }
+        Console::stdout("Запущен(о) $countsProcess процесс(a/ов)" . PHP_EOL);
+    }
+
     /**
      * @param int $limit
+     * @param bool $uv
+     * @param bool $uc
+     * @param string $interval
      * @return bool
      */
-    public function actionIndex($limit = 5000)
+    public function actionSetUnique($limit = 1000, $uv = true, $uc = true, $interval = '- INTERVAL 0 DAY')
     {
-        return (new Stats())->setUnique($limit);
+        /**
+         * Базовый запрос категорий
+         * @return $this
+         */
+        $queryCategory = Stats::find()
+            ->where(
+                "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
+            )->groupBy(
+                'category'
+            );
+
+        /**
+         * Основной процесс обновления
+         */
+        foreach ($queryCategory->all() as $category) {
+            /** @var Stats $category */
+            switch ($category->category) {
+                case 'news':
+                    foreach (News::find()->all() as $news) {
+                        $this->statUpdate($news->id, $category->category, $uc, $uv, $limit, $interval);
+                    }
+                    break;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * @param string $interval
+     * @throws Exception
+     */
+    public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
+    {
+        if ($this->actionSetUnique(false,true, true, $interval)) {
+            $query =
+                Stats::find()->select([
+                    'item' => new Expression('item'),
+                    'category'   => new Expression('category'),
+                    'created_at' => new Expression('created_at'),
+                    'c'  => new Expression('SUM(CASE WHEN c  = 1 THEN 1 ELSE 0 END)'),
+                    'uc' => new Expression('SUM(CASE WHEN uc = 1 THEN 1 ELSE 0 END)'),
+                    'v'  => new Expression('SUM(CASE WHEN v  = 1 THEN 1 ELSE 0 END)'),
+                    'uv' => new Expression('SUM(CASE WHEN uv = 1 THEN 1 ELSE 0 END)'),
+                ])->where(
+                    "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
+                )->groupBy(
+                    'item'
+                );
+
+            foreach ($query->asArray()->all() as $item) {
+                if ($stats = new StatsHistory($item)) {
+                    if (!$stats->save()) {
+                        throw new Exception('Stats history has not saved!');
+                    } else {
+                        Stats::deleteAll("
+                            DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}
+                            AND `item` = {$item['item']}
+                        ");
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * @param $item
+     * @param $category
+     * @param $limit
+     * @param $interval
+     * @return NewsQuery
+     */
+    public function baseStatQuery($item, $category, $limit, $interval)
+    {
+        return Stats::find()
+            ->where(
+                compact('item', 'category')
+            )->andWhere(
+                "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
+            )->groupBy(
+                'ua, item, ip'
+            )->orderBy(
+                "uv ASC, uc ASC"
+            )->limit($limit);
+    }
+
+    /**
+     * @param $item
+     * @param $category
+     * @param $limit
+     * @param $interval
+     * @param $uv
+     * @param $uc
+     * @return bool
+     */
+    public function statUpdate($item, $category, $uv, $uc, $limit, $interval)
+    {
+        /**
+         * @var Stats $item
+         */
+        foreach ($this->baseStatQuery($item, $category, $limit, $interval)->all() as $item) {
+            if ($item->uv)
+                continue;
+            if ($item->uc)
+                return true;
+            if ($item->v) {
+                $item->updateAttributes(compact('uv'));
+            }
+            if ($item->c) {
+                $item->updateAttributes(compact('uc'));
+            }
+        }
+        return true;
     }
 }
