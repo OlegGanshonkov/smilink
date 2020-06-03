@@ -237,6 +237,12 @@
             script5Source.async = true;
             script5.after(script5Source);
 
+            let script906908 = document.getElementById('M584751ScriptRootC918257');
+            let script906908Source = document.createElement('script');
+            script906908Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.918257.js');
+            script906908Source.async = true;
+            script906908.after(script906908Source);
+
             if (vm.$isMobile()) {
                 let scriptYandex12 = document.getElementById('yandex_rtb_R-A-584591-12');
                 let scriptYandex12Source = document.createElement('script');

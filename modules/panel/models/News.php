@@ -297,7 +297,12 @@ class News extends ActiveRecord
                 return $model->getThumbUploadUrl('image', 'thumb_big');
             },
             'content' => function ($model) {
-                return $model->content;
+                $code = '<div id="M584751ScriptRootC918257"></div>';
+                preg_match_all("#<p>(.*)</p>#", $model->content, $matches);
+                $p = count(ArrayHelper::getValue($matches, '0'));
+                $num = round($p/2);
+                $newP = ArrayHelper::getValue($matches[0], $num-1);
+                return str_replace($newP, $newP.$code, $model->content);
             },
             'source' => function ($model) {
                 return $model->source_url;
