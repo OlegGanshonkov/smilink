@@ -32,7 +32,7 @@
                         </div>
 
                         <div class="colum_cont">
-                            <ul class="ul_center_colum">
+                            <ul id="content_container" class="ul_center_colum">
                                 <li>
                                     <template>
                                         <div>
@@ -67,8 +67,6 @@
         </div>
 
         <div v-else>
-            <!-- Yandex.RTB R-A-584591-10 -->
-            <div id="yandex_rtb_R-A-584591-10"></div>
 
             <div class="content">
                 <div class="colum colum_left">
@@ -112,7 +110,7 @@
                         </div>
 
                         <div class="colum_cont">
-                            <ul class="ul_center_colum">
+                            <ul id="content_container" class="ul_center_colum">
                                 <li>
                                     <template>
                                         <div>
@@ -236,6 +234,12 @@
             script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
             script5Source.async = true;
             script5.after(script5Source);
+
+            let script906908 = document.getElementById('content_container');
+            let script906908Source = document.createElement('script');
+            script906908Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.918257.js');
+            script906908Source.async = true;
+            script906908.after(script906908Source);
 
             if (vm.$isMobile()) {
                 let scriptYandex12 = document.getElementById('yandex_rtb_R-A-584591-12');
@@ -407,26 +411,6 @@
                     '                                    t.parentNode.insertBefore(s, t);\n' +
                     '                                })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex8.after(scriptYandex8Source);
-
-                let scriptYandex10 = document.getElementById('yandex_rtb_R-A-584591-10');
-                let scriptYandex10Source = document.createElement('script');
-                scriptYandex10Source.innerHTML = '(function(w, d, n, s, t) {\n' +
-                    '                    w[n] = w[n] || [];\n' +
-                    '                    w[n].push(function() {\n' +
-                    '                        Ya.Context.AdvManager.render({\n' +
-                    '                            blockId: "R-A-584591-10",\n' +
-                    '                            renderTo: "yandex_rtb_R-A-584591-10",\n' +
-                    '                            async: true\n' +
-                    '                        });\n' +
-                    '                    });\n' +
-                    '                    t = d.getElementsByTagName("script")[0];\n' +
-                    '                    s = d.createElement("script");\n' +
-                    '                    s.type = "text/javascript";\n' +
-                    '                    s.src = "//an.yandex.ru/system/context.js";\n' +
-                    '                    s.async = true;\n' +
-                    '                    t.parentNode.insertBefore(s, t);\n' +
-                    '                })(this, this.document, "yandexContextAsyncCallbacks");';
-                scriptYandex10.after(scriptYandex10Source);
 
             }
         }

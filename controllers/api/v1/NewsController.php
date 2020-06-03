@@ -71,9 +71,11 @@ class NewsController extends BaseApiController
         /** @var NewsSearch $searchModel */
         $searchModel = new $modelClass();
         $result = [];
+        $insertIds = [];
         foreach (News::BLOCK_TYPES as $key => $blockType) {
             $searchModel->blockType = $key;
             $result[$key] = $searchModel->searchFront();
+            $insertIds = ArrayHelper::getColumn($result);
         }
         return $result;
     }

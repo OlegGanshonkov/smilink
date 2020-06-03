@@ -15,6 +15,25 @@ use yii;
 trait StatsTrait
 {
     /**
+     * @var array
+     */
+    private $insertIds;
+
+    /**
+     * @return array
+     */
+    private function getInsertIds() {
+        return $this->insertIds;
+    }
+
+    /**
+     * @param array $insertIds
+     */
+    private function setInsertIds($insertIds) {
+        $this->insertIds = $insertIds;
+    }
+
+    /**
      * @param $ip
      * @param $request
      * @param $timestamp
