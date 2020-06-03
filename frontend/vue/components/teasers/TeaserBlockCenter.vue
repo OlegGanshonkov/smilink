@@ -85,11 +85,39 @@
     }
 
     @media screen and (max-width: 768px) {
+        #teaserBlockCenter{
+            margin:0px !important;
+        }
 
-        #teaserBlockCenter .teaser {
-            overflow: visible;
-            text-align: left;
-            margin-bottom: 15px;
+        h2 {
+            width: 100%;
+            text-decoration: none;
+            border-bottom: 1px solid red;
+        }
+        .teaser {
+            border:2px dashed #FF4742;
+            margin-bottom: 10px;
+        }
+
+        .teaser a {
+            display: flex;
+            -ms-flex-wrap: inherit;
+            flex-wrap: inherit;
+        }
+
+        .teaser .image  {
+            height: 75px;
+            width: 100px;
+            overflow: hidden;
+            margin: 0px;
+        }
+        .teaser p {
+            flex: 1 0;
+            padding-top: 5px;
+            padding-right: 5px;
+            padding-left: 5px;
+        }
+        .teaser .image img {
         }
     }
 

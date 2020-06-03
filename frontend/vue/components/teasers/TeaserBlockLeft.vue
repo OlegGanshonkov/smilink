@@ -4,8 +4,8 @@
         <div id="teaserBlockLeft">
             <div class="teaser" v-for="(item, index) in teasers">
                 <a :href="item.url" target="_blank">
-                    <div class="image col-md-4"><img :src="item.image"/></div>
-                    <p class="col-md-8">{{ item.name }}</p>
+                    <div class="image col-xs-4"><img :src="item.image"/></div>
+                    <p class="col-xs-8">{{ item.name }}</p>
                 </a>
                 <div class="endItem"></div>
             </div>
@@ -42,7 +42,7 @@
     #teaserBlockLeft {
     }
 
-    #teaserBlockLeft .teaser {
+    .teaser {
         margin-bottom: 15px;
         overflow: visible;
     }
@@ -73,6 +73,35 @@
         .teaser .image {
             padding-right: 10px;
             padding-left: 0px;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        h2 {
+            width: 100%;
+            text-decoration: none;
+            border-bottom: 1px solid red;
+        }
+        .teaser {
+            border:2px dashed #FF4742;
+            margin-bottom: 10px;
+        }
+
+        .teaser a {
+            -ms-flex-wrap: inherit;
+            flex-wrap: inherit;
+        }
+
+        .teaser .image  {
+            height: 75px;
+            width: 100px;
+            overflow: hidden;
+        }
+        .teaser p {
+            flex: 1 0;
+            padding-top: 5px;
+        }
+        .teaser .image img {
         }
     }
 
