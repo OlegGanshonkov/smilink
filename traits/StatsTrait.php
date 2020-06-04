@@ -44,7 +44,6 @@ trait StatsTrait
      */
     public function insertStat($ip, $request, $timestamp, $category = 'news', $action = 'view', $noQueue = false)
     {
-        $ip = long2ip(mt_rand());
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
             list($item, $category, $ua, $md5, $ip, $v, $c, $created_at) = [
