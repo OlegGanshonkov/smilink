@@ -12,11 +12,11 @@
                         </a>
                     </li>
                 </ul>
-                <ul class="top_ul ul_currency">
-                    <li class="ittem li-1"><span class="red_text bold">USD</span> <span id="usd">73,86</span></li>
-                    <li class="ittem li-2"><span class="red_text bold">EUR</span> <span id="eur">79,93</span></li>
+                <ul class="top_ul ul_currency" v-if="exchange">
+                    <li class="ittem li-1" ><span class="red_text bold">USD</span> <span id="usd">{{ exchange.usd }}</span></li>
+                    <li class="ittem li-2" ><span class="red_text bold">EUR</span> <span id="eur">{{ exchange.eur }}</span></li>
                 </ul>
-                <span style="display: none;" class="date date-0">7 мая 2020</span>
+                <span style="" class="date date-0">{{ currentDate }}</span>
             </div>
         </div>
     </div>
@@ -50,11 +50,20 @@
                         'url': '/category/' + 5,
                         'name': 'ЗДОРОВЬЕ'
                     }
-                ]
+                ],
+                exchange: null,
+                currentDate: null
             }
         },
-        methods: {},
+        methods: {
+            urlDecode(str) {
+                return decodeURIComponent((str + '').replace(/\+/g, '%20'));
+            },
+        },
         mounted() {
+            let vm = this;
+            vm.exchange = JSON.parse(vm.urlDecode(vm.$root.exchange));
+            vm.currentDate = vm.urlDecode(vm.$root.currentDate);
         }
     }
 </script>
