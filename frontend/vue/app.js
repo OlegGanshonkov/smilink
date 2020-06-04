@@ -73,9 +73,13 @@ new Vue({
     router,
     el: '#app',
     data: {
-        yandexRtb01: null
+        yandexRtb01: null,
+        exchange: null,
+        currentDate: null
     },
     beforeMount: function() {
+        this.currentDate = this.$el.getAttribute('data-currentDate');
+        this.exchange = this.$el.getAttribute('data-exchange');
         this.yandexRtb01 = this.$el.getAttribute('data-yandexRtb01');
     },
     render: h => h(App)
