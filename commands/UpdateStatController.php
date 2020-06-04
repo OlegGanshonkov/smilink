@@ -3,7 +3,6 @@
 namespace app\commands;
 
 use app\modules\panel\models\News;
-use app\modules\panel\models\NewsQuery;
 use app\modules\panel\models\Stats;
 use app\modules\panel\models\StatsHistory;
 use yii\console\Controller;
@@ -34,7 +33,7 @@ class UpdateStatController extends Controller
     public function actionIndex($countsProcess = 20)
     {
         if (!$this->runningProcess) {
-            exec("php yii update-stat/move-history > /dev/null &");
+            system("php yii update-stat/move-history > /dev/null &");
         }
         for ($i = 1; $i <= $countsProcess; $i++) {
             system("php yii update-stat/set-unique > /dev/null &");
@@ -55,7 +54,7 @@ class UpdateStatController extends Controller
          */
         $queryCategory = Stats::find()
             ->where(
-                "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
+                "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = (CURDATE() {$interval})"
             )->groupBy(
                 'category'
             );
@@ -133,20 +132,20 @@ class UpdateStatController extends Controller
     {
         $stat =
             Stats::find()
-                ->andWhere(
-                    "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
+                ->where(
+                    "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = (CURDATE() {$interval})"
                 )->groupBy(
                     'ua, ip'
                 );
         if ($v) {
-            $stat->where(
+            $stat->andWhere(
                 compact('item', 'category', 'v')
             )->orderBy(
                 "uv ASC"
             );
         }
         if ($c) {
-            $stat->where(
+            $stat->andWhere(
                 compact('item', 'category', 'c')
             )->orderBy(
                 "uc ASC"
