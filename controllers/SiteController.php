@@ -2,9 +2,12 @@
 
 namespace app\controllers;
 
+use app\modules\panel\models\News;
+use app\modules\panel\models\Stats;
 use Yii;
 use yii\filters\AccessControl;
 use yii\web\Controller;
+use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\filters\VerbFilter;
 use app\models\LoginForm;
@@ -63,6 +66,16 @@ class SiteController extends Controller
      */
     public function actionIndex()
     {
+        $model = News::findOne(4);
+
+        $model->insertStat(
+            $_SERVER['REMOTE_ADDR'],
+            \Yii::$app->request,
+            (new \DateTime())->getTimestamp(),
+            Stats::ITEM_CATEGORY_NEWS,
+            Stats::ACTION_VIEW
+        );
+
         return $this->render('index');
     }
 
