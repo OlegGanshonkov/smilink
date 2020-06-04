@@ -17,7 +17,7 @@ $config = [
     ],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
-        '@npm'   => '@vendor/npm-asset',
+        '@npm' => '@vendor/npm-asset',
     ],
     'components' => [
         'assetManager' => [
@@ -46,19 +46,7 @@ $config = [
             // for the mailer to send real emails.
             'useFileTransport' => true,
         ],
-        'log' => [
-            'traceLevel' => YII_DEBUG ? 3 : 0,
-            'targets' => [
-                [
-                    'enabled' => true,
-                    'class' => 'yii\log\DbTarget',
-                    'levels' => ['error', 'warning'],
-                    'except' => [
-                        'yii\web\HttpException:404',
-                    ],
-                ]
-            ],
-        ],
+        'log' => require(__DIR__ . '/log.php'),
         'i18n' => require(__DIR__ . '/i18n.php'),
         'authManager' => [
             'class' => 'yii\rbac\DbManager',

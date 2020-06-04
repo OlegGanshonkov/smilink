@@ -24,7 +24,7 @@ class UpdateStatController extends Controller
     public function init()
     {
         $this->runningProcess =
-            exec('ps aux | grep -i "php yii update-stat/move-history" | grep -v grep | wc -l');
+            system('ps aux | grep -i "php yii update-stat/move-history" | grep -v grep | wc -l');
     }
 
     /**
@@ -33,10 +33,10 @@ class UpdateStatController extends Controller
     public function actionIndex($countsProcess = 20)
     {
         if (!$this->runningProcess) {
-            echo shell_exec("php yii update-stat/move-history"); //  > /dev/null &
+            system("php yii update-stat/move-history > /dev/null &");
         }
         for ($i = 1; $i <= $countsProcess; $i++) {
-            echo shell_exec("php yii update-stat/set-unique"); //  > /dev/null &
+            system("php yii update-stat/set-unique > /dev/null &");
         }
         Console::stdout("Запущен(о) $countsProcess процесс(a/ов)" . PHP_EOL);
     }
@@ -48,6 +48,7 @@ class UpdateStatController extends Controller
      */
     public function actionSetUnique($limit = 1000, $interval = '- INTERVAL 0 DAY')
     {
+        \Yii::info('set-unique', 'stat');
         /**
          * Базовый запрос категорий
          * @return $this
@@ -77,7 +78,6 @@ class UpdateStatController extends Controller
                     break;
             }
         }
-        echo PHP_EOL . "SetUnique";
         return true;
     }
 
@@ -88,7 +88,7 @@ class UpdateStatController extends Controller
      */
     public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
     {
-        echo PHP_EOL . "Move history";
+        \Yii::info('move-history', 'stat');
 
         if ($this->actionSetUnique( false, $interval)) {
             $query =

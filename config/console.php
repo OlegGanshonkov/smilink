@@ -29,14 +29,7 @@ $config = [
         'cache' => [
             'class' => 'yii\caching\FileCache',
         ],
-        'log' => [
-            'targets' => [
-                [
-                    'class' => 'yii\log\DbTarget',
-                    'levels' => ['error', 'warning'],
-                ],
-            ],
-        ],
+        'log' => require(__DIR__ . '/log.php'),
         'authManager' => [
             'class' => 'yii\rbac\DbManager'
         ],
