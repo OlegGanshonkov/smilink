@@ -250,7 +250,7 @@
                 script919625Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.919625.js');
                 script919625Source.async = true;
                 script919625.after(script919625Source);
-                
+
                 let scriptYandex12 = document.getElementById('yandex_rtb_R-A-584591-12');
                 let scriptYandex12Source = document.createElement('script');
                 scriptYandex12Source.innerHTML = '(function(w, d, n, s, t) {\n' +

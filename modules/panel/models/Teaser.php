@@ -39,9 +39,11 @@ class Teaser extends \yii\db\ActiveRecord
 
     const BLOCK_TYPE_LEFT = 1;
     const BLOCK_TYPE_CENTER = 2;
+    const BLOCK_TYPE_IN_TEXT = 3;
     const BLOCK_TYPES = [
         self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
         self::BLOCK_TYPE_CENTER => 'blockTypeCenter',
+        self::BLOCK_TYPE_IN_TEXT => 'blockTypeInText',
     ];
 
     const TAG_TEASER_SEARCH_FRONT = 'teaserSearchFront';

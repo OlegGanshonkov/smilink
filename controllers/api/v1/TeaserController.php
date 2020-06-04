@@ -48,7 +48,7 @@ class TeaserController extends BaseApiController
     }
 
     /**
-     * @return ActiveDataProvider
+     * @return array
      * @throws \Exception
      */
     protected function searchTeasers()

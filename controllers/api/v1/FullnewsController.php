@@ -68,6 +68,8 @@ class FullnewsController extends BaseApiController
             throw new NotFoundHttpException();
         }
 
+        $this->addExtCode($model);
+
         $model->insertStat(
             $_SERVER['REMOTE_ADDR'],
             \Yii::$app->request,
@@ -96,6 +98,21 @@ class FullnewsController extends BaseApiController
             Stats::ITEM_CATEGORY_FULL_NEWS,
             Stats::ACTION_CLICK
         );
+    }
+
+    /**
+     * @param $model
+     */
+    public function addExtCode($model)
+    {
+        $code = '<div style="padding: 10px 0px;"><div id="M584751ScriptRootC918257"></div></div>';
+        preg_match_all("#<p>(.*)</p>#", $model->content, $matches);
+        if ($matches){
+            $p = count(ArrayHelper::getValue($matches, '0'));
+            $num = round($p / 2);
+            $newP = ArrayHelper::getValue($matches[0], $num - 1);
+            $model->content = str_replace($newP, $newP . $code, $model->content);
+        }
     }
 
 }
