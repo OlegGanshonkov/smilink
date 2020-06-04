@@ -44,12 +44,10 @@ class UpdateStatController extends Controller
 
     /**
      * @param int $limit
-     * @param bool $uv
-     * @param bool $uc
      * @param string $interval
      * @return bool
      */
-    public function actionSetUnique($limit = 1000, $uv = true, $uc = true, $interval = '- INTERVAL 0 DAY')
+    public function actionSetUnique($limit = 1000, $interval = '- INTERVAL 0 DAY')
     {
         /**
          * Базовый запрос категорий
@@ -70,12 +68,12 @@ class UpdateStatController extends Controller
             switch ($category->category) {
                 case Stats::ITEM_CATEGORY_NEWS:
                     foreach (News::find()->all() as $news) {
-                        $this->statUpdate($news->id, $category->category, $uc, $uv, $limit, $interval);
+                        $this->statUpdate($news->id, $category->category, $limit, $interval);
                     }
                     break;
                 case Stats::ITEM_CATEGORY_FULL_NEWS:
                     foreach (News::find()->all() as $news) {
-                        $this->statUpdate($news->id, $category->category, $uc, $uv, $limit, $interval);
+                        $this->statUpdate($news->id, $category->category, $limit, $interval);
                     }
                     break;
             }
@@ -90,7 +88,7 @@ class UpdateStatController extends Controller
      */
     public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
     {
-        if ($this->actionSetUnique(false,true, true, $interval)) {
+        if ($this->actionSetUnique( false, $interval)) {
             $query =
                 Stats::find()->select([
                     'item' => new Expression('item'),
@@ -131,19 +129,29 @@ class UpdateStatController extends Controller
      * @param bool $c
      * @return $this
      */
-    public function baseStatQuery($item, $category, $limit, $interval, $v = true, $c = false)
+    public function baseStatQuery($item, $category, $limit, $interval, $v = false, $c = false)
     {
         $stat =
             Stats::find()
-                ->where(
-                    compact('item', 'category', 'v', 'c')
-                )->andWhere(
+                ->andWhere(
                     "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
                 )->groupBy(
-                    'ua, item, ip'
-                )->orderBy(
-                    "uv ASC, uv ASC"
+                    'ua, ip'
                 );
+        if ($v) {
+            $stat->where(
+                compact('item', 'category', 'v')
+            )->orderBy(
+                "uv ASC"
+            );
+        }
+        if ($c) {
+            $stat->where(
+                compact('item', 'category', 'c')
+            )->orderBy(
+                "uc ASC"
+            );
+        }
         if ($limit) {
             $stat->limit($limit);
         }
@@ -156,17 +164,17 @@ class UpdateStatController extends Controller
      * @param $category
      * @param $limit
      * @param $interval
-     * @param $uv
-     * @param $uc
+     * @param boolean $uv
+     * @param boolean $uc
      * @return bool
      */
-    public function statUpdate($item, $category, $uv, $uc, $limit, $interval)
+    public function statUpdate($item, $category, $limit, $interval, $uv = true, $uc = true)
     {
         /**
          * Обновление уникальных просмотров
          * @var Stats $item
          */
-        foreach ($this->baseStatQuery($item, $category, $limit, $interval)->all() as $item) {
+        foreach ($this->baseStatQuery($item, $category, $limit, $interval, true, false)->all() as $item) {
             if ($item->uv)
                 return true;
             if ($item->v) {
