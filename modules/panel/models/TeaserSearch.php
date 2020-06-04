@@ -102,6 +102,11 @@ class TeaserSearch extends Teaser
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 $query->limit(3);
                 break;
+            case Teaser::BLOCK_TYPE_IN_TEXT:
+                $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->where(['not in', 'teaser.id', $this->exclude]);
+                $query->limit(5);
+                break;
         }
 
         $cache = Yii::$app->cache;

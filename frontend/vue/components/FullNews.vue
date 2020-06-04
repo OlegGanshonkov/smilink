@@ -182,6 +182,28 @@
         methods: {
             urlDecode(str) {
                 return decodeURIComponent((str + '').replace(/\+/g, '%20'));
+            },
+            replaceTeaserInText() {
+                let vm = this;
+                let teasersInText = vm.news.content.match(/\[teaser\]/g);
+                if (teasersInText !== null && teasersInText.length > 0) {
+                    for (let i = 0; i < teasersInText.length; i++) {
+                        vm.news.content = vm.news.content.replace("[teaser]", vm.createTeaserInText(i));
+                    }
+                }
+            },
+            createTeaserInText(key) {
+                let vm = this;
+                let teaser = vm.teasers[3][key];
+                let teaserStr = '';
+                if (typeof teaser != "undefined") {
+                    teaserStr = '<div class="teaserInText">';
+                    teaserStr += '<a href="' + teaser.url + '" target="_blank">';
+                    teaserStr += '<div class="image"><img src="' + teaser.image + '"/></div>';
+                    teaserStr += '<p>' + teaser.name + '</p>';
+                    teaserStr += '</a></div>';
+                }
+                return teaserStr;
             }
         },
         mounted() {
@@ -190,12 +212,20 @@
             let request = axios.get('/api/v1/' + 'fullnews/' + vm.newsId);
             request.then(function (response) {
                 vm.news = response.data;
+
+                let requestTeasers = axios.get('/api/v1/' + 'teaser');
+                requestTeasers.then(function (response) {
+                    vm.teasers = response.data;
+                    vm.replaceTeaserInText();
+                });
             })
 
             let requestTeasers = axios.get('/api/v1/' + 'teaser');
             requestTeasers.then(function (response) {
                 vm.teasers = response.data;
+
             });
+
 
             // Подгрузка сторонних ресурсов
             let scriptFirst = document.getElementById('M584751ScriptRootC906903');
@@ -443,6 +473,7 @@
     .center_img {
         min-height: 250px;
     }
+
     .img_top_right {
         float: right;
         overflow: visible;

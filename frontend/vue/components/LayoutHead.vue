@@ -2057,4 +2057,32 @@
     .ul_menu a:hover {
         color: red;
     }
+
+    .teaserInText {
+        border:2px dashed #FF4742;
+        margin-top: 8px;
+        margin-bottom: 8px;
+    }
+
+    .teaserInText a {
+        display: flex;
+        color: black;
+        line-height: 16px;
+    }
+    .teaserInText a:hover {
+        color: rgb(0, 123, 255);
+    }
+
+    .teaserInText .image  {
+        height: 75px;
+        width: 100px;
+        overflow: hidden;
+        padding: 0px;
+    }
+    .teaserInText p {
+        flex: 1 0;
+        padding: 5px 5px 0px 5px;
+    }
+    .teaserInText .image img {
+    }
 </style>
