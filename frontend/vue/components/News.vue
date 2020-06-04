@@ -38,7 +38,7 @@
                         </div>
 
                         <!-- Composite Start -->
-                        <div id="M584751ScriptRootC906906"></div>
+                        <div id="M584751ScriptRootC919625"></div>
                         <!-- Composite End -->
 
                         <!-- <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center> -->
@@ -205,11 +205,7 @@
             scriptFirstSource.async = true;
             scriptFirst.after(scriptFirstSource);
 
-            let scriptSecond = document.getElementById('M584751ScriptRootC906906');
-            let scriptSecondSource = document.createElement('script');
-            scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906906.js');
-            scriptSecondSource.async = true;
-            scriptSecond.after(scriptSecondSource);
+
 
             var sc = document.createElement('script');
             sc.type = 'text/javascript';
@@ -249,6 +245,12 @@
             script6.after(script6Source);
 
             if (vm.$isMobile()) {
+                let script919625 = document.getElementById('M584751ScriptRootC919625');
+                let script919625Source = document.createElement('script');
+                script919625Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.919625.js');
+                script919625Source.async = true;
+                script919625.after(script919625Source);
+                
                 let scriptYandex12 = document.getElementById('yandex_rtb_R-A-584591-12');
                 let scriptYandex12Source = document.createElement('script');
                 scriptYandex12Source.innerHTML = '(function(w, d, n, s, t) {\n' +
@@ -270,6 +272,12 @@
                 scriptYandex12.after(scriptYandex12Source);
 
             } else {
+                let scriptSecond = document.getElementById('M584751ScriptRootC906906');
+                let scriptSecondSource = document.createElement('script');
+                scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906906.js');
+                scriptSecondSource.async = true;
+                scriptSecond.after(scriptSecondSource);
+
                 let scriptYandex2 = document.getElementById('yandex_rtb_R-A-584591-2');
                 let scriptYandex2Source = document.createElement('script');
                 scriptYandex2Source.innerHTML = '(function(w, d, n, s, t) {\n' +
