@@ -43,9 +43,6 @@
 
                         <!-- <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center> -->
 
-                        <!-- Composite Start -->
-                        <div id="M584751ScriptRootC906911"></div>
-                        <!-- Composite End -->
 
                     </div>
                 </div>
@@ -61,9 +58,7 @@
 
                 </div>
                 <div class="full_center" >
-                    <!-- Composite Start -->
-                    <div id="M584751ScriptRootC906908"></div>
-                    <!-- Composite End -->
+
                 </div>
             </div>
         </div>
@@ -232,17 +227,7 @@
             var s3 = document.getElementsByTagName('script')[0];
             s3.parentNode.insertBefore(sc3, s3);
 
-            let script5 = document.getElementById('M584751ScriptRootC906911');
-            let script5Source = document.createElement('script');
-            script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906911.js');
-            script5Source.async = true;
-            script5.after(script5Source);
 
-            let script6 = document.getElementById('M584751ScriptRootC906908');
-            let script6Source = document.createElement('script');
-            script6Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
-            script6Source.async = true;
-            script6.after(script6Source);
 
             if (vm.$isMobile()) {
                 let script919625 = document.getElementById('M584751ScriptRootC919625');
@@ -277,6 +262,18 @@
                 scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906906.js');
                 scriptSecondSource.async = true;
                 scriptSecond.after(scriptSecondSource);
+
+                let script5 = document.getElementById('M584751ScriptRootC906911');
+                let script5Source = document.createElement('script');
+                script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906911.js');
+                script5Source.async = true;
+                script5.after(script5Source);
+
+                let script6 = document.getElementById('M584751ScriptRootC906908');
+                let script6Source = document.createElement('script');
+                script6Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
+                script6Source.async = true;
+                script6.after(script6Source);
 
                 let scriptYandex2 = document.getElementById('yandex_rtb_R-A-584591-2');
                 let scriptYandex2Source = document.createElement('script');
