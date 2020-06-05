@@ -27,6 +27,7 @@
         "developit/yii2-jcrop": "*",
         "zelenin/yii2-rss": "~0.1",
         "kartik-v/yii2-widget-select2": "dev-master",
+        "kartik-v/yii2-widget-datetimepicker": "1.4.4",
         "yii2tech/config": "*",
         "yiisoft/yii2-redis": "~2.0.0",
         "samdark/sitemap": "^2.0",
