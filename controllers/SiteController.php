@@ -66,16 +66,6 @@ class SiteController extends Controller
      */
     public function actionIndex()
     {
-        $model = News::findOne(4);
-
-        $model->insertStat(
-            $_SERVER['REMOTE_ADDR'],
-            \Yii::$app->request,
-            (new \DateTime())->getTimestamp(),
-            Stats::ITEM_CATEGORY_NEWS,
-            Stats::ACTION_VIEW
-        );
-
         return $this->render('index');
     }
 
