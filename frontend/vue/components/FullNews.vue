@@ -59,9 +59,7 @@
 
                 </div>
                 <div class="full_center">
-                    <!-- Composite Start -->
-                    <div id="M584751ScriptRootC906908"></div>
-                    <!-- Composite End -->
+
                 </div>
             </div>
         </div>
@@ -253,11 +251,7 @@
             var s3 = document.getElementsByTagName('script')[0];
             s3.parentNode.insertBefore(sc3, s3);
 
-            let script5 = document.getElementById('M584751ScriptRootC906908');
-            let script5Source = document.createElement('script');
-            script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
-            script5Source.async = true;
-            script5.after(script5Source);
+
 
             let script906908 = document.getElementById('content_container');
             let script906908Source = document.createElement('script');
@@ -292,6 +286,12 @@
                     '                })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex12.after(scriptYandex12Source);
             } else {
+                let script5 = document.getElementById('M584751ScriptRootC906908');
+                let script5Source = document.createElement('script');
+                script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
+                script5Source.async = true;
+                script5.after(script5Source);
+
                 let scriptSecond = document.getElementById('M584751ScriptRootC906906');
                 let scriptSecondSource = document.createElement('script');
                 scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906906.js');
