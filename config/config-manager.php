@@ -143,6 +143,14 @@ return [
             'inputOptions' => [
                 'type' => 'codeMirrorJS'
             ],
+        ],
+        'stat_cache_dependency_time' => [
+            'label' => 'Время жизни кеша (в секундах)',
+            'description' => '(числовое значение)',
+            'rules' => [
+                ['integer'],
+            ],
+            'value' => '0',
         ]
     ],
 ];

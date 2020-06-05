@@ -110,6 +110,10 @@ JS
                                     [
                                         'label' => 'SEO',
                                         'url' => ['config/seo'],
+                                    ],
+                                    [
+                                        'label' => 'Статистика',
+                                        'url' => ['config/stat'],
                                     ]
                                 ],
                             ]
