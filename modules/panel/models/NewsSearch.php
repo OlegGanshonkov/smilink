@@ -18,12 +18,17 @@ class NewsSearch extends News
     public $blockType;
 
     /**
+     * @var int
+     */
+    public $company;
+
+    /**
      * {@inheritdoc}
      */
     public function rules()
     {
         return [
-            [['id', 'created_at', 'updated_at', 'status', 'category', 'blockType'], 'integer'],
+            [['id', 'created_at', 'updated_at', 'status', 'category', 'blockType', 'company'], 'integer'],
             [['name',], 'safe'],
         ];
     }
@@ -70,6 +75,10 @@ class NewsSearch extends News
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ]);
+
+        if ($this->company) {
+            $query->joinWith('companyRelation')->andWhere([NewsCompanyRelation::tableName() . '.company' => $this->company]);
+        }
 
         $query->andFilterWhere(['like', 'name', $this->name]);
 

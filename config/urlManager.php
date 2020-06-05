@@ -32,6 +32,8 @@ return [
         [
             'class' => 'app\components\RssUrlRule',
         ],
+        '/panel/news/company/<id:\d+>' => 'panel/news/company',
+
         // Frontend routes
         '/' => 'site/index',
         '/news/<id:\d+>' => 'site/index',

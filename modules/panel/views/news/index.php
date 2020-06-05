@@ -6,6 +6,7 @@ use \yii\widgets\Pjax;
 
 /* @var $this yii\web\View */
 /* @var $dataProvider yii\data\ActiveDataProvider */
+/* @var $searchModel app\modules\panel\models\NewsSearch */
 
 $this->registerCss(<<<CSS
     .modal-dialog {
@@ -45,6 +46,21 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'options' => [
                                     'style' => 'width: 4%'
                                 ]
+                            ],
+                            [
+                                'attribute' => 'company', 'format' => 'raw',
+                                'filter' => \app\modules\panel\models\NewsCompany::getFilter(),
+                                'value' => function ($model) use ($searchModel) {
+                                    /** @var \app\modules\panel\models\News $model */
+                                    $companyId = $searchModel->company;
+                                    if ($companyId){
+                                        $company = $model->getCompany($companyId)->one();
+                                        return $company ? $company->name : '-';
+                                    } else {
+                                        $companies = \yii\helpers\ArrayHelper::getColumn($model->getAllCompanies()->all(), 'name');
+                                        return $companies ? implode(',', $companies) : '-';
+                                    }
+                                }
                             ],
                             [
                                 'attribute' => 'name', 'format' => 'raw',

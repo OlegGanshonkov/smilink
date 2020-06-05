@@ -115,4 +115,12 @@ class NewsCompany extends ActiveRecord
         }
         parent::afterSave($insert, $changedAttributes);
     }
+
+    /**
+     * @return array
+     */
+    public static function getFilter()
+    {
+        return ArrayHelper::map(NewsCompany::find()->asArray()->all(), 'id', 'name');
+    }
 }

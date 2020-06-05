@@ -4,6 +4,7 @@ namespace app\modules\panel\models;
 
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveRecord;
+use yii\helpers\ArrayHelper;
 
 /**
  * NewsCategory model
@@ -92,5 +93,13 @@ class NewsCategory extends ActiveRecord
     public function getId()
     {
         return $this->getPrimaryKey();
+    }
+
+    /**
+     * @return array
+     */
+    public static function getFilter()
+    {
+        return ArrayHelper::map(NewsCategory::find()->asArray()->all(), 'id', 'name');
     }
 }

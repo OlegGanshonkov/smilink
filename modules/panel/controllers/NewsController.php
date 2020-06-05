@@ -39,6 +39,9 @@ class NewsController extends BaseController
             ],
             'delete' => [
                 'class' => 'app\modules\common\actions\panel\news\DeleteAction'
+            ],
+            'delete-company' => [
+                'class' => 'app\modules\common\actions\panel\news\DeleteCompanyAction'
             ]
         ];
     }
@@ -61,6 +64,22 @@ class NewsController extends BaseController
 
         return $this->render('index', compact(
             'dataProvider', 'searchModel', 'category', 'newsCategoryDataProvider'
+        ));
+    }
+
+    /**
+     * Lists all news filtered by company
+     * @param $id
+     * @return mixed
+     */
+    public function actionCompany($id)
+    {
+        $searchModel = new NewsSearch();
+        $searchModel->company = $id;
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        return $this->render('company', compact(
+            'dataProvider', 'searchModel'
         ));
     }
 }

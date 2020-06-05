@@ -256,6 +256,25 @@ class News extends ActiveRecord
     }
 
     /**
+     * @param $companyId
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompany($companyId)
+    {
+        return $this->hasOne(NewsCompany::class, ['id' => 'company'])
+            ->via('companyRelation')->andWhere([NewsCompany::tableName() . '.id' => $companyId]);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAllCompanies()
+    {
+        return $this->hasMany(NewsCompany::class, ['id' => 'company'])
+            ->via('companyRelation');
+    }
+
+    /**
      * @return \yii\db\ActiveQuery
      */
     public function getCompanies()

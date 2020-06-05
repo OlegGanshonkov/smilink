@@ -46,7 +46,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'attribute' => 'name', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\News $model */
-                                    return $model->name;
+                                    return Html::a($model->name, '/panel/news/company/'.$model->id, ['class'=>'btn btn-primary']);
                                 }
                             ],
                             'status',
