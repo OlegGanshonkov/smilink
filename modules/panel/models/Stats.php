@@ -114,11 +114,13 @@ class Stats extends StatsActiveRecord
     public function attributeLabels()
     {
         return [
-            'news' => 'ID новости',
+            'item' => 'ID записи',
+            'category' => 'Категория',
             'totalV' => 'Показы',
             'totalUV' => 'Уник. показы',
             'totalC' => 'Клики',
             'totalUC' => 'Уник. клики',
+            'us'  => 'UTM источник',
         ];
     }
 
@@ -129,6 +131,44 @@ class Stats extends StatsActiveRecord
     public static function find()
     {
         return new StatsQuery(get_called_class());
+    }
+
+    /**
+     * Возвращает mapping: category code => label.
+     *
+     * @param bool $name
+     *
+     * @return array|mixed
+     */
+    public static function getCategoryName($name = false)
+    {
+        $category = [
+            self::ITEM_CATEGORY_FULL_NEWS => 'Новости (FULL NEWS)',
+            self::ITEM_CATEGORY_NEWS => 'Новости (NEWS)',
+            self::ITEM_CATEGORY_TEASER => 'Тизеры',
+        ];
+        if ($name) {
+            return $category[$name];
+        } else {
+            return $category;
+        }
+    }
+
+    /**
+     * @param bool $name
+     *
+     * Возвращает мэппинг CSS-классов для категорий.
+     *
+     * @return array
+     */
+    public static function getCategoryCssStyle($name = false)
+    {
+        $category = [
+            self::ITEM_CATEGORY_FULL_NEWS => 'info',
+            self::ITEM_CATEGORY_NEWS => 'success',
+            self::ITEM_CATEGORY_TEASER => 'danger',
+        ];
+        return $category[$name];
     }
 
     /**

@@ -2,6 +2,8 @@
 
 use yii\grid\GridView;
 use \yii\widgets\Pjax;
+use \app\modules\panel\models\Stats;
+use \yii\helpers\Html;
 
 /* @var $this yii\web\View */
 /* @var $dataProvider yii\data\ActiveDataProvider */
@@ -9,6 +11,8 @@ use \yii\widgets\Pjax;
 $this->title = Yii::t('app', 'Статистика');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+
+<?= $this->render('_search-stats', compact('searchModel')) ?>
 
 <div class="panel">
     <div class="panel-body">
@@ -20,10 +24,42 @@ $this->params['breadcrumbs'][] = $this->title;
                         'filterModel' => $searchModel,
                         'columns' => [
                             [
-                                'attribute' => 'news', 'format' => 'raw',
+                                'attribute' => 'item', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    return $model->recordItem->id;
+                                    return Html::tag('span',
+                                        $model->item, [
+                                            'class' => 'label label-' . Stats::getCategoryCssStyle($model->category)
+                                        ]
+                                    );
+                                },
+                                'options' => [
+                                    'style' => 'width: 4%'
+                                ]
+                            ],
+                            [
+                                'attribute' => 'category', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\Stats $model */
+                                    return Html::tag('span',
+                                        Stats::getCategoryName($model->category), [
+                                            'class' => 'label label-' . Stats::getCategoryCssStyle($model->category)
+                                        ]
+                                    );
+                                },
+                                'options' => [
+                                    'style' => 'width: 4%'
+                                ]
+                            ],
+                            [
+                                'attribute' => 'us', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\Stats $model */
+                                    return Html::tag('span',
+                                        $model->us ? $model->us : '(не задано)', [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
@@ -33,7 +69,11 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'attribute' => 'totalV', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    return $model->totalV;
+                                    return Html::tag('span',
+                                        $model->totalV, [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
@@ -43,7 +83,11 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'attribute' => 'totalUV', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    return $model->totalUV;
+                                    return Html::tag('span',
+                                        $model->totalUV, [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
@@ -53,7 +97,11 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'attribute' => 'totalC', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    return $model->totalC;
+                                    return Html::tag('span',
+                                        $model->totalC, [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
@@ -63,7 +111,11 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'attribute' => 'totalUC', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    return $model->totalUC;
+                                    return Html::tag('span',
+                                        $model->totalUC, [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
