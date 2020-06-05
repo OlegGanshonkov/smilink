@@ -8,6 +8,7 @@ use app\modules\panel\models\StatsHistory;
 use yii\console\Controller;
 use yii\db\Expression;
 use yii\helpers\Console;
+use yii;
 
 /**
  * Class UpdateStatController
@@ -16,15 +17,28 @@ use yii\helpers\Console;
  */
 class UpdateStatController extends Controller
 {
+    /**
+     * @var integer
+     */
     public $runningProcess;
+
+    /**
+     * @var string
+     */
+    public $basePath;
 
     /**
      * @inheritdoc
      */
     public function init()
     {
-        $this->runningProcess =
-            system('ps aux | grep -i "php yii update-stat/move-history" | grep -v grep | wc -l');
+        if ($this->basePath = Yii::$app->basePath) {
+            $this->runningProcess = exec(
+                "ps aux | grep -i 'php {$this->basePath}/yii update-stat/move-history' | grep -v grep | wc -l"
+            );
+        } else {
+            throw new \Exception('unknown base path', 500);
+        }
     }
 
     /**
@@ -33,10 +47,10 @@ class UpdateStatController extends Controller
     public function actionIndex($countsProcess = 20)
     {
         if (!$this->runningProcess) {
-            system("php yii update-stat/move-history > /dev/null");
+            system("php {$this->basePath}/yii update-stat/move-history > /dev/null");
         }
         for ($i = 1; $i <= $countsProcess; $i++) {
-            system("php yii update-stat/set-unique > /dev/null");
+            system("php {$this->basePath}/yii update-stat/set-unique > /dev/null");
         }
         Console::stdout("Запущен(о) $countsProcess процесс(a/ов)" . PHP_EOL);
     }
