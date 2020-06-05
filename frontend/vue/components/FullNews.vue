@@ -43,12 +43,13 @@
                             </ul>
                             <div>&nbsp;</div>
                         </div>
+                        <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
 
                         <!-- Composite Start -->
                         <div id="M584751ScriptRootC919625"></div>
                         <!-- Composite End -->
 
-                        <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+
                     </div>
                 </div>
                 <div class="colum colum_right">

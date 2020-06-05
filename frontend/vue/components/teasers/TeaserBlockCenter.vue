@@ -10,7 +10,7 @@
             </div>
             <div class="endItem"></div>
         </div>
-        <div style="height: 30px;"></div>
+        <div class="bottomBlockCenter"></div>
     </div>
 </template>
 
@@ -72,6 +72,10 @@
         margin-bottom: 0px;
     }
 
+    .bottomBlockCenter {
+        height: 30px;
+    }
+
     @media screen and (min-width: 768px) {
         #teaserBlockCenter {
             margin-right: 0px;
@@ -85,6 +89,9 @@
     }
 
     @media screen and (max-width: 768px) {
+        .bottomBlockCenter {
+            height: 0px;
+        }
         #teaserBlockCenter{
             margin:0px !important;
         }
