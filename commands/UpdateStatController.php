@@ -33,10 +33,10 @@ class UpdateStatController extends Controller
     public function actionIndex($countsProcess = 20)
     {
         if (!$this->runningProcess) {
-            system("php yii update-stat/move-history > /dev/null &");
+            system("php yii update-stat/move-history > /dev/null");
         }
         for ($i = 1; $i <= $countsProcess; $i++) {
-            system("php yii update-stat/set-unique > /dev/null &");
+            system("php yii update-stat/set-unique > /dev/null");
         }
         Console::stdout("Запущен(о) $countsProcess процесс(a/ов)" . PHP_EOL);
     }
