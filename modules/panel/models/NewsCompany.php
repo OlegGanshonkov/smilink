@@ -109,7 +109,7 @@ class NewsCompany extends ActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         if ($insert) {
-            Yii::$app->queue->push(new SetUpNewsCompanyJob([
+            Yii::$app->newsQueue->push(new SetUpNewsCompanyJob([
                 'company' => $this->primaryKey
             ]));
         }
