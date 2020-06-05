@@ -39,6 +39,6 @@ class m200528_112845_migrate_stat_table extends Migration
      */
     public function safeDown()
     {
-        return $this->safeUp('migrate/down 4');
+        return $this->safeUp('migrate/down 7');
     }
 }
