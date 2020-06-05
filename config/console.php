@@ -9,7 +9,8 @@ $config = [
     'basePath' => dirname(__DIR__),
     'bootstrap' => [
         'log',
-        'queue'
+        'queue',
+        'newsQueue',
     ],
     'controllerNamespace' => 'app\commands',
     'controllerMap' => [
@@ -43,6 +44,11 @@ $config = [
             'class' => \yii\queue\redis\Queue::class, //https://github.com/yiisoft/yii2-queue/blob/master/docs/guide/driver-redis.md
             'redis' => 'redis',
             'channel' => 'queue'
+        ],
+        'newsQueue' => [
+            'class' => \app\components\NewsQueue::class,
+            'redis' => 'redis',
+            'channel' => 'news-queue'
         ],
         /*
         'queue' => [

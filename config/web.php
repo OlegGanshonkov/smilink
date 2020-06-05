@@ -12,6 +12,7 @@ $config = [
     'bootstrap' => [
         'log',
         'queue',
+        'newsQueue',
         'configManager',
         'devicedetect'
     ],
@@ -65,6 +66,11 @@ $config = [
             'class' => \yii\queue\redis\Queue::class, //https://github.com/yiisoft/yii2-queue/blob/master/docs/guide/driver-redis.md
             'redis' => 'redis',
             'channel' => 'queue'
+        ],
+        'newsQueue' => [
+            'class' => \yii\queue\redis\Queue::class,
+            'redis' => 'redis',
+            'channel' => 'news-queue'
         ],
         /*
         'queue' => [

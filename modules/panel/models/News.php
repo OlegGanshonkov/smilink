@@ -256,6 +256,25 @@ class News extends ActiveRecord
     }
 
     /**
+     * @param $companyId
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCompany($companyId)
+    {
+        return $this->hasOne(NewsCompany::class, ['id' => 'company'])
+            ->via('companyRelation')->andWhere([NewsCompany::tableName() . '.id' => $companyId]);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getAllCompanies()
+    {
+        return $this->hasMany(NewsCompany::class, ['id' => 'company'])
+            ->via('companyRelation');
+    }
+
+    /**
      * @return \yii\db\ActiveQuery
      */
     public function getCompanies()
@@ -332,7 +351,7 @@ class News extends ActiveRecord
     public function afterSave($insert, $changedAttributes)
     {
         if (!empty($this->listCompany)) {
-            Yii::$app->queue->push(new CompanyRelationJob([
+            Yii::$app->newsQueue->push(new CompanyRelationJob([
                 'news' => $this,
                 'listCompany' => $this->listCompany,
             ]));
