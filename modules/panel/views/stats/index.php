@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
                                     return Html::tag('span',
-                                        $model->item, [
+                                        $model->recordItem->id, [
                                             'class' => 'label label-' . Stats::getCategoryCssStyle($model->category)
                                         ]
                                     );
