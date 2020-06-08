@@ -167,6 +167,21 @@ class UpdateStatController extends Controller
     }
 
     /**
+     * Основной процесс обновления статистики
+     * @param $item
+     * @param $category
+     * @param $limit
+     * @param $interval
+     * @return bool
+     */
+    public function statUpdate($item, $category, $limit, $interval)
+    {
+        $this->setUView($item, $category, $limit, $interval, true, false);
+        $this->setUView($item, $category, $limit, $interval, false, true);
+        return true;
+    }
+
+    /**
      * Базовый запрос статистики
      * @param $item
      * @param $category
@@ -186,18 +201,28 @@ class UpdateStatController extends Controller
                     'ua, ip'
                 );
         if ($v) {
-            $stat->andWhere(
-                compact('item', 'category', 'v')
-            )->orderBy(
-                "uv ASC"
-            );
+            $stat
+                ->andWhere(
+                    compact('item')
+                )->andWhere(
+                    compact('category')
+                )->andWhere(
+                    compact('v')
+                )->orderBy(
+                    "uv ASC"
+                );
         }
         if ($c) {
-            $stat->andWhere(
-                compact('item', 'category', 'c')
-            )->orderBy(
-                "uc ASC"
-            );
+            $stat
+                ->andWhere(
+                    compact('item')
+                )->andWhere(
+                    compact('category')
+                )->andWhere(
+                    compact('c')
+                )->orderBy(
+                    "uc ASC"
+                );
         }
         if ($limit) {
             $stat->limit($limit);
@@ -206,39 +231,52 @@ class UpdateStatController extends Controller
     }
 
     /**
-     * Основной процесс обновления статистики
      * @param $item
      * @param $category
      * @param $limit
      * @param $interval
-     * @param boolean $uv
-     * @param boolean $uc
+     * @param $v
+     * @param $c
+     * @param bool $uv
      * @return bool
      */
-    public function statUpdate($item, $category, $limit, $interval, $uv = true, $uc = true)
+    public function setUClick($item, $category, $limit, $interval, $v, $c, $uv = true)
     {
         /**
          * Обновление уникальных просмотров
          * @var Stats $item
          */
-        foreach ($this->baseStatQuery($item, $category, $limit, $interval, true, false)->all() as $item) {
+        foreach ($this->baseStatQuery($item, $category, $limit, $interval, $v, $c)->all() as $item) {
             if ($item->uv)
                 return true;
             if ($item->v) {
                 $item->updateAttributes(compact('uv'));
             }
         }
+    }
+
+    /**
+     * @param $item
+     * @param $category
+     * @param $limit
+     * @param $interval
+     * @param $v
+     * @param $c
+     * @param $uc
+     * @return bool
+     */
+    public function setUView($item, $category, $limit, $interval, $v, $c, $uc = true)
+    {
         /**
          * Обновление уникальных кликов
          * @var Stats $item
          */
-        foreach ($this->baseStatQuery($item, $category, $limit, $interval, false, true)->all() as $item) {
+        foreach ($this->baseStatQuery($item, $category, $limit, $interval, $v, $c)->all() as $item) {
             if ($item->uc)
                 return true;
             if ($item->c) {
                 $item->updateAttributes(compact('uc'));
             }
         }
-        return true;
     }
 }
