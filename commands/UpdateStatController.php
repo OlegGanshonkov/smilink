@@ -177,7 +177,7 @@ class UpdateStatController extends Controller
     public function statUpdate($item, $category, $limit, $interval)
     {
         $this->setUView($item, $category, $limit, $interval, true, false);
-        $this->setUView($item, $category, $limit, $interval, false, true);
+        $this->setUClick($item, $category, $limit, $interval, false, true);
         return true;
     }
 
@@ -237,10 +237,10 @@ class UpdateStatController extends Controller
      * @param $interval
      * @param $v
      * @param $c
-     * @param bool $uv
+     * @param bool $uc
      * @return bool
      */
-    public function setUClick($item, $category, $limit, $interval, $v, $c, $uv = true)
+    public function setUClick($item, $category, $limit, $interval, $v, $c, $uc = true)
     {
         /**
          * Обновление уникальных просмотров
@@ -250,7 +250,7 @@ class UpdateStatController extends Controller
             if ($item->uv)
                 return true;
             if ($item->v) {
-                $item->updateAttributes(compact('uv'));
+                $item->updateAttributes(compact('uc'));
             }
         }
     }
@@ -262,10 +262,10 @@ class UpdateStatController extends Controller
      * @param $interval
      * @param $v
      * @param $c
-     * @param $uc
+     * @param $uv
      * @return bool
      */
-    public function setUView($item, $category, $limit, $interval, $v, $c, $uc = true)
+    public function setUView($item, $category, $limit, $interval, $v, $c, $uv = true)
     {
         /**
          * Обновление уникальных кликов
@@ -275,7 +275,7 @@ class UpdateStatController extends Controller
             if ($item->uc)
                 return true;
             if ($item->c) {
-                $item->updateAttributes(compact('uc'));
+                $item->updateAttributes(compact('uv'));
             }
         }
     }
