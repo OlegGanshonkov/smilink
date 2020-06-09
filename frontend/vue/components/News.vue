@@ -183,7 +183,7 @@
         mounted() {
             let vm = this;
 
-            let request = axios.get('/api/v1/' + 'news/' + vm.newsId);
+            let request = axios.get('/api/v1/' + 'news/' + vm.newsId, {params: vm.$route.query});
             request.then(function (response) {
                 vm.news = response.data;
             });

@@ -104,6 +104,9 @@ class NewsController extends BaseApiController
             throw new NotFoundHttpException();
         }
 
+        $utmTest = \Yii::$app->request->get('utmTest');
+        //print_r($utmTest);
+        //die;
         $model->insertStat(
             $_SERVER['REMOTE_ADDR'],
             \Yii::$app->request,
