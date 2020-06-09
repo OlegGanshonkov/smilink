@@ -36,6 +36,11 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     public $ip;
 
     /**
+     * @var array
+     */
+    public $us = null;
+
+    /**
      * @var StatsTrait
      */
     public $model;
@@ -52,7 +57,13 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
             if (method_exists($this->model, 'insertStat')) {
                 if (
                     !$this->model->insertStat(
-                        $this->ip, $this->request, $this->timestamp, $this->category, $this->action, true
+                        $this->ip,
+                        $this->request,
+                        $this->timestamp,
+                        $this->category,
+                        $this->action,
+                        $this->us,
+                        true
                     )
                 ) {
                     throw new \Exception(

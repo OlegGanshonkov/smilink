@@ -6,7 +6,8 @@ namespace app\modules\panel\models;
  * StatsHistory model
  *
  * @property integer $id
- * @property string $item ID целевой записи
+ * @property integer $item ID целевой записи
+ * @property string $category Категория
  * @property integer $v Просмотр
  * @property integer $uv Уникальный просмотр
  * @property integer $c Клик

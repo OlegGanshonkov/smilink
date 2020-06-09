@@ -6,6 +6,7 @@ use app\modules\common\queue\StatsJob;
 use app\modules\panel\models\Stats;
 use app\modules\panel\models\StatsIP;
 use app\modules\panel\models\StatsUserAgent;
+use app\modules\panel\models\StatsUTMSource;
 use yii\helpers\Html;
 use yii;
 
@@ -39,14 +40,15 @@ trait StatsTrait
      * @param $timestamp
      * @param string $category
      * @param string $action
+     * @param boolean $us
      * @param boolean $noQueue
      * @return bool
      */
-    public function insertStat($ip, $request, $timestamp, $category = 'news', $action = 'view', $noQueue = false)
+    public function insertStat($ip, $request, $timestamp, $category = 'news', $action = 'view', $us = null, $noQueue = false)
     {
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
-            list($item, $category, $ua, $md5, $ip, $v, $c, $created_at) = [
+            list($item, $category, $ua, $md5, $ip, $us, $v, $c, $created_at) = [
                 /** ID целевой записи */
                 $this->id,
                 /** Категория */
@@ -57,6 +59,8 @@ trait StatsTrait
                 md5($request->userAgent),
                 /** IP адрес */
                 ip2long($ip),
+                /** UTM Source */
+                $us ? $us : null,
                 /** Клик/Просмотр */
                 $action == Stats::ACTION_VIEW  ? true : false,
                 $action == Stats::ACTION_CLICK ? true : false,
@@ -66,21 +70,20 @@ trait StatsTrait
             if ($ip) {
                 $ua = $this->createUA($md5, $ua);
                 $ip = $this->createIP($ip);
+                $us = $this->createUS($us);
 
                 if ($this->getInsertIds()){
-                    $columns = ['v', 'c', 'item', 'category', 'ua', 'ip', 'created_at'];
+                    $columns = ['v', 'c', 'item', 'category', 'ua', 'ip', 'us', 'created_at'];
                     $data = [];
                     foreach ($this->getInsertIds() as $insertId){
-                        $data[] = [$v, $c, $insertId, $category, $ua, $ip, $created_at];
-
+                        $data[] = [$v, $c, $insertId, $category, $ua, $ip, $us, $created_at];
                     }
-                    $stat = Yii::$app->statsDb->createCommand()
-                        ->batchInsert(Stats::tableName(), $columns, $data);
+                    $stat = Yii::$app->statsDb->createCommand()->batchInsert(Stats::tableName(), $columns, $data);
                 } else {
                     $stat = Yii::$app->statsDb->createCommand()
                         ->insert(
                             Stats::tableName(), compact(
-                                'v', 'c', 'item', 'category', 'ua', 'ip', 'created_at'
+                                'v', 'c', 'item', 'category', 'ua', 'ip', 'us', 'created_at'
                             )
                         );
                 }
@@ -104,7 +107,7 @@ trait StatsTrait
             if (!$noQueue) {
                 Yii::$app->get('queue')->push(new StatsJob(
                     array_merge(
-                        compact('timestamp', 'ip', 'request', 'category', 'action'),
+                        compact('timestamp', 'ip', 'request', 'category', 'action', 'us'),
                         [
                             'model' => $this
                         ]
@@ -161,15 +164,41 @@ trait StatsTrait
     }
 
     /**
+     * @param $name
+     * @return integer
+     * @throws \Exception
+     */
+    public function createUS($name)
+    {
+        if (!empty($name)) {
+            if ($usModel = StatsUTMSource::find()->byName($name)->one()) {
+                return $usModel->id;
+            } else {
+                if ($usModel = new StatsUTMSource(compact('name'))) {
+                    if ($usModel->save()) {
+                        return $usModel->primaryKey;
+                    } else {
+                        throw new \Exception(
+                            'Не удалось создать запись UTM Source: ' . Html::errorSummary($usModel), 500
+                        );
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * @param $ip
      * @param $request
+     * @param $us
      * @param $timestamp
      * @param string $category
      * @param string $action
      * @return bool
      */
-    public function manually($ip, $request, $timestamp, $category = 'news', $action = 'view')
+    public function manually($ip, $request, $timestamp, $category = 'news', $action = 'view', $us = null)
     {
-        return $this->insertStat($ip, $request, $timestamp, $category, $action);
+        return $this->insertStat($ip, $request, $timestamp, $category, $action, $us);
     }
 }

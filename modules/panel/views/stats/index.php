@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
                                     return Html::tag('span',
-                                        $model->recordItem->id, [
+                                        $model->item, [
                                             'class' => 'label label-' . Stats::getCategoryCssStyle($model->category)
                                         ]
                                     );
@@ -56,7 +56,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
                                     return Html::tag('span',
-                                        $model->us ? $model->us : '(не задано)', [
+                                        isset($model->usItem) ? $model->usItem->name : '(не задано)', [
                                             'class' => 'label label-default'
                                         ]
                                     );
@@ -70,7 +70,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
                                     return Html::tag('span',
-                                        $model->totalV, [
+                                        $model->v, [
                                             'class' => 'label label-default'
                                         ]
                                     );
@@ -84,7 +84,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
                                     return Html::tag('span',
-                                        $model->totalUV, [
+                                        $model->uv, [
                                             'class' => 'label label-default'
                                         ]
                                     );
@@ -98,7 +98,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
                                     return Html::tag('span',
-                                        $model->totalC, [
+                                        $model->c, [
                                             'class' => 'label label-default'
                                         ]
                                     );
@@ -112,7 +112,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */
                                     return Html::tag('span',
-                                        $model->totalUC, [
+                                        $model->uc, [
                                             'class' => 'label label-default'
                                         ]
                                     );

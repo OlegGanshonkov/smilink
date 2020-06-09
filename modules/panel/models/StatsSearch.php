@@ -61,7 +61,7 @@ class StatsSearch extends Stats
                     }
                 },
             ],
-            [['category', 'dateBegin', 'dateAfter'], 'safe'],
+            [['category', 'dateBegin', 'dateAfter', 'us'], 'safe'],
         ];
     }
 
@@ -99,21 +99,9 @@ class StatsSearch extends Stats
             return $dataProvider;
         }
 
-        // calculate
-        $query->select([
-            'id' => new Expression('id'),
-            'item' => new Expression('item'),
-            'category' => new Expression('category'),
-            'totalC'   => new Expression('SUM(CASE WHEN c  = 1 THEN 1 ELSE 0 END)'),
-            'totalUC'  => new Expression('SUM(CASE WHEN uc = 1 THEN 1 ELSE 0 END)'),
-            'totalV'   => new Expression('SUM(CASE WHEN v  = 1 THEN 1 ELSE 0 END)'),
-            'totalUV'  => new Expression('SUM(CASE WHEN uv = 1 THEN 1 ELSE 0 END)'),
-        ]);
-
         // sorting
         $dataProvider->setSort([
             'attributes' => [
-                'item',
                 'totalC' => [
                     'asc' => ['totalC'  => SORT_ASC], 'desc'  => ['totalC' => SORT_DESC],
                     'default' => SORT_ASC
@@ -135,23 +123,38 @@ class StatsSearch extends Stats
                     'default' => SORT_ASC
                 ],
                 'category' => [
-                    'asc' => ['category' => SORT_ASC], 'category' => ['item' => SORT_DESC],
+                    'asc' => ['category' => SORT_ASC], 'category' => ['category' => SORT_DESC],
                     'default' => SORT_ASC
                 ],
                 'us' => [
-                    'asc' => ['us' => SORT_ASC], 'us' => ['item' => SORT_DESC],
+                    'asc' => ['us' => SORT_ASC], 'us' => ['us' => SORT_DESC],
                     'default' => SORT_ASC
                 ],
             ]
         ]);
 
-        $query->orderBy(
-            'created_at DESC'
-        );
+        $select = [
+            'item',
+            'category',
+            'us',
+            'c'  => new Expression('SUM(CASE WHEN c  = 1 THEN 1 ELSE 0 END)'),
+            'uc' => new Expression('SUM(CASE WHEN uc = 1 THEN 1 ELSE 0 END)'),
+            'v'  => new Expression('SUM(CASE WHEN v  = 1 THEN 1 ELSE 0 END)'),
+            'uv' => new Expression('SUM(CASE WHEN uv = 1 THEN 1 ELSE 0 END)'),
+        ];
+
+        // calculate
+        $query->select($select);
 
         // filtering date
         $query->andFilterWhere(['>=', '[[created_at]]', $this->dateBegin]);
         $query->andFilterWhere(['<=', '[[created_at]]', $this->dateAfter]);
+
+        // grid filtering conditions
+        $query->andFilterWhere([
+            'category' => $this->category,
+            'us' => $this->us,
+        ]);
 
         // group by item and category
         $query->groupBy(

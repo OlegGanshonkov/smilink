@@ -48,10 +48,10 @@ class UpdateStatController extends Controller
     public function actionIndex($countsProcess = 20)
     {
         if (!$this->runningProcess) {
-            system("php {$this->basePath}/yii update-stat/move-history > /dev/null");
+            system("php {$this->basePath}/yii update-stat/move-history > /dev/null &");
         }
         for ($i = 1; $i <= $countsProcess; $i++) {
-            system("php {$this->basePath}/yii update-stat/set-unique > /dev/null");
+            system("php {$this->basePath}/yii update-stat/set-unique > /dev/null &");
         }
         Console::stdout("Запущен(о) $countsProcess процесс(a/ов)" . PHP_EOL);
     }
@@ -176,9 +176,9 @@ class UpdateStatController extends Controller
      */
     public function statUpdate($item, $category, $limit, $interval)
     {
-        $this->setUView($item, $category, $limit, $interval, true, false);
-        $this->setUClick($item, $category, $limit, $interval, false, true);
-        return true;
+        if ($this->setUView($item, $category, $limit, $interval, true, false)) {
+            return $this->setUClick($item, $category, $limit, $interval, false, true);
+        }
     }
 
     /**
@@ -247,12 +247,13 @@ class UpdateStatController extends Controller
          * @var Stats $item
          */
         foreach ($this->baseStatQuery($item, $category, $limit, $interval, $v, $c)->all() as $item) {
-            if ($item->uv)
+            if ($item->uc)
                 return true;
-            if ($item->v) {
+            if ($item->c) {
                 $item->updateAttributes(compact('uc'));
             }
         }
+        return true;
     }
 
     /**
@@ -272,11 +273,13 @@ class UpdateStatController extends Controller
          * @var Stats $item
          */
         foreach ($this->baseStatQuery($item, $category, $limit, $interval, $v, $c)->all() as $item) {
-            if ($item->uc)
+            if ($item->uv) {
                 return true;
-            if ($item->c) {
+            }
+            if ($item->v) {
                 $item->updateAttributes(compact('uv'));
             }
         }
+        return true;
     }
 }
