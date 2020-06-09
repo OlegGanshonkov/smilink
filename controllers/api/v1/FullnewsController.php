@@ -76,6 +76,7 @@ class FullnewsController extends BaseApiController
             (new \DateTime())->getTimestamp(),
             Stats::ITEM_CATEGORY_FULL_NEWS,
             Stats::ACTION_VIEW
+            //'utmTest'
         );
 
         return $model;
@@ -97,6 +98,7 @@ class FullnewsController extends BaseApiController
             (new \DateTime())->getTimestamp(),
             Stats::ITEM_CATEGORY_FULL_NEWS,
             Stats::ACTION_CLICK
+            //'utmTest'
         );
     }
 

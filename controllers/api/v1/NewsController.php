@@ -110,6 +110,7 @@ class NewsController extends BaseApiController
             (new \DateTime())->getTimestamp(),
             Stats::ITEM_CATEGORY_NEWS,
             Stats::ACTION_VIEW
+            //'utmTest'
         );
 
         return $model;
@@ -131,6 +132,7 @@ class NewsController extends BaseApiController
             (new \DateTime())->getTimestamp(),
             Stats::ITEM_CATEGORY_NEWS,
             Stats::ACTION_CLICK
+            //'utmTest'
         );
     }
 
