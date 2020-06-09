@@ -70,6 +70,17 @@ class SiteController extends Controller
     }
 
     /**
+     * Displays amp homepage.
+     *
+     * @return string
+     */
+    public function actionAmp()
+    {
+        $this->layout = 'amp';
+        return $this->render('amp');
+    }
+
+    /**
      * Login action.
      *
      * @return Response|string
