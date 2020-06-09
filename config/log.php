@@ -14,5 +14,9 @@ return [
             'logFile' => '@app/runtime/logs/stat.txt',
             'logVars' => [],
         ],
+        [
+            'class' => 'yii\log\DbTarget',
+            'levels' => ['error', 'warning'],
+        ],
     ]
 ];
