@@ -35,10 +35,10 @@ return [
         '/panel/news/company/<id:\d+>' => 'panel/news/company',
 
         // Frontend routes
-        '/' => 'site/index',
-        '/news/<id:\d+>' => 'site/index',
-        '/fullnews/<id:\d+>' => 'site/index',
-        '/category/<id:\d+>' => 'site/index',
+        '/'                  => 'site/index',
+        '/<customAction:(news|fullnews|category)>/<id:\d+>'     => 'site/index',
+        // Google Accelerated Mobile Pages
+        '/amp'               => 'site/amp',
         [
             'pattern' => '/robots',
             'route' => 'robots/index',

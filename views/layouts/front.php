@@ -7,6 +7,7 @@
 use yii\helpers\Html;
 use app\assets\FrontAsset;
 use app\components\helpers\ParamsHelper;
+use yii\helpers\Url;
 
 FrontAsset::register($this);
 $this->title = 'SMN24 - Новостной портал';
@@ -17,6 +18,8 @@ $this->registerJs(
     ParamsHelper::getParam('seo_simple_js_code'),
     \yii\web\View::POS_END
 );
+$customAction = Yii::$app->request->get('customAction');
+$action = $customAction ? $customAction . '/' . Yii::$app->request->get('id') : '';
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -27,6 +30,7 @@ $this->registerJs(
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="pmail-verification" content="0d5c4d11238f91bfcc438d2d875d684c">
+    <link rel="amphtml" href="<?= Url::toRoute('/amp'.'/'.$action, true); ?>">
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
