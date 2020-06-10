@@ -2088,10 +2088,10 @@
     }
 
     @media screen and (max-width: 768px) {
-        h2.teaserBlockLeft {
+        #page-2 .cont_colum h2.teaserBlockLeft {
+            color: red;
             width: 100%;
             text-decoration: none;
-            border-bottom: 1px solid red;
         }
         #teaserBlockLeft .teaser {
             border:2px dashed #FF4742;
@@ -2180,10 +2180,13 @@
             margin:0px;
         }
 
-        h2.teaserBlockCenter {
+        #page-2 .cont_colum h2.teaserBlockCenter {
+            color: red;
             width: 100%;
             text-decoration: none;
-            border-bottom: 1px solid red;
+        }
+        #page-2 .cont_colum h2:before {
+            background: red;
         }
         #teaserBlockCenter .teaser {
             border:2px dashed #FF4742;

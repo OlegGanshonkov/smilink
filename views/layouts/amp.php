@@ -6,6 +6,9 @@
 
 use yii\helpers\Url;
 
+$canonical = isset($this->context->newsId) ?
+    Url::toRoute('/', true) . Yii::$app->controller->action->id . '/' . $this->context->newsId :
+    Url::toRoute('/', true);
 ?>
 <?php $this->beginPage() ?>
 <!doctype html>
@@ -14,10 +17,8 @@ use yii\helpers\Url;
     <meta charset="<?= Yii::$app->charset ?>">
     <script async src="https://cdn.ampproject.org/v0.js"></script>
     <title>SMN24 - Новостной портал</title>
-    <link rel="canonical" href="<?= Url::toRoute('/', true); ?>">
+    <link rel="canonical" href="<?= $canonical; ?>">
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
-
-
     <script type="application/ld+json">
         {
             "@context": "http://schema.org",

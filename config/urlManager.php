@@ -39,7 +39,7 @@ return [
         '/<customAction:(news|fullnews|category)>/<id:\d+>'     => 'site/index',
         // Google Accelerated Mobile Pages
         '/amp'               => 'amp/index',
-        '/amp/<action:(news|fullnews|category)>/<id:\d+>'     => 'amp/<action>',
+        '/amp/<action:(news|fullnews|category)>/<newsId:\d+>'     => 'amp/<action>',
         [
             'pattern' => '/robots',
             'route' => 'robots/index',

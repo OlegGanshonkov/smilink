@@ -16,7 +16,7 @@ use app\models\ContactForm;
 class AmpController extends Controller
 {
     public $layout = 'amp';
-
+    public $newsId = null;
 
     /**
      * Displays homepage.
@@ -28,9 +28,10 @@ class AmpController extends Controller
         return $this->render('index');
     }
 
-    public function actionFullnews($id)
+    public function actionFullnews($newsId)
     {
-        return $this->render('fullnews', ['id' => $id]);
+        $this->newsId=$newsId;
+        return $this->render('fullnews',compact('newsId'));
     }
 
 }

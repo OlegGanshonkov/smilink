@@ -2,12 +2,12 @@
 
 /* @var $this yii\web\View */
 
-/* @var $id integer */
+/* @var $newsId integer */
 
 use yii\helpers\Url;
 
 if ($curl = curl_init()) {
-    $curlUrl = Url::base(true) . '/api/v1/' . 'fullnews/' . $id;
+    $curlUrl = Url::base(true) . '/api/v1/' . 'fullnews/' . $newsId;
     curl_setopt($curl, CURLOPT_URL, $curlUrl);
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
     $news = curl_exec($curl);
