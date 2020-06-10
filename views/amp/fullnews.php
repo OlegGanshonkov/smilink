@@ -28,7 +28,12 @@ if ($curl = curl_init()) {
             <?= $this->render('_teaserLeft', ['teasers' => $teasers->{1}]); ?>
 
             <div class="colum_cont">
-                <!-- EXT Code -->
+                <amp-ad type="smi2"
+                        width="auto"
+                        height="330"
+                        layout="fixed-height"
+                        data-blockid="95796">
+                </amp-ad>
             </div>
         </div>
     </div>
