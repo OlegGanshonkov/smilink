@@ -27,7 +27,7 @@ if ($curl = curl_init()) {
     <?php if ($news): ?>
         <?php foreach ($news->{1} as $key => $item): ?>
             <div class="item item_<?= $key + 1; ?>"
-                 on="tap:AMP.navigateTo(url='/news/<?= $item->id; ?>', target='_blank')"
+                 on="tap:AMP.navigateTo(url='/amp/news/<?= $item->id; ?>', target='_blank')"
                  tabindex="<?= $key; ?>" role="button">
                 <div class="center_img"
                      style="background-image:url(<?= $key == 0 ? $item->fullImage : $item->middleImage; ?>)">
@@ -56,7 +56,7 @@ if ($curl = curl_init()) {
                 <h2 class="title_colum_center">последние новости</h2>
                 <?php foreach ($news->{2} as $key => $item): ?>
                     <div class="item"
-                         on="tap:AMP.navigateTo(url='/news/<?= $item->id; ?>', target='_blank')"
+                         on="tap:AMP.navigateTo(url='/amp/news/<?= $item->id; ?>', target='_blank')"
                          tabindex="<?= $key; ?>" role="button">
                         <div class="center_img" style="background-image:url(<?= $item->middleImage; ?>)">
                             <div class="text_img">
@@ -77,7 +77,7 @@ if ($curl = curl_init()) {
                     <div class="colum_cont">
                         <ul class="ul_right_colum">
                             <?php foreach ($news->{3} as $key => $item): ?>
-                                <li on="tap:AMP.navigateTo(url='/news/<?= $item->id; ?>', target='_blank')"
+                                <li on="tap:AMP.navigateTo(url='/amp/news/<?= $item->id; ?>', target='_blank')"
                                     tabindex="<?= $key; ?>" role="button">
                                     <amp-img src="<?= $item->smallImage; ?>" alt="Welcome" width="90" height="61"
                                              class="li_right_img"></amp-img>
@@ -96,7 +96,7 @@ if ($curl = curl_init()) {
         <div class="content bottom_content">
             <?php foreach ($news->{4} as $key => $item): ?>
                 <div class="item item_<?= $key + 1; ?>"
-                     on="tap:AMP.navigateTo(url='/news/<?= $item->id; ?>', target='_blank')"
+                     on="tap:AMP.navigateTo(url='/amp/news/<?= $item->id; ?>', target='_blank')"
                      tabindex="<?= $key; ?>" role="button">
                     <div class="center_img" style="background-image:url(<?= $item->middleImage; ?>)">
                         <div class="text_img">

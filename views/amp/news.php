@@ -1,0 +1,70 @@
+<?php
+
+/* @var $this yii\web\View */
+
+/* @var $newsId integer */
+
+use yii\helpers\Url;
+
+if ($curl = curl_init()) {
+    $curlUrl = Url::base(true) . '/api/v1/' . 'fullnews/' . $newsId;
+    curl_setopt($curl, CURLOPT_URL, $curlUrl);
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    $news = curl_exec($curl);
+    $news = $news ? json_decode($news) : null;
+}
+if ($curl = curl_init()) {
+    $curlUrl = Url::base(true) . '/api/v1/' . 'teaser';
+    curl_setopt($curl, CURLOPT_URL, $curlUrl);
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    $teasers = curl_exec($curl);
+    $teasers = $teasers ? json_decode($teasers) : null;
+}
+?>
+
+<div class="content">
+    <div class="colum colum_left">
+        <div class="cont_colum">
+            <?= $this->render('_teaserLeft', ['teasers' => $teasers->{1}]); ?>
+
+            <div class="colum_cont">
+                <!-- EXT Code -->
+            </div>
+        </div>
+    </div>
+
+    <div class="colum colum_center">
+        <div class="center_img"
+             on="tap:AMP.navigateTo(url='/amp/fullnews/<?= $news->id; ?>', target='_blank')"
+             tabindex="0" role="button"
+             style="background-image:url(<?= $news->fullImage; ?>)">
+            <div class="text_img">
+                <p class="text_img_p"><?= $news->name; ?></p>
+                <a class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
+                <div>&nbsp;</div>
+            </div>
+            <div class="mask"></div>
+        </div>
+
+        <div class="cont_colum">
+            <div style="margin-bottom: 15px;">
+                <!-- Yandex.RTB R-A-584591-12 -->
+                <div id="yandex_rtb_R-A-584591-12"></div>
+            </div>
+            <?= $this->render('_teaserCenter', ['teasers' => $teasers->{2}]); ?>
+
+        </div>
+    </div>
+
+    <div class="colum colum_right">
+
+        <div class="cont_colum">
+            <!-- EXT Code -->
+        </div>
+
+    </div>
+    <div class="full_center">
+
+    </div>
+</div>
+</div>

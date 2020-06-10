@@ -28,6 +28,12 @@ class AmpController extends Controller
         return $this->render('index');
     }
 
+    public function actionNews($newsId)
+    {
+        $this->newsId=$newsId;
+        return $this->render('news',compact('newsId'));
+    }
+
     public function actionFullnews($newsId)
     {
         $this->newsId=$newsId;
