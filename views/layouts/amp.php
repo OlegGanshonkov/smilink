@@ -22,11 +22,13 @@ $canonical = isset($this->context->newsId) ?
     <script type="application/ld+json">
         {
             "@context": "http://schema.org",
-            "@type": "NewsArticle",
-            "headline": "Open-source framework for publishing content",
+            "@type": "News",
+            "headline": "SMN24 - Новостной портал",
             "datePublished": "2015-10-07T12:02:41Z",
+            "publisher": "smn24.com",
+            "author": "@olaccursed",
             "image": [
-                "logo.jpg"
+                "/images/logo.png"
             ]
         }
     </script>
