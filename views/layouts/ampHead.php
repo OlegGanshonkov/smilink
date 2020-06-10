@@ -15,8 +15,8 @@ $currentDate = \Yii::$app->formatter->asDate(time(), 'php:d M Y');
     <div class="content_top">
         <div class="head">
             <div id="logo">
-                <a href="/" target="_blank">
-                    <amp-img src="/images/logo.png" alt="Welcome" width="143" height="60"></amp-img>
+                <a href="/amp" target="_blank">
+                    <amp-img src="/images/logo.png" alt="Logo" width="143" height="60"></amp-img>
                 </a>
             </div>
             <ul class="top_ul ul_menu">

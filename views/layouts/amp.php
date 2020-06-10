@@ -16,6 +16,8 @@ use yii\helpers\Url;
     <title>SMN24 - Новостной портал</title>
     <link rel="canonical" href="<?= Url::toRoute('/', true); ?>">
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+
+
     <script type="application/ld+json">
         {
             "@context": "http://schema.org",
@@ -30,6 +32,15 @@ use yii\helpers\Url;
     <?= $this->render('ampBoilerplate'); ?>
     <?= $this->render('ampStyles'); ?>
     <script async custom-element="amp-analytics" src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"></script>
+    <?php
+    /*
+    <meta
+            name="amp-script-src"
+            content="sha384-7wWUeFhmN9MA0DjCxuwVgmkRAMLcTZz-hA3Bw1yJLZoWxfpj6HDEHC-qg17HoWua"
+    />
+    <script async custom-element="amp-script" src="https://cdn.ampproject.org/v0/amp-script-0.1.js"></script>
+    */
+    ?>
 </head>
 <body>
 <?php $this->beginBody() ?>

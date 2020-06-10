@@ -219,13 +219,6 @@
                 });
             })
 
-            let requestTeasers = axios.get('/api/v1/' + 'teaser');
-            requestTeasers.then(function (response) {
-                vm.teasers = response.data;
-
-            });
-
-
             // Подгрузка сторонних ресурсов
             let scriptFirst = document.getElementById('M584751ScriptRootC906903');
             let scriptFirstSource = document.createElement('script');

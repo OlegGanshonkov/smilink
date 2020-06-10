@@ -2043,4 +2043,173 @@
 
     .teaserInText .image img {
     }
+
+    /* Teaser LEFT */
+    #teaserBlockLeft .endItem {
+        clear: both;
+        height: 0px;
+    }
+
+    #teaserBlockLeft {
+    }
+
+    #teaserBlockLeft .teaser {
+        margin-bottom: 15px;
+        overflow: visible;
+    }
+
+    #teaserBlockLeft .teaser a {
+        color: black;
+        line-height: 16px;
+        overflow: visible;
+        display: flex;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    }
+
+    #teaserBlockLeft .teaser a:hover {
+        color: rgb(0, 123, 255);
+    }
+
+    #teaserBlockLeft .teaser .image img {
+    }
+
+    #teaserBlockLeft .teaser p {
+        padding-right: 5px;
+        padding-left: 5px;
+        margin-bottom: 0px;
+    }
+
+    @media screen and (min-width: 768px) {
+        #teaserBlockLeft .teaser .image {
+            padding-right: 10px;
+            padding-left: 0px;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        h2.teaserBlockLeft {
+            width: 100%;
+            text-decoration: none;
+            border-bottom: 1px solid red;
+        }
+        #teaserBlockLeft .teaser {
+            border:2px dashed #FF4742;
+            margin-bottom: 10px;
+        }
+
+        #teaserBlockLeft .teaser a {
+            -ms-flex-wrap: inherit;
+            flex-wrap: inherit;
+        }
+
+        #teaserBlockLeft .teaser .image  {
+            height: 75px;
+            width: 100px;
+            overflow: hidden;
+            padding: 0px;
+        }
+        #teaserBlockLeft .teaser p {
+            flex: 1 0;
+            padding-top: 5px;
+        }
+        #teaserBlockLeft .teaser .image img {
+        }
+    }
+
+    /* Teaser center */
+
+    #teaserBlockCenter .endItem {
+        clear: both;
+        height: 0px;
+    }
+
+    #teaserBlockCenter {
+        text-align: center;
+        vertical-align: top;
+    }
+
+    #teaserBlockCenter .teaser {
+        overflow: visible;
+        text-align: left;
+    }
+
+    #teaserBlockCenter .teaser a {
+        color: black;
+        line-height: 16px;
+        overflow: visible;
+    }
+
+    #teaserBlockCenter .teaser a:hover {
+        color: rgb(0, 123, 255);
+    }
+
+    #teaserBlockCenter .teaser .image {
+        margin-bottom: 8px;
+    }
+
+    #teaserBlockCenter .teaser .image img {
+
+    }
+
+    #teaserBlockCenter .teaser p {
+        margin-bottom: 0px;
+    }
+
+    #teaserBlockCenter .bottomBlockCenter {
+        height: 30px;
+    }
+
+    @media screen and (min-width: 768px) {
+        #teaserBlockCenter {
+            margin-right: 0px;
+            margin-left: 0px;
+        }
+
+        #teaserBlockCenter .teaser.col-md-4 {
+            padding-right: 21px;
+            padding-left: 0px;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        .bottomBlockCenter {
+            height: 0px;
+        }
+        #teaserBlockCenter{
+            margin:0px;
+        }
+
+        h2.teaserBlockCenter {
+            width: 100%;
+            text-decoration: none;
+            border-bottom: 1px solid red;
+        }
+        #teaserBlockCenter .teaser {
+            border:2px dashed #FF4742;
+            margin-bottom: 10px;
+            padding: 0px;
+        }
+
+        #teaserBlockCenter .teaser a {
+            display: flex;
+            -ms-flex-wrap: inherit;
+            flex-wrap: inherit;
+        }
+
+        #teaserBlockCenter .teaser .image  {
+            height: 75px;
+            width: 100px;
+            overflow: hidden;
+            margin: 0px;
+        }
+        #teaserBlockCenter .teaser p {
+            flex: 1 0;
+            padding-top: 5px;
+            padding-right: 5px;
+            padding-left: 5px;
+        }
+        #teaserBlockCenter .teaser .image img {
+        }
+    }
 </style>
