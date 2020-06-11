@@ -56,6 +56,28 @@ $canonical = isset($this->context->newsId) ?
     </div>
 </div>
 <?php $this->endBody() ?>
+
+<amp-analytics type="metrika">
+    <script type="application/json">
+        {
+            "vars": {
+                "counterId": "62749318"
+            },
+            "triggers": {
+                "notBounce": {
+                    "on": "timer",
+                    "timerSpec": {
+                        "immediate": false,
+                        "interval": 15,
+                        "maxTimerLength": 16
+                    },
+                    "request": "notBounce"
+                }
+            }
+        }
+    </script>
+</amp-analytics>
+
 </body>
 </html>
 <?php $this->endPage() ?>
