@@ -104,16 +104,15 @@ class NewsController extends BaseApiController
             throw new NotFoundHttpException();
         }
 
-        $utmTest = \Yii::$app->request->get('utmTest');
-        //print_r($utmTest);
-        //die;
+        $utm_source = \Yii::$app->request->get('utm_source');
+
         $model->insertStat(
             $_SERVER['REMOTE_ADDR'],
             \Yii::$app->request,
             (new \DateTime())->getTimestamp(),
             Stats::ITEM_CATEGORY_NEWS,
-            Stats::ACTION_VIEW
-            //'utmTest'
+            Stats::ACTION_VIEW,
+            $utm_source
         );
 
         return $model;
@@ -123,6 +122,7 @@ class NewsController extends BaseApiController
     {
         $post = json_decode(file_get_contents('php://input'), true);
         $id = ArrayHelper::getValue($post, 'id');
+        $utm_source = ArrayHelper::getValue($post, 'params.utm_source');
 
         $model = $this->modelClass::findOne($id);
         if ($model === null) {
@@ -134,8 +134,8 @@ class NewsController extends BaseApiController
             \Yii::$app->request,
             (new \DateTime())->getTimestamp(),
             Stats::ITEM_CATEGORY_NEWS,
-            Stats::ACTION_CLICK
-            //'utmTest'
+            Stats::ACTION_CLICK,
+            $utm_source
         );
     }
 

@@ -67,6 +67,7 @@ class FullnewsController extends BaseApiController
         if ($model === null) {
             throw new NotFoundHttpException();
         }
+        $utm_source = \Yii::$app->request->get('utm_source');
 
         $this->addExtCode($model);
 
@@ -75,8 +76,8 @@ class FullnewsController extends BaseApiController
             \Yii::$app->request,
             (new \DateTime())->getTimestamp(),
             Stats::ITEM_CATEGORY_FULL_NEWS,
-            Stats::ACTION_VIEW
-            //'utmTest'
+            Stats::ACTION_VIEW,
+            $utm_source
         );
 
         return $model;
@@ -86,6 +87,7 @@ class FullnewsController extends BaseApiController
     {
         $post = json_decode(file_get_contents('php://input'), true);
         $id = ArrayHelper::getValue($post, 'id');
+        $utm_source = ArrayHelper::getValue($post, 'params.utm_source');
 
         $model = $this->modelClass::findOne($id);
         if ($model === null) {
@@ -97,8 +99,8 @@ class FullnewsController extends BaseApiController
             \Yii::$app->request,
             (new \DateTime())->getTimestamp(),
             Stats::ITEM_CATEGORY_FULL_NEWS,
-            Stats::ACTION_CLICK
-            //'utmTest'
+            Stats::ACTION_CLICK,
+            $utm_source
         );
     }
 

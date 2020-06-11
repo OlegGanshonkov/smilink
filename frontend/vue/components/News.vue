@@ -171,6 +171,7 @@
 
                 axios.post('/api/v1/' + 'fullnews/stat', {
                     id: newsId,
+                    params: vm.$route.query
                 });
 
                 let routeData = vm.$router.resolve({path: '/fullnews/' + newsId});
