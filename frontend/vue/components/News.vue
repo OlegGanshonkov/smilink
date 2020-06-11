@@ -6,16 +6,20 @@
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum number_block">
-                        <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                        <div class="smn_spy" data-name="smi2_id_unit_95618">
+                            <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                        </div>
                     </div>
 
                     <div class="cont_colum">
                         <!-- <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left> -->
 
                         <div class="colum_cont">
-                            <!-- Composite Start -->
-                            <div id="M584751ScriptRootC906903"></div>
-                            <!-- Composite End -->
+                            <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
+                                <!-- Composite Start -->
+                                <div id="M584751ScriptRootC906903"></div>
+                                <!-- Composite End -->
+                            </div>
                         </div>
 
                     </div>
@@ -33,13 +37,17 @@
 
                     <div class="cont_colum">
                         <div style="margin-bottom: 15px;">
-                            <!-- Yandex.RTB R-A-584591-12 -->
-                            <div id="yandex_rtb_R-A-584591-12"></div>
+                            <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-12">
+                                <!-- Yandex.RTB R-A-584591-12 -->
+                                <div id="yandex_rtb_R-A-584591-12"></div>
+                            </div>
                         </div>
 
-                        <!-- Composite Start -->
-                        <div id="M584751ScriptRootC919625"></div>
-                        <!-- Composite End -->
+                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC919625">
+                            <!-- Composite Start -->
+                            <div id="M584751ScriptRootC919625"></div>
+                            <!-- Composite End -->
+                        </div>
 
                         <!-- <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center> -->
 
@@ -49,11 +57,15 @@
                 <div class="colum colum_right">
 
                     <div class="cont_colum">
-                        <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
+                        <div class="smn_spy" data-name="mirtesen_id_unit_95621">
+                            <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
+                        </div>
                     </div>
 
                     <div class="cont_colum">
-                        <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                        <div class="smn_spy" data-name="smi2_id_unit_95619">
+                            <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                        </div>
                     </div>
 
                 </div>
@@ -103,8 +115,8 @@
 
                     <div class="cont_colum">
                         <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-2">
-                            <!-- Yandex.RTB R-A-584591-2 -->
                             <div style="margin-bottom: 15px;">
+                                <!-- Yandex.RTB R-A-584591-2 -->
                                 <div id="yandex_rtb_R-A-584591-2"></div>
                             </div>
                         </div>
@@ -152,7 +164,7 @@
                         <div id="yandex_rtb_R-A-584591-5"></div>
                     </div>
 
-                    <div class="smn_spy" data-name="yandexRtb_id_lentainform">
+                    <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906908">
                         <!-- Composite Start -->
                         <div id="M584751ScriptRootC906908"></div>
                         <!-- Composite End -->
@@ -160,7 +172,6 @@
                 </div>
             </div>
         </div>
-
 
         <layout-footer></layout-footer>
     </div>

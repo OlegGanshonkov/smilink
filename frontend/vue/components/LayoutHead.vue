@@ -1,32 +1,78 @@
 <template>
-    <div>
-        <div class="content_top">
-            <div class="head">
-                <div id="logo">
-                    <a href="/" target="_blank"><img src="/images/logo.png" /></a>
+    <div @click=spyOnClicks($event)>
+        <div v-if="$isMobile()">
+            <div class="smn_spy" data-name="adfox_id_adfox_159186982042324838">
+                <div id="adfox_159186982042324838"></div>
+            </div>
+            <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-11">
+                <!-- Yandex.RTB R-A-584591-11 -->
+                <div id="yandex_rtb_R-A-584591-11"></div>
+            </div>
+            <div class="content_top">
+                <div class="head">
+                    <div id="logo">
+                        <a href="/" target="_blank"><img src="/images/logo.png"/></a>
+                    </div>
+                    <ul class="top_ul ul_menu">
+                        <li :class="'ittem li-' + index" v-for="(item, index) in category">
+                            <a :href="item.url" target="_blank">
+                                <span class="red_text">#</span>{{ item.name }}
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="top_ul ul_currency" v-if="exchange">
+                        <li class="ittem li-1"><span class="red_text bold">USD</span> <span
+                                id="usd">{{ exchange.usd }}</span></li>
+                        <li class="ittem li-2"><span class="red_text bold">EUR</span> <span
+                                id="eur">{{ exchange.eur }}</span></li>
+                    </ul>
+                    <span style="" class="date date-0">{{ currentDate }}</span>
                 </div>
-                <ul class="top_ul ul_menu">
-                    <li :class="'ittem li-' + index" v-for="(item, index) in category">
-                        <a :href="item.url" target="_blank">
-                            <span class="red_text">#</span>{{ item.name }}
-                        </a>
-                    </li>
-                </ul>
-                <ul class="top_ul ul_currency" v-if="exchange">
-                    <li class="ittem li-1" ><span class="red_text bold">USD</span> <span id="usd">{{ exchange.usd }}</span></li>
-                    <li class="ittem li-2" ><span class="red_text bold">EUR</span> <span id="eur">{{ exchange.eur }}</span></li>
-                </ul>
-                <span style="" class="date date-0">{{ currentDate }}</span>
             </div>
         </div>
+        <div v-else>
+            <div class="smn_spy" data-name="adfox_id_adfox_159186982042324838">
+                <div id="adfox_159186982042324838"></div>
+            </div>
+            <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-1">
+                <!-- yandex_rtb_R-A-584591-1 -->
+                <div id="yandex_rtb_R-A-584591-1"></div>
+            </div>
+            <div class="content_top">
+                <div class="head">
+                    <div id="logo">
+                        <a href="/" target="_blank"><img src="/images/logo.png"/></a>
+                    </div>
+                    <ul class="top_ul ul_menu">
+                        <li :class="'ittem li-' + index" v-for="(item, index) in category">
+                            <a :href="item.url" target="_blank">
+                                <span class="red_text">#</span>{{ item.name }}
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="top_ul ul_currency" v-if="exchange">
+                        <li class="ittem li-1"><span class="red_text bold">USD</span> <span
+                                id="usd">{{ exchange.usd }}</span></li>
+                        <li class="ittem li-2"><span class="red_text bold">EUR</span> <span
+                                id="eur">{{ exchange.eur }}</span></li>
+                    </ul>
+                    <span style="" class="date date-0">{{ currentDate }}</span>
+                </div>
+            </div>
+        </div>
+
+
     </div>
 </template>
 
 <script>
     import Vue from 'vue';
+    import {spy} from './mixins/spy';
+    import {config} from './mixins/config';
 
     export default {
         name: "LayoutHead",
+        mixins: [spy, config],
         data() {
             return {
                 category: [
@@ -64,6 +110,64 @@
             let vm = this;
             vm.exchange = JSON.parse(vm.urlDecode(vm.$root.exchange));
             vm.currentDate = vm.urlDecode(vm.$root.currentDate);
+
+
+            let scriptAdfox_1591 = document.getElementById('adfox_159186982042324838');
+            let scriptAdfox_1591Source = document.createElement('script');
+            scriptAdfox_1591Source.innerHTML = 'window.Ya.adfoxCode.create({\n' +
+                '    ownerId: 352224,\n' +
+                '    containerId: \'adfox_159186982042324838\',\n' +
+                '    params: {\n' +
+                '        pp: \'g\',\n' +
+                '        ps: \'ecvh\',\n' +
+                '        p2: \'fqem\'\n' +
+                '    }\n' +
+                '}); ';
+            scriptAdfox_1591.after(scriptAdfox_1591Source);
+
+            if (vm.$isMobile()) {
+                let scriptYandex11 = document.getElementById('yandex_rtb_R-A-584591-11');
+                let scriptYandex11Source = document.createElement('script');
+                scriptYandex11Source.innerHTML = '(function(w, d, n, s, t) {\n' +
+                    '                w[n] = w[n] || [];\n' +
+                    '                w[n].push(function() {\n' +
+                    '                    Ya.Context.AdvManager.render({\n' +
+                    '                        blockId: "R-A-584591-11",\n' +
+                    '                        renderTo: "yandex_rtb_R-A-584591-11",\n' +
+                    '                        async: true\n' +
+                    '                    });\n' +
+                    '                });\n' +
+                    '                t = d.getElementsByTagName("script")[0];\n' +
+                    '                s = d.createElement("script");\n' +
+                    '                s.type = "text/javascript";\n' +
+                    '                s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '                s.async = true;\n' +
+                    '                t.parentNode.insertBefore(s, t);\n' +
+                    '            })(this, this.document, "yandexContextAsyncCallbacks");';
+                scriptYandex11.after(scriptYandex11Source);
+
+
+            } else {
+                let scriptYandex1 = document.getElementById('yandex_rtb_R-A-584591-1');
+                let scriptYandex1Source = document.createElement('script');
+                scriptYandex1Source.innerHTML = '(function(w, d, n, s, t) {\n' +
+                    '                    w[n] = w[n] || [];\n' +
+                    '                    w[n].push(function() {\n' +
+                    '                        Ya.Context.AdvManager.render({\n' +
+                    '                            blockId: "R-A-584591-1",\n' +
+                    '                            renderTo: "yandex_rtb_R-A-584591-1",\n' +
+                    '                            async: true\n' +
+                    '                        });\n' +
+                    '                    });\n' +
+                    '                    t = d.getElementsByTagName("script")[0];\n' +
+                    '                    s = d.createElement("script");\n' +
+                    '                    s.type = "text/javascript";\n' +
+                    '                    s.src = "//an.yandex.ru/system/context.js";\n' +
+                    '                    s.async = true;\n' +
+                    '                    t.parentNode.insertBefore(s, t);\n' +
+                    '                })(this, this.document, "yandexContextAsyncCallbacks");';
+                scriptYandex1.after(scriptYandex1Source);
+            }
         }
     }
 </script>
@@ -233,7 +337,6 @@
     }
 
 
-
     .content_top {
         width: 100%;
         border: 1px solid #EBEBEB;
@@ -341,8 +444,9 @@
     #page-2 .colum_center {
         width: calc(100% - 290px);
     }
+
     #page-4 .colum_center {
-        width:100%;
+        width: 100%;
     }
 
     .cont_colum h2 {
@@ -380,7 +484,6 @@
         text-decoration: none;
         min-height: 30px;
     }
-
 
 
     .ul_left_colum a:before {
@@ -479,7 +582,8 @@
         width: 100%;
     }
 
-    .colum {}
+    .colum {
+    }
 
     .button_img {
         display: table;
@@ -594,14 +698,16 @@
         margin: 0px 5px
     }
 
-    #page-2 .item .title_item {}
+    #page-2 .item .title_item {
+    }
 
     #page-2 .item .title_item h4 {
         font-weight: bold;
         padding: 0px 20px
     }
 
-    #page-2 .item .title_item span {}
+    #page-2 .item .title_item span {
+    }
 
     #page-2 .colum_center {
         display: -webkit-box;
@@ -785,14 +891,16 @@
         margin: 0px 5px
     }
 
-    #page-4 .item .title_item {}
+    #page-4 .item .title_item {
+    }
 
     #page-4 .item .title_item h4 {
         font-weight: bold;
         padding: 0px 20px
     }
 
-    #page-4 .item .title_item span {}
+    #page-4 .item .title_item span {
+    }
 
     #page-4 .colum_center {
         display: -webkit-box;
@@ -915,7 +1023,7 @@
         z-index: 1;
     }
 
-    #page-3 h1{
+    #page-3 h1 {
         color: #000;
         display: block;
         font-size: 30px;
@@ -924,11 +1032,11 @@
         margin-bottom: 20px;
     }
 
-    #page-3 .colum_cont p{
+    #page-3 .colum_cont p {
         color: #222;
         font-weight: 500;
         line-height: 140%;
-        font-family: 'Merriweather',serif;
+        font-family: 'Merriweather', serif;
         margin-bottom: 25px
     }
 
@@ -1070,6 +1178,7 @@
         #page-2 .bottom_content .item_3 {
             width: 32%;
         }
+
         #page-4 .content .item_1 {
             width: 100%;
         }
@@ -1083,7 +1192,10 @@
         }
 
         #page-4 .colum_center {
-            width: 100%;    -webkit-box-pack: center;    -ms-flex-pack: center;    justify-content: center;
+            width: 100%;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            justify-content: center;
         }
 
         #page-4 .colum_right {
@@ -1118,6 +1230,7 @@
         #page-4 .bottom_content .item_3 {
             width: 32%;
         }
+
         #page-4 .colum_center .item {
             width: calc(33% - 8px);
         }
@@ -1197,6 +1310,7 @@
         #page-2 .colum_cont .ul_right_colum li {
             width: 100%;
         }
+
         #page-4 .content .item_1 {
             width: 100%;
         }
@@ -2068,7 +2182,7 @@
     }
 
     .teaserInText {
-        border:2px dashed #FF4742;
+        border: 2px dashed #FF4742;
         margin-top: 8px;
         margin-bottom: 8px;
     }
@@ -2078,20 +2192,23 @@
         color: black;
         line-height: 16px;
     }
+
     .teaserInText a:hover {
         color: rgb(0, 123, 255);
     }
 
-    .teaserInText .image  {
+    .teaserInText .image {
         height: 75px;
         width: 100px;
         overflow: hidden;
         padding: 0px;
     }
+
     .teaserInText p {
         flex: 1 0;
         padding: 5px 5px 0px 5px;
     }
+
     .teaserInText .image img {
     }
 </style>

@@ -1,3 +1,4 @@
+import axios from "axios";
 
 export const spy = {
     methods: {
@@ -15,8 +16,14 @@ export const spy = {
             let target = this.getAncestor(event.target, "div", 'smn_spy');
             if (target !== null) {
                 console.log(target.getAttribute('data-name'));
+                return true;
+                /*
+                axios.post('/api/v1/' + 'stat', {
+                    target: target
+                });
                 event.preventDefault();
                 return false;
+                 */
             }
         }
     }
