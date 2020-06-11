@@ -91,9 +91,12 @@
                         </div>
 
                         <div class="colum_cont">
-                            <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
+                            <div class="smn_spy" data-name="smi2_id_unit_95805">
+                                <div id="unit_95805"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
+                            </div>
+                            <div class="smn_spy" style="display:none;" data-name="lentainform_id_M584751ScriptRootC906903">
                                 <!-- Composite Start -->
-                                <div id="M584751ScriptRootC906903"></div>
+                                <!--<div id="M584751ScriptRootC906903"></div>-->
                                 <!-- Composite End -->
                             </div>
                         </div>
@@ -265,7 +268,9 @@
             let scriptFirstSource = document.createElement('script');
             scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906903.js');
             scriptFirstSource.async = true;
-            scriptFirst.after(scriptFirstSource);
+            if (scriptFirst){
+                scriptFirst.after(scriptFirstSource);
+            }
 
             /*
             <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
@@ -320,6 +325,14 @@
                     '                })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex12.after(scriptYandex12Source);
             } else {
+                var smi2_95805_source = document.createElement('script');
+                smi2_95805_source.type = 'text/javascript';
+                smi2_95805_source.async = true;
+                smi2_95805_source.src = '//smi2.ru/data/js/95805.js';
+                smi2_95805_source.charset = 'utf-8';
+                var smi2_95805 = document.getElementsByTagName('script')[0];
+                smi2_95805.parentNode.insertBefore(smi2_95805_source, smi2_95805);
+
                 let script5 = document.getElementById('M584751ScriptRootC906908');
                 let script5Source = document.createElement('script');
                 script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
