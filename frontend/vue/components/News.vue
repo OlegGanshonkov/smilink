@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div @click=spyOnClicks($event)>
         <layout-head></layout-head>
 
         <div v-if="$isMobile()">
@@ -57,7 +57,7 @@
                     </div>
 
                 </div>
-                <div class="full_center" >
+                <div class="full_center">
 
                 </div>
             </div>
@@ -66,21 +66,28 @@
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum number_block">
-
-                        <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                        <div class="smn_spy" data-name="smi2_id_unit_95618">
+                            <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                        </div>
                     </div>
 
                     <div class="cont_colum">
-                        <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
-
-                        <div class="colum_cont">
-                            <!-- Composite Start -->
-                            <div id="M584751ScriptRootC906903"></div>
-                            <!-- Composite End -->
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
+                            <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                         </div>
 
-                        <!-- Yandex.RTB R-A-584591-7 -->
-                        <div id="yandex_rtb_R-A-584591-7"></div>
+                        <div class="colum_cont">
+                            <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
+                                <!-- Composite Start -->
+                                <div id="M584751ScriptRootC906903"></div>
+                                <!-- Composite End -->
+                            </div>
+                        </div>
+
+                        <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-7">
+                            <!-- Yandex.RTB R-A-584591-7 -->
+                            <div id="yandex_rtb_R-A-584591-7"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -95,43 +102,61 @@
                     </div>
 
                     <div class="cont_colum">
-                        <!-- Yandex.RTB R-A-584591-2 -->
-                        <div style="margin-bottom: 15px;">
-                            <div id="yandex_rtb_R-A-584591-2"></div>
+                        <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-2">
+                            <!-- Yandex.RTB R-A-584591-2 -->
+                            <div style="margin-bottom: 15px;">
+                                <div id="yandex_rtb_R-A-584591-2"></div>
+                            </div>
                         </div>
 
-                        <!-- Composite Start -->
-                        <div id="M584751ScriptRootC906906"></div>
-                        <!-- Composite End -->
+                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906906">
+                            <!-- Composite Start -->
+                            <div id="M584751ScriptRootC906906"></div>
+                            <!-- Composite End -->
+                        </div>
 
-                        <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
+                            <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+                        </div>
 
-                        <!-- Composite Start -->
-                        <div id="M584751ScriptRootC906911"></div>
-                        <!-- Composite End -->
+                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906911">
+                            <!-- Composite Start -->
+                            <div id="M584751ScriptRootC906911"></div>
+                            <!-- Composite End -->
+                        </div>
 
                     </div>
                 </div>
                 <div class="colum colum_right">
 
                     <div class="cont_colum">
-                        <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
+                        <div class="smn_spy" data-name="mirtesen_id_unit_95621">
+                            <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
+                        </div>
                     </div>
 
                     <div class="cont_colum">
-                        <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                        <div class="smn_spy" data-name="smi2_id_unit_95619">
+                            <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                        </div>
                     </div>
 
-                    <!-- Yandex.RTB R-A-584591-6 -->
-                    <div id="yandex_rtb_R-A-584591-6"></div>
+                    <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-6">
+                        <!-- Yandex.RTB R-A-584591-6 -->
+                        <div id="yandex_rtb_R-A-584591-6"></div>
+                    </div>
                 </div>
-                <div class="full_center" >
-                    <!-- Yandex.RTB R-A-584591-5 -->
-                    <div id="yandex_rtb_R-A-584591-5"></div>
+                <div class="full_center">
+                    <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-5">
+                        <!-- Yandex.RTB R-A-584591-5 -->
+                        <div id="yandex_rtb_R-A-584591-5"></div>
+                    </div>
 
-                    <!-- Composite Start -->
-                    <div id="M584751ScriptRootC906908"></div>
-                    <!-- Composite End -->
+                    <div class="smn_spy" data-name="yandexRtb_id_lentainform">
+                        <!-- Composite Start -->
+                        <div id="M584751ScriptRootC906908"></div>
+                        <!-- Composite End -->
+                    </div>
                 </div>
             </div>
         </div>
@@ -149,6 +174,8 @@
     import LayoutHead from "./LayoutHead";
     import LayoutFooter from './LayoutFooter';
     import VueMobileDetection from 'vue-mobile-detection';
+    import {spy} from './mixins/spy';
+    import {config} from './mixins/config';
 
     Vue.use(VueMobileDetection);
     Vue.component('LayoutHead', LayoutHead);
@@ -158,6 +185,7 @@
 
     export default {
         name: "News",
+        mixins: [spy, config],
         props: ['newsId'],
         data() {
             return {
@@ -177,9 +205,7 @@
                 let routeData = vm.$router.resolve({path: '/fullnews/' + newsId});
                 window.open(routeData.href, '_blank');
             },
-            urlDecode(str) {
-                return decodeURIComponent((str + '').replace(/\+/g, '%20'));
-            }
+
         },
         mounted() {
             let vm = this;
@@ -200,7 +226,6 @@
             scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906903.js');
             scriptFirstSource.async = true;
             scriptFirst.after(scriptFirstSource);
-
 
 
             var sc = document.createElement('script');
@@ -227,7 +252,6 @@
             sc3.charset = 'utf-8';
             var s3 = document.getElementsByTagName('script')[0];
             s3.parentNode.insertBefore(sc3, s3);
-
 
 
             if (vm.$isMobile()) {
@@ -376,10 +400,11 @@
         background-color: #35ae35;
     }
 
-    .content{
+    .content {
         -ms-flex-wrap: wrap;
         flex-wrap: wrap;
     }
+
     .full_center {
         width: 100%;
     }
