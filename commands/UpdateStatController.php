@@ -62,7 +62,7 @@ class UpdateStatController extends Controller
      * @param string $interval
      * @throws \Exception
      */
-    public function actionMoveHistory($interval = "- INTERVAL 0 DAY")
+    public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
     {
         \Yii::info('move-history', 'stat');
 
