@@ -62,7 +62,19 @@ class StatsHistory extends StatsActiveRecord
                 ],
             ],
             [
-                'ctr',
+                'us',
+                'exist',
+                'targetClass' => StatsUTMSource::class,
+                'targetAttribute' => 'id',
+            ],
+            [
+                't',
+                'exist',
+                'targetClass' => StatsTarget::class,
+                'targetAttribute' => 'id',
+            ],
+            [
+                ['ctr', 'us', 't'],
                 'safe'
             ]
         ];

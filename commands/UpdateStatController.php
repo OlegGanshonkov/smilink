@@ -5,8 +5,9 @@ namespace app\commands;
 use app\modules\panel\models\News;
 use app\modules\panel\models\Stats;
 use app\modules\panel\models\StatsHistory;
+use app\modules\panel\models\StatsSearch;
 use yii\console\Controller;
-use yii\db\Expression;
+use yii\helpers\Html;
 use yii\helpers\Console;
 use yii;
 
@@ -61,7 +62,7 @@ class UpdateStatController extends Controller
      * @param string $interval
      * @throws \Exception
      */
-    public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
+    public function actionMoveHistory($interval = "- INTERVAL 0 DAY")
     {
         \Yii::info('move-history', 'stat');
 
@@ -69,25 +70,15 @@ class UpdateStatController extends Controller
         try {
             if ($this->actionSetUnique(false, $interval)) {
                 $query =
-                    Stats::find()->select([
-                        't' => new Expression('t'),
-                        'us' => new Expression('us'),
-                        'item' => new Expression('item'),
-                        'category'   => new Expression('category'),
-                        'created_at' => new Expression('created_at'),
-                        'c'  => new Expression('SUM(CASE WHEN c  = 1 THEN 1 ELSE 0 END)'),
-                        'uc' => new Expression('SUM(CASE WHEN uc = 1 THEN 1 ELSE 0 END)'),
-                        'v'  => new Expression('SUM(CASE WHEN v  = 1 THEN 1 ELSE 0 END)'),
-                        'uv' => new Expression('SUM(CASE WHEN uv = 1 THEN 1 ELSE 0 END)'),
-                    ])->where(
+                    (new StatsSearch)->search(false, true)->andWhere(
                         "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
-                    )->groupBy(
-                        'item, t, us, category'
                     );
                 foreach ($query->asArray()->all() as $item) {
                     if ($stats = new StatsHistory($item)) {
                         if (!$stats->save()) {
-                            throw new Exception('Stats history has not saved!');
+                            throw new \Exception(
+                                'Stats history has not saved!' . Html::errorSummary($stats), 500
+                            );
                         } else {
                             Stats::deleteAll([
                                 'AND',
@@ -132,7 +123,6 @@ class UpdateStatController extends Controller
             )->groupBy(
                 'category'
             );
-
         /**
          * Основной процесс обновления
          */
@@ -239,16 +229,16 @@ class UpdateStatController extends Controller
             Stats::find()
                 ->where(
                     "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = (CURDATE() {$interval})"
+                )->andWhere(
+                    compact('item')
+                )->andWhere(
+                    compact('category')
                 )->groupBy(
             'us, t, ua, ip'
                 );
         if ($v) {
             $stat
                 ->andWhere(
-                    compact('item')
-                )->andWhere(
-                    compact('category')
-                )->andWhere(
                     compact('v')
                 )->orderBy(
                     "uv ASC"
@@ -257,10 +247,6 @@ class UpdateStatController extends Controller
         if ($c) {
             $stat
                 ->andWhere(
-                    compact('item')
-                )->andWhere(
-                    compact('category')
-                )->andWhere(
                     compact('c')
                 )->orderBy(
                     "uc ASC"

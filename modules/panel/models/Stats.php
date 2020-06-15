@@ -106,7 +106,19 @@ class Stats extends StatsActiveRecord
                 ],
             ],
             [
-                ['ctr', 'us'],
+                'us',
+                'exist',
+                'targetClass' => StatsUTMSource::class,
+                'targetAttribute' => 'id',
+            ],
+            [
+                't',
+                'exist',
+                'targetClass' => StatsTarget::class,
+                'targetAttribute' => 'id',
+            ],
+            [
+                ['ctr', 'us', 't'],
                 'safe'
             ]
         ];
