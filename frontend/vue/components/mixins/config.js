@@ -1,4 +1,3 @@
-
 export const config = {
     methods: {
         urlDecode(str) {

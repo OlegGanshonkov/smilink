@@ -7,6 +7,7 @@ import Main from './components/Main.vue';
 import News from './components/News.vue';
 import FullNews from './components/FullNews.vue';
 import Category from './components/Category.vue';
+import store from './components/store';
 
 Vue.use(VueRouter);
 
@@ -71,6 +72,7 @@ const router = new VueRouter({
 
 new Vue({
     router,
+    store,
     el: '#app',
     data: {
         yandexRtb01: null,
