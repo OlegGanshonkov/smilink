@@ -122,6 +122,8 @@ export const spy = {
                 });
         },
         findAllShadow(nodes) {
+            let vm = this;
+            
             for (let i = 0, el; el = nodes[i]; ++i) {
                 if (el.shadowRoot) {
                     vm.$store.commit('setIframeAllShadow', {element: el});
