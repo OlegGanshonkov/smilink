@@ -1,5 +1,5 @@
 <template>
-    <div @click=spyOnClicks($event)>
+    <div>
         <layout-head></layout-head>
 
         <div v-if="$isMobile()">
