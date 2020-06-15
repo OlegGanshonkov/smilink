@@ -123,11 +123,15 @@ class StatsSearch extends Stats
                     'default' => SORT_ASC
                 ],
                 'category' => [
-                    'asc' => ['category' => SORT_ASC], 'category' => ['category' => SORT_DESC],
+                    'asc' => ['category' => SORT_ASC], 'desc' => ['category' => SORT_DESC],
                     'default' => SORT_ASC
                 ],
                 'us' => [
-                    'asc' => ['us' => SORT_ASC], 'us' => ['us' => SORT_DESC],
+                    'asc' => ['us' => SORT_ASC], 'desc' => ['us' => SORT_DESC],
+                    'default' => SORT_ASC
+                ],
+                't' => [
+                    'asc' => ['t' => SORT_ASC], 'desc' => ['t' => SORT_DESC],
                     'default' => SORT_ASC
                 ],
             ]
@@ -137,6 +141,7 @@ class StatsSearch extends Stats
             'item',
             'category',
             'us',
+            't',
             'c'  => new Expression('SUM(CASE WHEN c  = 1 THEN 1 ELSE 0 END)'),
             'uc' => new Expression('SUM(CASE WHEN uc = 1 THEN 1 ELSE 0 END)'),
             'v'  => new Expression('SUM(CASE WHEN v  = 1 THEN 1 ELSE 0 END)'),
@@ -154,11 +159,12 @@ class StatsSearch extends Stats
         $query->andFilterWhere([
             'category' => $this->category,
             'us' => $this->us,
+            't' => $this->t,
         ]);
 
         // group by item and category
         $query->groupBy(
-            'item, us, category'
+            'item, t, us, category'
         );
 
         // caching
@@ -179,6 +185,7 @@ class StatsSearch extends Stats
             'dateAfter' => 'Дата по',
             'category'  => 'Категория',
             'us'  => 'UTM источник',
+            't'   => 'Метка',
         ];
     }
 }

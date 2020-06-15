@@ -5,6 +5,7 @@ namespace app\traits;
 use app\modules\common\queue\StatsJob;
 use app\modules\panel\models\Stats;
 use app\modules\panel\models\StatsIP;
+use app\modules\panel\models\StatsTarget;
 use app\modules\panel\models\StatsUserAgent;
 use app\modules\panel\models\StatsUTMSource;
 use yii\helpers\Html;
@@ -21,34 +22,22 @@ trait StatsTrait
     private $insertIds;
 
     /**
-     * @return array
-     */
-    public function getInsertIds() {
-        return $this->insertIds;
-    }
-
-    /**
-     * @param array $insertIds
-     */
-    public function setInsertIds($insertIds) {
-        $this->insertIds = $insertIds;
-    }
-
-    /**
      * @param $ip
      * @param $request
      * @param $timestamp
-     * @param string $category
-     * @param string $action
-     * @param boolean $us
+     * @param string $category Category
+     * @param string $action The Action
+     * @param boolean $us UTM model
+     * @param boolean $t Target model
      * @param boolean $noQueue
      * @return bool
      */
-    public function insertStat($ip, $request, $timestamp, $category = 'news', $action = 'view', $us = null, $noQueue = false)
-    {
+    public function insertStat(
+        $ip, $request, $timestamp, $category = 'news', $action = 'view', $us = null, $t = null, $noQueue = false
+    ) {
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
-            list($item, $category, $ua, $md5, $ip, $us, $v, $c, $created_at) = [
+            list($item, $category, $ua, $md5, $ip, $us, $t, $v, $c, $created_at) = [
                 /** ID целевой записи */
                 $this->id,
                 /** Категория */
@@ -61,6 +50,8 @@ trait StatsTrait
                 ip2long($ip),
                 /** UTM Source */
                 $us ? $us : null,
+                /** Target */
+                $t ? $t : null,
                 /** Клик/Просмотр */
                 $action == Stats::ACTION_VIEW  ? true : false,
                 $action == Stats::ACTION_CLICK ? true : false,
@@ -68,22 +59,23 @@ trait StatsTrait
                 $timestamp
             ];
             if ($ip) {
-                $ua = $this->createUA($md5, $ua);
-                $ip = $this->createIP($ip);
-                $us = $this->createUS($us);
+                $ua = $this->createUA($md5, $ua); //Получаем или создаем UA
+                $ip = $this->createIP($ip); //Получаем или создаем IP
+                $us = $this->createUS($us); //Получаем или создаем US
+                $t  = $this->createT($t);   //Получаем или создаем Target
 
                 if ($this->getInsertIds()){
-                    $columns = ['v', 'c', 'item', 'category', 'ua', 'ip', 'us', 'created_at'];
+                    $columns = ['v', 'c', 'item', 'category', 'ua', 'ip', 'us', 't', 'created_at'];
                     $data = [];
                     foreach ($this->getInsertIds() as $insertId){
-                        $data[] = [$v, $c, $insertId, $category, $ua, $ip, $us, $created_at];
+                        $data[] = [$v, $c, $insertId, $category, $ua, $ip, $us, $t, $created_at];
                     }
                     $stat = Yii::$app->statsDb->createCommand()->batchInsert(Stats::tableName(), $columns, $data);
                 } else {
                     $stat = Yii::$app->statsDb->createCommand()
                         ->insert(
                             Stats::tableName(), compact(
-                                'v', 'c', 'item', 'category', 'ua', 'ip', 'us', 'created_at'
+                                'v', 'c', 'item', 'category', 'ua', 'ip', 'us', 't', 'created_at'
                             )
                         );
                 }
@@ -107,7 +99,7 @@ trait StatsTrait
             if (!$noQueue) {
                 Yii::$app->get('queue')->push(new StatsJob(
                     array_merge(
-                        compact('timestamp', 'ip', 'request', 'category', 'action', 'us'),
+                        compact('timestamp', 'ip', 'request', 'category', 'action', 'us', 't'),
                         [
                             'model' => $this
                         ]
@@ -189,6 +181,31 @@ trait StatsTrait
     }
 
     /**
+     * @param $name
+     * @return integer
+     * @throws \Exception
+     */
+    public function createT($name)
+    {
+        if (!empty($name)) {
+            if ($tModel = StatsTarget::find()->byName($name)->one()) {
+                return $tModel->id;
+            } else {
+                if ($tModel = new StatsTarget(compact('name'))) {
+                    if ($tModel->save()) {
+                        return $tModel->primaryKey;
+                    } else {
+                        throw new \Exception(
+                            'Не удалось создать запись Target: ' . Html::errorSummary($tModel), 500
+                        );
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * @param $ip
      * @param $request
      * @param $us
@@ -200,5 +217,19 @@ trait StatsTrait
     public function manually($ip, $request, $timestamp, $category = 'news', $action = 'view', $us = null)
     {
         return $this->insertStat($ip, $request, $timestamp, $category, $action, $us);
+    }
+
+    /**
+     * @return array
+     */
+    public function getInsertIds() {
+        return $this->insertIds;
+    }
+
+    /**
+     * @param array $insertIds
+     */
+    public function setInsertIds($insertIds) {
+        $this->insertIds = $insertIds;
     }
 }

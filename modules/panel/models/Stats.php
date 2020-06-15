@@ -18,7 +18,8 @@ use yii\helpers\ArrayHelper;
  * @property integer $c Клик
  * @property integer $uc Уникальные клик
  * @property float $ctr
- * @property integer $us
+ * @property integer $us UTM Source (Источник)
+ * @property integer $t Target (Метка/Цель)
  * @property integer $created_at
  *
  * @property integer $totalV
@@ -30,6 +31,7 @@ use yii\helpers\ArrayHelper;
  * @property StatsUserAgent $uaItem
  * @property StatsIP $ipItem
  * @property StatsUTMSource $usItem
+ * @property StatsTarget $tItem
  */
 class Stats extends StatsActiveRecord
 {
@@ -123,6 +125,7 @@ class Stats extends StatsActiveRecord
             'totalC' => 'Клики',
             'totalUC' => 'Уник. клики',
             'us'  => 'UTM источник',
+            't'  => 'Метка',
         ];
     }
 
@@ -210,6 +213,16 @@ class Stats extends StatsActiveRecord
     {
         return $this->hasOne(
             StatsUTMSource::class, ['id' => 'us']
+        );
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTItem()
+    {
+        return $this->hasOne(
+            StatsTarget::class, ['id' => 't']
         );
     }
 

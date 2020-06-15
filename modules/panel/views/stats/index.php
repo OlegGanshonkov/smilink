@@ -66,6 +66,20 @@ $this->params['breadcrumbs'][] = $this->title;
                                 ]
                             ],
                             [
+                                'attribute' => 't', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\Stats $model */
+                                    return Html::tag('span',
+                                        isset($model->tItem) ? $model->tItem->name : '(не задано)', [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
+                                },
+                                'options' => [
+                                    'style' => 'width: 4%'
+                                ]
+                            ],
+                            [
                                 'attribute' => 'totalV', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var \app\modules\panel\models\Stats $model */

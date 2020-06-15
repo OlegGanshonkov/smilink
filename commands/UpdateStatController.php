@@ -5,7 +5,6 @@ namespace app\commands;
 use app\modules\panel\models\News;
 use app\modules\panel\models\Stats;
 use app\modules\panel\models\StatsHistory;
-use app\modules\panel\models\StatsUTMSource;
 use yii\console\Controller;
 use yii\db\Expression;
 use yii\helpers\Console;
@@ -57,6 +56,65 @@ class UpdateStatController extends Controller
     }
 
     /**
+     * Перемещение стату в History
+     *
+     * @param string $interval
+     * @throws \Exception
+     */
+    public function actionMoveHistory($interval = "- INTERVAL 0 DAY")
+    {
+        \Yii::info('move-history', 'stat');
+
+        $transaction = Yii::$app->getDb()->beginTransaction();
+        try {
+            if ($this->actionSetUnique(false, $interval)) {
+                $query =
+                    Stats::find()->select([
+                        't' => new Expression('t'),
+                        'us' => new Expression('us'),
+                        'item' => new Expression('item'),
+                        'category'   => new Expression('category'),
+                        'created_at' => new Expression('created_at'),
+                        'c'  => new Expression('SUM(CASE WHEN c  = 1 THEN 1 ELSE 0 END)'),
+                        'uc' => new Expression('SUM(CASE WHEN uc = 1 THEN 1 ELSE 0 END)'),
+                        'v'  => new Expression('SUM(CASE WHEN v  = 1 THEN 1 ELSE 0 END)'),
+                        'uv' => new Expression('SUM(CASE WHEN uv = 1 THEN 1 ELSE 0 END)'),
+                    ])->where(
+                        "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
+                    )->groupBy(
+                        'item, t, us, category'
+                    );
+                foreach ($query->asArray()->all() as $item) {
+                    if ($stats = new StatsHistory($item)) {
+                        if (!$stats->save()) {
+                            throw new Exception('Stats history has not saved!');
+                        } else {
+                            Stats::deleteAll([
+                                'AND',
+                                "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() $interval",
+                                ['category' => $item['category']],
+                                ['item' => $item['item']],
+                                ['us'   => $item['us']],
+                                ['t'    => $item['t']]
+                            ]);
+                        }
+                    }
+                }
+                $transaction->commit();
+            }
+        } catch (\Exception $exception) {
+            $transaction->rollBack();
+            Yii::error(
+                $exception->getMessage(), __METHOD__
+            );
+            throw new \Exception(
+                $exception->getMessage(), $exception->getCode()
+            );
+        }
+
+    }
+
+    /**
      * @param int $limit
      * @param string $interval
      * @return bool
@@ -97,76 +155,6 @@ class UpdateStatController extends Controller
     }
 
     /**
-     * Перемещение стату в History
-     *
-     * @param string $interval
-     * @throws \Exception
-     */
-    public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
-    {
-        \Yii::info('move-history', 'stat');
-
-        $transaction = Yii::$app->getDb()->beginTransaction();
-        try {
-            if ($this->actionSetUnique( false, $interval)) {
-                $query =
-                    Stats::find()->select([
-                        'us' => new Expression('us'),
-                        'item' => new Expression('item'),
-                        'category'   => new Expression('category'),
-                        'created_at' => new Expression('created_at'),
-                        'c'  => new Expression('SUM(CASE WHEN c  = 1 THEN 1 ELSE 0 END)'),
-                        'uc' => new Expression('SUM(CASE WHEN uc = 1 THEN 1 ELSE 0 END)'),
-                        'v'  => new Expression('SUM(CASE WHEN v  = 1 THEN 1 ELSE 0 END)'),
-                        'uv' => new Expression('SUM(CASE WHEN uv = 1 THEN 1 ELSE 0 END)'),
-                    ])->where(
-                        "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
-                    )->groupBy(
-                        'item, us, category'
-                    );
-
-                foreach ($query->asArray()->all() as $item) {
-                    if ($stats = new StatsHistory($item)) {
-                        if (!$stats->save()) {
-                            throw new Exception('Stats history has not saved!');
-                        } else {
-                            foreach (StatsUTMSource::find()->all() as $source) {
-                                foreach (Stats::getCategoryName() as $key => $category) {
-                                    if (isset($item['us'])) {
-                                        Stats::deleteAll("
-                                            DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}
-                                            AND `item` = {$item['item']}
-                                            AND `category` = '{$key}'
-                                            AND `us` = {$source->name}
-                                        ");
-                                    }
-                                }
-                            }
-                            foreach (Stats::getCategoryName() as $key => $category) {
-                                Stats::deleteAll("
-                                    DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}
-                                    AND `item` = {$item['item']}
-                                    AND `category` = '{$key}'
-                                ");
-                            }
-                        }
-                    }
-                }
-                $transaction->commit();
-            }
-        } catch (\Exception $exception) {
-            $transaction->rollBack();
-            Yii::error(
-                $exception->getMessage(), __METHOD__
-            );
-            throw new \Exception(
-                $exception->getMessage(), $exception->getCode()
-            );
-        }
-
-    }
-
-    /**
      * Основной процесс обновления статистики
      * @param $item
      * @param $category
@@ -179,55 +167,6 @@ class UpdateStatController extends Controller
         if ($this->setUView($item, $category, $limit, $interval, true, false)) {
             return $this->setUClick($item, $category, $limit, $interval, false, true);
         }
-    }
-
-    /**
-     * Базовый запрос статистики
-     * @param $item
-     * @param $category
-     * @param $limit
-     * @param $interval
-     * @param bool $v
-     * @param bool $c
-     * @return $this
-     */
-    public function baseStatQuery($item, $category, $limit, $interval, $v = false, $c = false)
-    {
-        $stat =
-            Stats::find()
-                ->where(
-                    "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = (CURDATE() {$interval})"
-                )->groupBy(
-                    'ua, ip'
-                );
-        if ($v) {
-            $stat
-                ->andWhere(
-                    compact('item')
-                )->andWhere(
-                    compact('category')
-                )->andWhere(
-                    compact('v')
-                )->orderBy(
-                    "uv ASC"
-                );
-        }
-        if ($c) {
-            $stat
-                ->andWhere(
-                    compact('item')
-                )->andWhere(
-                    compact('category')
-                )->andWhere(
-                    compact('c')
-                )->orderBy(
-                    "uc ASC"
-                );
-        }
-        if ($limit) {
-            $stat->limit($limit);
-        }
-        return $stat;
     }
 
     /**
@@ -272,7 +211,9 @@ class UpdateStatController extends Controller
          * Обновление уникальных кликов
          * @var Stats $item
          */
-        foreach ($this->baseStatQuery($item, $category, $limit, $interval, $v, $c)->all() as $item) {
+        foreach ($this->baseStatQuery(
+            $item, $category, $limit, $interval, $v, $c)->all() as $item
+        ) {
             if ($item->uv) {
                 return true;
             }
@@ -281,5 +222,53 @@ class UpdateStatController extends Controller
             }
         }
         return true;
+    }
+
+    /**
+     * Базовый запрос статистики
+     * @param $item
+     * @param $category
+     * @param $limit
+     * @param $interval
+     * @param bool $v
+     * @param bool $c
+     * @return $this
+     */
+    public function baseStatQuery($item, $category, $limit, $interval, $v = false, $c = false) {
+        $stat =
+            Stats::find()
+                ->where(
+                    "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = (CURDATE() {$interval})"
+                )->groupBy(
+            'us, t, ua, ip'
+                );
+        if ($v) {
+            $stat
+                ->andWhere(
+                    compact('item')
+                )->andWhere(
+                    compact('category')
+                )->andWhere(
+                    compact('v')
+                )->orderBy(
+                    "uv ASC"
+                );
+        }
+        if ($c) {
+            $stat
+                ->andWhere(
+                    compact('item')
+                )->andWhere(
+                    compact('category')
+                )->andWhere(
+                    compact('c')
+                )->orderBy(
+                    "uc ASC"
+                );
+        }
+        if ($limit) {
+            $stat->limit($limit);
+        }
+        return $stat;
     }
 }

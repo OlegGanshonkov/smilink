@@ -31,14 +31,14 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     public $request;
 
     /**
-     * @var array
+     * @var mixed
      */
     public $ip;
 
     /**
-     * @var array
+     * @var string
      */
-    public $us = null;
+    public $us = null, $t = null;
 
     /**
      * @var StatsTrait
@@ -63,6 +63,7 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
                         $this->category,
                         $this->action,
                         $this->us,
+                        $this->t,
                         true
                     )
                 ) {
