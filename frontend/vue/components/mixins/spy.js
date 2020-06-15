@@ -14,11 +14,12 @@ export const spy = {
             return null;
         },
         spyOnClicks(event) {
+            let vm = this;
+
             if (event && event.target) {
                 let target = this.getAncestor(event.target, "div", 'smn_spy');
                 if (target !== null) {
                     console.log(target.getAttribute('data-name'));
-
                     /*
                     axios.post('/api/v1/' + 'stat', {
                         target: target
@@ -30,15 +31,11 @@ export const spy = {
             }
             return true;
         },
-        /*
-            Iframe spy
-         */
         spyIframeSetup() {
             let vm = this;
 
             vm.findIFramesAndBindListeners();
-
-            document.body.addEventListener('click', vm.onClick);
+            //document.body.addEventListener('click', vm.onClick);
 
             if (typeof window.attachEvent !== 'undefined') {
                 top.attachEvent('onblur', function () {
@@ -59,7 +56,7 @@ export const spy = {
                     vm.$store.commit('setHasFocusAcquired', {state: true});
                 });
             }
-            setInterval(vm.findIFramesAndBindListeners, 2000);
+            setInterval(vm.findIFramesAndBindListeners, 3000);
         },
         isFF() {
             let inBrowser = typeof window !== 'undefined';
@@ -76,14 +73,12 @@ export const spy = {
                 top.focus();
             }
 
-            console.log('mouseOut');
             vm.$store.commit('setIsOverIFrame', false);
             vm.$store.commit('setIframeEvent', {event: null});
         },
         onMouseOver(event) {
             let vm = this;
 
-            console.log('mouseOver');
             vm.$store.commit('setIsOverIFrame', {state: true});
             vm.$store.commit('setIframeEvent', {event: event});
         },
@@ -107,16 +102,19 @@ export const spy = {
 
             let myEvent = vm.$store.state.iframeEvent && vm.$store.state.iframeEvent.event ?
                 vm.$store.state.iframeEvent.event : event;
-            console.log(myEvent);
             vm.spyOnClicks(myEvent);
         },
         findIFramesAndBindListeners() {
             let vm = this;
 
             vm.findAllShadow(document.querySelectorAll('*'));
-            //console.log(vm.$store.state.iframeAllShadow);
 
-            return Array.from(document.getElementsByTagName('iframe'))
+            Array.from(document.getElementsByTagName('iframe'))
+                .forEach(function (element) {
+                    element.onmouseover = vm.onMouseOver;
+                    element.onmouseout = vm.onMouseOut;
+                });
+            Array.from(document.querySelectorAll('.smn_spy'))
                 .forEach(function (element) {
                     element.onmouseover = vm.onMouseOver;
                     element.onmouseout = vm.onMouseOut;
@@ -126,13 +124,12 @@ export const spy = {
             let vm = this;
 
             for (let i = 0, el; el = nodes[i]; ++i) {
-
                 if (el.shadowRoot) {
-                    let z = _.includes(vm.$store.state.iframeAllShadow, el);
-                    console.log(z);
-                    if(!z){
+                    let z = _.includes(vm.$store.state.iframeAllShadow, el.className);
+                    if (!z) {
                         vm.$store.commit('setIframeAllShadow', {element: el});
-                        // findAllCustomElements(el.shadowRoot.querySelectorAll('*'));
+                        el.onmouseover = vm.onMouseOver;
+                        el.onmouseout = vm.onMouseOut;
                     }
 
                 }
