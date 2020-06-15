@@ -112,6 +112,7 @@ export const spy = {
 
             let myEvent = vm.$store.state.iframeEvent && vm.$store.state.iframeEvent.event ?
                 vm.$store.state.iframeEvent.event : event;
+            console.log(myEvent);
             vm.spyOnClicks(myEvent);
         },
     }
