@@ -9,6 +9,7 @@ export default new Vuex.Store({
         iframeFirstBlur: false,
         iframeHasFocusAcquired: false,
         iframeEvent: null,
+        iframeAllShadow: [],
     },
     mutations: {
         setIsOverIFrame(state, value) {
@@ -22,6 +23,9 @@ export default new Vuex.Store({
         },
         setIframeEvent(state, value) {
             state.iframeEvent = value;
+        },
+        setIframeAllShadow(state, element) {
+            state.iframeAllShadow.push(element);
         },
     },
 

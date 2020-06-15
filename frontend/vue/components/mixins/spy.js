@@ -60,15 +60,6 @@ export const spy = {
             }
             setInterval(vm.findIFramesAndBindListeners, 500);
         },
-        findIFramesAndBindListeners() {
-            let vm = this;
-
-            return Array.from(document.getElementsByTagName('iframe'))
-                .forEach(function (element) {
-                    element.onmouseover = vm.onMouseOver;
-                    element.onmouseout = vm.onMouseOut;
-                });
-        },
         isFF() {
             let inBrowser = typeof window !== 'undefined';
             let UA = inBrowser && window.navigator.userAgent.toLowerCase();
@@ -83,12 +74,15 @@ export const spy = {
                 document.activeElement.blur();
                 top.focus();
             }
+
+            console.log('mouseOut');
             vm.$store.commit('setIsOverIFrame', false);
             vm.$store.commit('setIframeEvent', {event: null});
         },
         onMouseOver(event) {
             let vm = this;
 
+            console.log('mouseOver');
             vm.$store.commit('setIsOverIFrame', {state: true});
             vm.$store.commit('setIframeEvent', {event: event});
         },
@@ -115,5 +109,26 @@ export const spy = {
             console.log(myEvent);
             vm.spyOnClicks(myEvent);
         },
+        findIFramesAndBindListeners() {
+            let vm = this;
+
+            vm.findAllShadow(document.querySelectorAll('*'));
+            console.log(vm.$store.state.iframeAllShadow);
+
+            return Array.from(document.getElementsByTagName('iframe'))
+                .forEach(function (element) {
+                    element.onmouseover = vm.onMouseOver;
+                    element.onmouseout = vm.onMouseOut;
+                });
+        },
+        findAllShadow(nodes) {
+            for (let i = 0, el; el = nodes[i]; ++i) {
+                if (el.shadowRoot) {
+                    vm.$store.commit('setIframeAllShadow', {element: el});
+                    // findAllCustomElements(el.shadowRoot.querySelectorAll('*'));
+                }
+            }
+        },
+
     }
 };
