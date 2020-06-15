@@ -1,4 +1,5 @@
 import axios from "axios";
+import _ from 'lodash';
 
 export const spy = {
     methods: {
@@ -58,7 +59,7 @@ export const spy = {
                     vm.$store.commit('setHasFocusAcquired', {state: true});
                 });
             }
-            setInterval(vm.findIFramesAndBindListeners, 500);
+            setInterval(vm.findIFramesAndBindListeners, 2000);
         },
         isFF() {
             let inBrowser = typeof window !== 'undefined';
@@ -113,7 +114,7 @@ export const spy = {
             let vm = this;
 
             vm.findAllShadow(document.querySelectorAll('*'));
-            console.log(vm.$store.state.iframeAllShadow);
+            //console.log(vm.$store.state.iframeAllShadow);
 
             return Array.from(document.getElementsByTagName('iframe'))
                 .forEach(function (element) {
@@ -123,11 +124,17 @@ export const spy = {
         },
         findAllShadow(nodes) {
             let vm = this;
-            
+
             for (let i = 0, el; el = nodes[i]; ++i) {
+
                 if (el.shadowRoot) {
-                    vm.$store.commit('setIframeAllShadow', {element: el});
-                    // findAllCustomElements(el.shadowRoot.querySelectorAll('*'));
+                    let z = _.includes(vm.$store.state.iframeAllShadow, el);
+                    console.log(z);
+                    if(!z){
+                        vm.$store.commit('setIframeAllShadow', {element: el});
+                        // findAllCustomElements(el.shadowRoot.querySelectorAll('*'));
+                    }
+
                 }
             }
         },

@@ -25,7 +25,7 @@ export default new Vuex.Store({
             state.iframeEvent = value;
         },
         setIframeAllShadow(state, element) {
-            state.iframeAllShadow.push(element);
+            state.iframeAllShadow.push(element.element);
         },
     },
 
