@@ -6,6 +6,7 @@ use kartik\datetime\DateTimePicker;
 use \app\modules\panel\models\Stats;
 use \app\modules\panel\models\StatsUTMSource;
 use \yii\helpers\ArrayHelper;
+use \app\modules\panel\models\StatsTarget;
 
 ?>
 <?php $layout = <<< HTML
@@ -79,6 +80,15 @@ HTML;
                                     ) ?>
                                 </div>
                             </div>
+                            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                    <?= $form->field($searchModel, 't')->dropDownList(
+                                        ArrayHelper::map(StatsTarget::find()->all(), 'id', 'name'), [
+                                            'prompt' => 'Выберите метку...'
+                                        ]
+                                    ) ?>
+                                </div>
+                            </div>
                             <div style="margin: 10px;" class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                                 <div class="input-group text-center">
                                     <?= Html::a(
@@ -90,11 +100,11 @@ HTML;
                                         ],
                                         [
                                             'class' => 'btn btn-' .
-                                                (
+                                            (
                                                 $searchModel->dateBegin == date('d.m.Y', strtotime('now')) &&
                                                 $searchModel->dateAfter == date('d.m.Y', strtotime('now')) ?
                                                     'warning' : 'primary'
-                                                ),
+                                            ),
                                         ]
                                     ) ?>
                                     &nbsp;&nbsp;
@@ -108,11 +118,11 @@ HTML;
                                         ],
                                         [
                                             'class' => 'btn btn-' .
-                                                (
+                                            (
                                                 $searchModel->dateBegin == date('d.m.Y', strtotime('yesterday')) &&
                                                 $searchModel->dateAfter == date('d.m.Y', strtotime('yesterday')) ?
                                                     'warning' : 'primary'
-                                                ),
+                                            ),
                                         ]
                                     ) ?>
                                     &nbsp;&nbsp;
@@ -126,11 +136,12 @@ HTML;
                                                 mktime(23, 59, 0, date('m'), date('t'))),
                                         ],
                                         [
-                                            'class' => 'btn btn-' . (
+                                            'class' => 'btn btn-' .
+                                            (
                                                 $searchModel->dateBegin == date('d.m.Y', mktime(0, 0, 0, date('m'), 1)) &&
                                                 $searchModel->dateAfter == date('d.m.Y', mktime(23, 59, 0, date('m'), date('t'))) ?
                                                     'warning' : 'primary'
-                                                ),
+                                            ),
                                         ]
                                     ) ?>
                                 </div>

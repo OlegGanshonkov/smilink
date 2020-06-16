@@ -49,6 +49,16 @@ class Stats extends StatsActiveRecord
     const ACTION_CLICK = 'click';
 
     /**
+     * scenarios
+     */
+    const SCENARIO_HISTORY = 'history';
+
+    /**
+     * @var integer
+     */
+    public $updated_at;
+
+    /**
      * @var integer
      * See StatsSearch
      */
@@ -87,7 +97,8 @@ class Stats extends StatsActiveRecord
                 [
                     'ua', 'ip'
                 ],
-                'required'
+                'required',
+                'on' => self::SCENARIO_DEFAULT,
             ],
             [
                 [
@@ -118,6 +129,12 @@ class Stats extends StatsActiveRecord
                 'targetAttribute' => 'id',
             ],
             [
+                'history',
+                'default',
+                'value' => true,
+                'on' => self::SCENARIO_HISTORY,
+            ],
+            [
                 ['ctr', 'us', 't'],
                 'safe'
             ]
@@ -139,6 +156,20 @@ class Stats extends StatsActiveRecord
             'us'  => 'UTM источник',
             't'  => 'Метка',
         ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+
+        $scenarios[self::SCENARIO_HISTORY] = [
+            'history', 'c', 'uc', 'v', 'uv', 'category', 'us', 't', 'ctr'
+        ];
+
+        return $scenarios;
     }
 
     /**

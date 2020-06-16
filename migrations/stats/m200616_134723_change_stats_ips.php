@@ -45,9 +45,7 @@ class m200616_134723_change_stats_ips extends Migration
      */
     public function safeDown()
     {
-        echo "m200616_134723_change_stats_ips cannot be reverted.\n";
-
-        return false;
+        return true;
     }
 
 }

@@ -61,7 +61,7 @@ class StatsSearch extends Stats
                     }
                 },
             ],
-            [['category', 'dateBegin', 'dateAfter', 'us'], 'safe'],
+            [['category', 'dateBegin', 'dateAfter', 'us', 't'], 'safe'],
         ];
     }
 
@@ -106,54 +106,44 @@ class StatsSearch extends Stats
                 'attributes' => [
                     'totalC' => [
                         'asc' => ['totalC'  => SORT_ASC], 'desc'  => ['totalC' => SORT_DESC],
-                        'default' => SORT_ASC
                     ],
                     'totalUC' => [
                         'asc' => ['totalUC' => SORT_ASC], 'desc' => ['totalUC' => SORT_DESC],
-                        'default' => SORT_ASC
                     ],
                     'totalV' => [
                         'asc' => ['totalV'  => SORT_ASC], 'desc'  => ['totalV' => SORT_DESC],
-                        'default' => SORT_ASC
                     ],
                     'totalUV' => [
                         'asc' => ['totalUV' => SORT_ASC], 'desc' => ['totalUV' => SORT_DESC],
-                        'default' => SORT_ASC
                     ],
                     'item' => [
                         'asc' => ['item' => SORT_ASC], 'desc' => ['item' => SORT_DESC],
-                        'default' => SORT_ASC
                     ],
                     'category' => [
                         'asc' => ['category' => SORT_ASC], 'desc' => ['category' => SORT_DESC],
-                        'default' => SORT_ASC
                     ],
                     'us' => [
                         'asc' => ['us' => SORT_ASC], 'desc' => ['us' => SORT_DESC],
-                        'default' => SORT_ASC
                     ],
                     't' => [
                         'asc' => ['t' => SORT_ASC], 'desc' => ['t' => SORT_DESC],
-                        'default' => SORT_ASC
-                    ],
-                ]
+                    ]
+                ],
             ]);
         }
 
-        $select = [
+        // calculate
+        $query->select([
             'item',
             'category',
             'created_at',
             'us',
             't',
-            'c'  => new Expression('SUM(CASE WHEN c  = 1 THEN 1 ELSE 0 END)'),
-            'uc' => new Expression('SUM(CASE WHEN uc = 1 THEN 1 ELSE 0 END)'),
-            'v'  => new Expression('SUM(CASE WHEN v  = 1 THEN 1 ELSE 0 END)'),
-            'uv' => new Expression('SUM(CASE WHEN uv = 1 THEN 1 ELSE 0 END)'),
-        ];
-
-        // calculate
-        $query->select($select);
+            'c'  => new Expression('SUM(c)'),
+            'uc' => new Expression('SUM(uc)'),
+            'v'  => new Expression('SUM(v)'),
+            'uv' => new Expression('SUM(uv)'),
+        ]);
 
         // group by item and category
         $query->groupBy(

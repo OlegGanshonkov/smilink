@@ -4,7 +4,6 @@ namespace app\commands;
 
 use app\modules\panel\models\News;
 use app\modules\panel\models\Stats;
-use app\modules\panel\models\StatsHistory;
 use app\modules\panel\models\StatsSearch;
 use yii\console\Controller;
 use yii\helpers\Html;
@@ -57,41 +56,50 @@ class UpdateStatController extends Controller
     }
 
     /**
-     * Перемещение стату в History
+     * Перемещение статы в History
      *
      * @param string $interval
      * @throws \Exception
      */
-    public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
+    public function actionMoveHistory($interval = "- INTERVAL 0 DAY")
     {
         \Yii::info('move-history', 'stat');
 
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
             if ($this->actionSetUnique(false, $interval)) {
-                $query =
-                    (new StatsSearch)->search(false, true)->andWhere(
-                        "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
-                    );
-                foreach ($query->asArray()->all() as $item) {
-                    if ($stats = new StatsHistory($item)) {
-                        if (!$stats->save()) {
-                            throw new \Exception(
-                                'Stats history has not saved!' . Html::errorSummary($stats), 500
+                // Для надежности
+                if ($this->actionSetUnique(false, '- INTERVAL 2 DAY')) {
+                    $query =
+                        (new StatsSearch)->search(false, true)->andWhere([
+                            "AND",
+                            ['history' => false],
+                            "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() {$interval}"
+                        ]);
+                    foreach ($query->asArray()->all() as $item) {
+                        if ($stats = new Stats($item)) {
+                            $stats->setScenario(
+                                Stats::SCENARIO_HISTORY
                             );
-                        } else {
-                            Stats::deleteAll([
-                                'AND',
-                                "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() $interval",
-                                ['category' => $item['category']],
-                                ['item' => $item['item']],
-                                ['us'   => $item['us']],
-                                ['t'    => $item['t']]
-                            ]);
+                            if (!$stats->save()) {
+                                throw new \Exception(
+                                    'Stats history has not saved!' . Html::errorSummary($stats), 500
+                                );
+                            } else {
+                                Stats::deleteAll([
+                                    'AND',
+                                    "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() $interval",
+                                    ['history'  => false],
+                                    ['category' => $item['category']],
+                                    ['item' => $item['item']],
+                                    ['us'   => $item['us']],
+                                    ['t'    => $item['t']],
+                                ]);
+                            }
                         }
                     }
+                    $transaction->commit();
                 }
-                $transaction->commit();
             }
         } catch (\Exception $exception) {
             $transaction->rollBack();
@@ -118,27 +126,31 @@ class UpdateStatController extends Controller
          * @return $this
          */
         $queryCategory = Stats::find()
-            ->where(
-                "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = (CURDATE() {$interval})"
-            )->groupBy(
+            ->where([
+                "AND",
+                ['history' => false],
+                "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = (CURDATE() {$interval})",
+            ])->groupBy(
                 'category'
             );
-        /**
-         * Основной процесс обновления
-         */
-        foreach ($queryCategory->all() as $category) {
-            /** @var Stats $category */
-            switch ($category->category) {
-                case Stats::ITEM_CATEGORY_NEWS:
-                    foreach (News::find()->all() as $news) {
-                        $this->statUpdate($news->id, $category->category, $limit, $interval);
-                    }
-                    break;
-                case Stats::ITEM_CATEGORY_FULL_NEWS:
-                    foreach (News::find()->all() as $news) {
-                        $this->statUpdate($news->id, $category->category, $limit, $interval);
-                    }
-                    break;
+        if ($queryCategory->count()) {
+            /**
+             * Основной процесс обновления
+             */
+            foreach ($queryCategory->all() as $category) {
+                /** @var Stats $category */
+                switch ($category->category) {
+                    case Stats::ITEM_CATEGORY_NEWS:
+                        foreach (News::find()->all() as $news) {
+                            $this->statUpdate($news->id, $category->category, $limit, $interval);
+                        }
+                        break;
+                    case Stats::ITEM_CATEGORY_FULL_NEWS:
+                        foreach (News::find()->all() as $news) {
+                            $this->statUpdate($news->id, $category->category, $limit, $interval);
+                        }
+                        break;
+                }
             }
         }
         return true;
@@ -227,9 +239,11 @@ class UpdateStatController extends Controller
     public function baseStatQuery($item, $category, $limit, $interval, $v = false, $c = false) {
         $stat =
             Stats::find()
-                ->where(
+                ->where([
+                    "AND",
+                    ['history' => false],
                     "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = (CURDATE() {$interval})"
-                )->andWhere(
+                ])->andWhere(
                     compact('item')
                 )->andWhere(
                     compact('category')
