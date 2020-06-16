@@ -20,13 +20,16 @@ export const spy = {
                 let target = this.getAncestor(event.target, "div", 'smn_spy');
                 if (target !== null) {
                     console.log(target.getAttribute('data-name'));
-                    /*
-                    axios.post('/api/v1/' + 'stat', {
-                        target: target
+                    // event.preventDefault();
+                    // return false;
+                    let targetName = target.getAttribute('data-name');
+
+                    axios.post('/api/v1/' + 'stat/target', {
+                        id: vm.$store.state.newsId,
+                        params: vm.$route.query,
+                        target: targetName,
+                        newsType: vm.$store.state.newsType,
                     });
-                    event.preventDefault();
-                    return false;
-                     */
                 }
             }
             return true;
