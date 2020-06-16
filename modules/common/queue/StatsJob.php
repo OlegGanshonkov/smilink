@@ -52,7 +52,12 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     {
         try {
             if(ctype_print($this->ip)){
-                $this->ip = inet_ntop($this->ip);
+                $this->ip = @inet_ntop($this->ip);
+                if ($this->ip === false) {
+                    throw new \Exception(
+                        'Не правильно упакованный $ip', 500
+                    );
+                }
             }
             if (method_exists($this->model, 'insertStat')) {
                 if (
