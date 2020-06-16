@@ -2,12 +2,9 @@
 
 namespace app\controllers;
 
-use app\modules\panel\models\News;
-use app\modules\panel\models\Stats;
 use Yii;
 use yii\filters\AccessControl;
 use yii\web\Controller;
-use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\filters\VerbFilter;
 use app\models\LoginForm;
@@ -37,7 +34,7 @@ class SiteController extends Controller
             'verbs' => [
                 'class' => VerbFilter::className(),
                 'actions' => [
-                    'logout' => ['post'],
+                    'logout' => ['POST', 'GET'],
                 ],
             ],
         ];

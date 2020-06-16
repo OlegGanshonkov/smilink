@@ -10,7 +10,7 @@
         <div class="navbar-content">
             <ul class="nav navbar-top-links">
                 <li>
-                    <a href="/logout">
+                    <a href="/site/logout">
                         <span class="glyphicon glyphicon-off"></span>
                         Выйти
                     </a>
