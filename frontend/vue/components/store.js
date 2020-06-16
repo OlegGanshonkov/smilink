@@ -5,6 +5,10 @@ Vue.use(Vuex);
 
 export default new Vuex.Store({
     state: {
+        newsId: null,
+        paramsQuery: null,
+        newsType: 1, // 1 - news, 2 - full
+        // spy
         iframeIsOverIFrame: false,
         iframeFirstBlur: false,
         iframeHasFocusAcquired: false,
@@ -12,6 +16,15 @@ export default new Vuex.Store({
         iframeAllShadow: [],
     },
     mutations: {
+        setNewsId(state, value) {
+            state.newsId = parseInt(value.newsId);
+        },
+        setParamsQuery(state, value) {
+            state.paramsQuery = value.paramsQuery;
+        },
+        setNewsType(state, value) {
+            state.newsType = value.newsType;
+        },
         setIsOverIFrame(state, value) {
             state.iframeIsOverIFrame = !!value;
         },

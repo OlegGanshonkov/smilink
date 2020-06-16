@@ -26,6 +26,7 @@ return [
                 'POST /stat' => 'stat',
             ],
         ],
+        '/api/v1/stat/<action>'     => 'api/v1/stat/<action>',
         [
             'class' => 'app\components\NewsUrlRule',
         ],
