@@ -47,7 +47,7 @@ trait StatsTrait
                 /** Хеш user agent */
                 md5($request->userAgent),
                 /** IP адрес */
-                ip2long($ip),
+                inet_pton($ip),
                 /** UTM Source */
                 $us ? $us : null,
                 /** Target */
@@ -79,7 +79,6 @@ trait StatsTrait
                             )
                         );
                 }
-
                 if (!$stat->execute()) {
                     throw new \Exception(
                         'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500

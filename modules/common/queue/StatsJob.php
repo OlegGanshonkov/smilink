@@ -51,8 +51,8 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     public function execute($queue)
     {
         try {
-            if (is_int($this->ip)) {
-                $this->ip = long2ip($this->ip);
+            if(ctype_print($this->ip)){
+                $this->ip = inet_ntop($this->ip);
             }
             if (method_exists($this->model, 'insertStat')) {
                 if (
