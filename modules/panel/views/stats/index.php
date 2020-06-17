@@ -19,10 +19,12 @@ $this->params['breadcrumbs'][] = $this->title;
 <?php $this->registerJs(<<<JS
     let updateStatTotal = function() {
         $.each($('.stat-search'), (attribute, data) => {
-            $.get('/panel/stats/get-total-stat', {'attr': $(data).attr('data-attr'), 'params': window.location.search})
-                .done(function(result) {
-                    $(data).html(result)
-                })
+            $.get('/panel/stats/get-total-stat', {
+                'attr': $(data).attr('data-attr'), 'params': window.location.search.replace('?', '')
+            })
+            .done(function(result) {
+                $(data).html(result)
+            })
         });
     }
     $(document).ready(function() {

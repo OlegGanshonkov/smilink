@@ -4,6 +4,7 @@ namespace app\modules\common\actions\panel\stats;
 
 use app\modules\common\actions\BaseAction;
 use app\modules\panel\models\StatsSearch;
+use function GuzzleHttp\Psr7\parse_query;
 use yii;
 
 /**
@@ -25,6 +26,9 @@ class TotalAction extends BaseAction
      */
     public function run($attr, $params = null)
     {
+        if ($params) {
+            parse_str($params, $params);
+        }
         /** @var yii\data\ActiveDataProvider $dataProvider */
         list($dataProvider) = [
             (new StatsSearch(['searchAttribute' => $attr]))->search($params)
@@ -35,6 +39,6 @@ class TotalAction extends BaseAction
         foreach ($dataProvider->getModels() as $item) {
             $this->total += $item[$attr];
         }
-        return $this->total;
+        return $this->total ? $this->total : 0;
     }
 }
