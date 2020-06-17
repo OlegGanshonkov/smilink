@@ -4,7 +4,6 @@ namespace app\modules\common\actions\panel\stats;
 
 use app\modules\common\actions\BaseAction;
 use app\modules\panel\models\StatsSearch;
-use function GuzzleHttp\Psr7\parse_query;
 use yii;
 
 /**
