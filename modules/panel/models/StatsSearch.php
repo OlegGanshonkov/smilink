@@ -23,6 +23,11 @@ class StatsSearch extends Stats
     public $partners;
 
     /**
+     * @var string
+     */
+    public $searchAttribute;
+
+    /**
      * @inheritdoc
      */
     public function init()
@@ -137,18 +142,24 @@ class StatsSearch extends Stats
             ]);
         }
 
-        // calculate
-        $query->select([
-            'item',
-            'category',
-            'created_at',
-            'us',
-            't',
-            'c'  => new Expression('SUM(c)'),
-            'uc' => new Expression('SUM(uc)'),
-            'v'  => new Expression('SUM(v)'),
-            'uv' => new Expression('SUM(uv)'),
-        ]);
+        if (!$this->searchAttribute) {
+            // calculate
+            $query->select([
+                'item',
+                'category',
+                'created_at',
+                'us',
+                't',
+                'c'  => new Expression('SUM(c)'),
+                'uc' => new Expression('SUM(uc)'),
+                'v'  => new Expression('SUM(v)'),
+                'uv' => new Expression('SUM(uv)'),
+            ]);
+        } else {
+            $query->select([
+                "$this->searchAttribute" => new Expression("SUM($this->searchAttribute)"),
+            ]);
+        }
 
         // group by item and category
         $query->groupBy(

@@ -11,20 +11,39 @@ use app\modules\panel\models\StatsTarget;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 /* @var $searchModel StatsSearch */
 
+$forceUpdate = '$forceUpdate';
+
 $this->title = Yii::t('app', 'Статистика');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-
+<?php $this->registerJs(<<<JS
+    let updateStatTotal = function() {
+        $.each($('.stat-search'), (attribute, data) => {
+            $.get('/panel/stats/get-total-stat', {'attr': $(data).attr('data-attr'), 'params': window.location.search})
+                .done(function(result) {
+                    $(data).html(result)
+                })
+        });
+    }
+    $(document).ready(function() {
+        $(document).on('pjax:success', function() {
+            updateStatTotal();
+        });
+        updateStatTotal();
+    })
+JS
+) ?>
 <?= $this->render('_search-stats', compact('searchModel')) ?>
 
 <div class="panel">
     <div class="panel-body">
         <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 app-stats">
                 <?php Pjax::begin(); ?>
                     <?= GridView::widget([
                         'dataProvider' => $dataProvider,
                         'filterModel' => $searchModel,
+                        'showFooter' => true,
                         'columns' => [
                             [
                                 'attribute' => 'item', 'format' => 'raw',
@@ -38,7 +57,14 @@ $this->params['breadcrumbs'][] = $this->title;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
-                                ]
+                                ],
+                                'footer' => Html::tag(
+                                    'strong',
+                                    'Итого',
+                                    [
+                                        'class' => 'label label-default',
+                                    ]
+                                ),
                             ],
                             [
                                 'attribute' => 'category', 'format' => 'raw',
@@ -52,7 +78,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
-                                ]
+                                ],
                             ],
                             [
                                 'attribute' => 'us', 'format' => 'raw',
@@ -97,7 +123,13 @@ $this->params['breadcrumbs'][] = $this->title;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
-                                ]
+                                ],
+                                'footer' => Html::tag(
+                                    'span', '', [
+                                        'class' => 'label label-success stat-search',
+                                        'data-attr' => 'v'
+                                    ]
+                                ),
                             ],
                             [
                                 'attribute' => 'totalUV', 'format' => 'raw',
@@ -111,7 +143,13 @@ $this->params['breadcrumbs'][] = $this->title;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
-                                ]
+                                ],
+                                'footer' => Html::tag(
+                                    'span', '', [
+                                        'class' => 'label label-success stat-search',
+                                        'data-attr' => 'uv'
+                                    ]
+                                ),
                             ],
                             [
                                 'attribute' => 'totalC', 'format' => 'raw',
@@ -125,7 +163,13 @@ $this->params['breadcrumbs'][] = $this->title;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
-                                ]
+                                ],
+                                'footer' => Html::tag(
+                                    'span', '', [
+                                        'class' => 'label label-success stat-search',
+                                        'data-attr' => 'c'
+                                    ]
+                                ),
                             ],
                             [
                                 'attribute' => 'totalUC', 'format' => 'raw',
@@ -139,7 +183,13 @@ $this->params['breadcrumbs'][] = $this->title;
                                 },
                                 'options' => [
                                     'style' => 'width: 4%'
-                                ]
+                                ],
+                                'footer' => Html::tag(
+                                    'span', '', [
+                                        'class' => 'label label-success stat-search',
+                                        'data-attr' => 'uc'
+                                    ]
+                                ),
                             ]
                         ],
                         'tableOptions' => [

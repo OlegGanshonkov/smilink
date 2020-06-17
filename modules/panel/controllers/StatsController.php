@@ -11,6 +11,18 @@ use yii;
 class StatsController extends BaseController
 {
     /**
+     * @return array
+     */
+    public function actions()
+    {
+        return [
+            'get-total-stat' => [
+                'class' => 'app\modules\common\actions\panel\stats\TotalAction',
+            ],
+        ];
+    }
+
+    /**
      * Lists all Stats models.
      * @return mixed
      */
