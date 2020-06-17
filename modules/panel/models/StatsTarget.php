@@ -2,6 +2,8 @@
 
 namespace app\modules\panel\models;
 
+use yii\helpers\ArrayHelper;
+
 /**
  * StatsTarget model
  *
@@ -58,5 +60,26 @@ class StatsTarget extends StatsActiveRecord
     public function getId()
     {
         return $this->getPrimaryKey();
+    }
+
+    /**
+     * List of partners
+     * @return array
+     */
+    public static function partners()
+    {
+        $partners = [];
+        $targets = ArrayHelper::map(StatsTarget::find()->all(), 'id', 'name');
+        foreach ($targets as $key => $target){
+            $partner = ArrayHelper::getValue(explode('_id', $target), 0);
+            if ($partner){
+                $partners[$partner][] = $key;
+            }
+        }
+        foreach ($partners as $key => $partner){
+            $partners[$key] = implode(',', $partner);
+        }
+
+        return array_flip($partners);
     }
 }

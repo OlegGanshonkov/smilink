@@ -18,6 +18,11 @@ class StatsSearch extends Stats
     public $dateBegin, $dateAfter;
 
     /**
+     * @var string
+     */
+    public $partners;
+
+    /**
      * @inheritdoc
      */
     public function init()
@@ -61,7 +66,7 @@ class StatsSearch extends Stats
                     }
                 },
             ],
-            [['category', 'dateBegin', 'dateAfter', 'us', 't'], 'safe'],
+            [['category', 'dateBegin', 'dateAfter', 'us', 't', 'partners'], 'safe'],
         ];
     }
 
@@ -147,7 +152,7 @@ class StatsSearch extends Stats
 
         // group by item and category
         $query->groupBy(
-            'item, t, us, category'
+            'item, us, category'
         );
 
         if (!$onlyQuery) {
@@ -159,8 +164,19 @@ class StatsSearch extends Stats
             $query->andFilterWhere([
                 'category' => $this->category,
                 'us' => $this->us,
-                't' => $this->t,
             ]);
+
+            if($this->partners){
+                $query->andWhere(['in', 't', explode(',', $this->partners)]);
+            } else {
+                $query->andFilterWhere([
+                    't' => $this->t,
+                ]);
+            }
+
+            //var_dump($query->prepare(\Yii::$app->db->queryBuilder)->createCommand()->rawSql);
+            //exit();
+            //die;
 
             // caching
             $query->cache(
@@ -183,6 +199,7 @@ class StatsSearch extends Stats
             'category'  => 'Категория',
             'us'  => 'UTM источник',
             't'   => 'Метка',
+            'partners'   => 'Партнёры',
         ];
     }
 }

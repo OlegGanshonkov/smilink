@@ -1,5 +1,6 @@
 <?php
 
+use app\modules\panel\models\StatsSearch;
 use yii\bootstrap\ActiveForm;
 use yii\bootstrap\Html;
 use kartik\datetime\DateTimePicker;
@@ -7,6 +8,8 @@ use \app\modules\panel\models\Stats;
 use \app\modules\panel\models\StatsUTMSource;
 use \yii\helpers\ArrayHelper;
 use \app\modules\panel\models\StatsTarget;
+
+/* @var $searchModel StatsSearch */
 
 ?>
 <?php $layout = <<< HTML
@@ -85,6 +88,15 @@ HTML;
                                     <?= $form->field($searchModel, 't')->dropDownList(
                                         ArrayHelper::map(StatsTarget::find()->all(), 'id', 'name'), [
                                             'prompt' => 'Выберите метку...'
+                                        ]
+                                    ) ?>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                    <?= $form->field($searchModel, 'partners')->dropDownList(
+                                        StatsTarget::partners(), [
+                                            'prompt' => 'Выберите партнёра...'
                                         ]
                                     ) ?>
                                 </div>
