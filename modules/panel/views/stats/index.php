@@ -1,12 +1,15 @@
 <?php
 
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use \yii\widgets\Pjax;
 use \app\modules\panel\models\Stats;
 use \yii\helpers\Html;
+use app\modules\panel\models\StatsTarget;
 
 /* @var $this yii\web\View */
 /* @var $dataProvider yii\data\ActiveDataProvider */
+/* @var $searchModel StatsSearch */
 
 $this->title = Yii::t('app', 'Статистика');
 $this->params['breadcrumbs'][] = $this->title;
@@ -67,8 +70,11 @@ $this->params['breadcrumbs'][] = $this->title;
                             ],
                             [
                                 'attribute' => 't', 'format' => 'raw',
-                                'value' => function ($model) {
+                                'value' => function ($model) use ($searchModel) {
                                     /** @var \app\modules\panel\models\Stats $model */
+                                    if ($searchModel->partners){
+                                        return ArrayHelper::getValue(StatsTarget::partners(), $searchModel->partners);
+                                    }
                                     return Html::tag('span',
                                         isset($model->tItem) ? $model->tItem->name : '(не задано)', [
                                             'class' => 'label label-default'
