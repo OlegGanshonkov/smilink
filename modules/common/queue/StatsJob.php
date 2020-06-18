@@ -73,7 +73,7 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
                     )
                 ) {
                     throw new \Exception(
-                        'Stat has not created!', 500
+                        'Stat has not created!' . " IP: " . $this->ip, 500
                     );
                 }
             } else {
