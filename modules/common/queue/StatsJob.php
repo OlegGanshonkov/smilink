@@ -51,7 +51,7 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     public function execute($queue)
     {
         try {
-            if(mb_strpos($this->ip, '::') !== FALSE){
+            if(mb_strpos($this->ip, '::') === FALSE){
                 $this->ip = @inet_ntop($this->ip);
                 if ($this->ip === false) {
                     throw new \Exception(
