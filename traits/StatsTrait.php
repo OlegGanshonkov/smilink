@@ -93,7 +93,7 @@ trait StatsTrait
             }
         } catch (\Exception $exception) {
             Yii::error(
-                $exception->getMessage(), __METHOD__
+                $exception->getMessage() . " IP: " . $ip, __METHOD__
             );
             if (!$noQueue) {
                 Yii::$app->get('queue')->push(new StatsJob(
