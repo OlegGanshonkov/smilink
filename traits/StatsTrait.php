@@ -45,6 +45,7 @@ trait StatsTrait
         try {
             $userAgent = mb_strlen($request->userAgent) > 255 ?
                 mb_substr($request->userAgent, 0, 254) : $request->userAgent;
+            $userAgent = empty($userAgent) ? '-' : $userAgent;
             list($item, $category, $ua, $md5, $ip, $us, $t, $v, $c, $created_at) = [
                 /** ID целевой записи */
                 $this->id,
