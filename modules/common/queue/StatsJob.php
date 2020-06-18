@@ -51,19 +51,25 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     public function execute($queue)
     {
         try {
-            $this->ip = inet_ntop($this->ip);
+            $tmpIp = $this->ip;
+            $this->ip = @inet_ntop($this->ip);
+            if ($this->ip === false) {
+                throw new \Exception(
+                    'Не правильно упакованный $ip: ' . $tmpIp, 500
+                );
+            }
             if (method_exists($this->model, 'insertStat')) {
                 if (
-                    !$this->model->insertStat(
-                        $this->ip,
-                        $this->request,
-                        $this->timestamp,
-                        $this->category,
-                        $this->action,
-                        $this->us,
-                        $this->t,
-                        true
-                    )
+                !$this->model->insertStat(
+                    $this->ip,
+                    $this->request,
+                    $this->timestamp,
+                    $this->category,
+                    $this->action,
+                    $this->us,
+                    $this->t,
+                    true
+                )
                 ) {
                     throw new \Exception(
                         'Stat has not created!' . " IP: " . $this->ip, 500
@@ -79,7 +85,7 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
                 $exception->getMessage(), __METHOD__
             );
             throw new
-                \RuntimeException($exception->getMessage(), $exception->getCode());
+            \RuntimeException($exception->getMessage(), $exception->getCode());
         }
     }
 
