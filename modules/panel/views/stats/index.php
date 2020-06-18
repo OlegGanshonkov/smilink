@@ -49,8 +49,11 @@ JS
                         'columns' => [
                             [
                                 'attribute' => 'item', 'format' => 'raw',
-                                'value' => function ($model) {
+                                'value' => function ($model) use ($searchModel) {
                                     /** @var \app\modules\panel\models\Stats $model */
+                                    if (!$searchModel->category && $model->category == 'full_news'){
+                                        $model->category = 'news';
+                                    }
                                     return Html::tag('span',
                                         $model->item, [
                                             'class' => 'label label-' . Stats::getCategoryCssStyle($model->category)
@@ -70,8 +73,11 @@ JS
                             ],
                             [
                                 'attribute' => 'category', 'format' => 'raw',
-                                'value' => function ($model) {
+                                'value' => function ($model) use ($searchModel) {
                                     /** @var \app\modules\panel\models\Stats $model */
+                                    if (!$searchModel->category && $model->category == 'full_news'){
+                                        $model->category = 'news';
+                                    }
                                     return Html::tag('span',
                                         Stats::getCategoryName($model->category), [
                                             'class' => 'label label-' . Stats::getCategoryCssStyle($model->category)
