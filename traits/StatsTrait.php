@@ -43,7 +43,7 @@ trait StatsTrait
 
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
-            $request->userAgent = mb_strlen($request->userAgent) > 255 ?
+            $userAgent = mb_strlen($request->userAgent) > 255 ?
                 mb_substr($request->userAgent, 0, 254) : $request->userAgent;
             list($item, $category, $ua, $md5, $ip, $us, $t, $v, $c, $created_at) = [
                 /** ID целевой записи */
@@ -51,9 +51,9 @@ trait StatsTrait
                 /** Категория */
                 $category,
                 /** Строка user agent */
-                $request->userAgent,
+                $userAgent,
                 /** Хеш user agent */
-                md5($request->userAgent),
+                md5($userAgent),
                 /** IP адрес */
                 inet_pton($ip),
                 /** UTM Source */
