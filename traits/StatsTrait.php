@@ -98,7 +98,7 @@ trait StatsTrait
                 throw new \Exception('IP is not valid', 500);
             }
         } catch (\Exception $exception) {
-            \Yii::info('ERROR::' . print_r($_SERVER, true) .print_r($ip, true), 'stat');
+            \Yii::info('ERROR::' . print_r($_SERVER, true) .print_r($ip, true). ' | ' .print_r(inet_ntop($ip), true), 'stat');
 
             Yii::error(
                 $exception->getMessage() . " IP: " . $ip, __METHOD__
