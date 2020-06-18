@@ -147,6 +147,13 @@ class StatsSearch extends Stats
             $query->select([
                 'item',
                 'category',
+                '(
+                    CASE 
+                        WHEN category = "news" THEN "news"
+                        WHEN category = "full_news" THEN "news"
+                        ELSE category
+                    END                    
+                ) as groupCategory',
                 'created_at',
                 'us',
                 't',
@@ -155,16 +162,23 @@ class StatsSearch extends Stats
                 'v'  => new Expression('SUM(v)'),
                 'uv' => new Expression('SUM(uv)'),
             ]);
+
+            // group by item and category
+            $query->groupBy(
+                'item, us, groupCategory'
+            );
         } else {
             $query->select([
                 "$this->searchAttribute" => new Expression("SUM($this->searchAttribute)"),
             ]);
+
+            // group by item and category
+            $query->groupBy(
+                'item, us, category'
+            );
         }
 
-        // group by item and category
-        $query->groupBy(
-            'item, us, category'
-        );
+
 
         if (!$onlyQuery) {
             // filtering date
