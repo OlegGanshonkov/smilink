@@ -36,13 +36,15 @@ trait StatsTrait
      */
     public function insertStat(
         $ip, $request, $timestamp, $category = 'news', $action = 'view', $us = null, $t = null, $noQueue = false
-    ) {
+    )
+    {
 
         //\Yii::info(print_r($ip, true).print_r($request, true), 'stat');
 
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
-            $this->tmpIp = $ip;
+            $request->userAgent = mb_strlen($request->userAgent) > 255 ?
+                mb_substr($request->userAgent, 0, 254) : $request->userAgent;
             list($item, $category, $ua, $md5, $ip, $us, $t, $v, $c, $created_at) = [
                 /** ID целевой записи */
                 $this->id,
@@ -59,7 +61,7 @@ trait StatsTrait
                 /** Target */
                 $t ? $t : null,
                 /** Клик/Просмотр */
-                $action == Stats::ACTION_VIEW  ? true : false,
+                $action == Stats::ACTION_VIEW ? true : false,
                 $action == Stats::ACTION_CLICK ? true : false,
                 /** Timestamp */
                 $timestamp
@@ -68,12 +70,12 @@ trait StatsTrait
                 $ua = $this->createUA($md5, $ua); //Получаем или создаем UA
                 $ip = $this->createIP($ip); //Получаем или создаем IP
                 $us = $this->createUS($us); //Получаем или создаем US
-                $t  = $this->createT($t);   //Получаем или создаем Target
+                $t = $this->createT($t);   //Получаем или создаем Target
 
-                if ($this->getInsertIds()){
+                if ($this->getInsertIds()) {
                     $columns = ['v', 'c', 'item', 'category', 'ua', 'ip', 'us', 't', 'created_at'];
                     $data = [];
-                    foreach ($this->getInsertIds() as $insertId){
+                    foreach ($this->getInsertIds() as $insertId) {
                         $data[] = [$v, $c, $insertId, $category, $ua, $ip, $us, $t, $created_at];
                     }
                     $stat = Yii::$app->statsDb->createCommand()->batchInsert(Stats::tableName(), $columns, $data);
@@ -98,7 +100,7 @@ trait StatsTrait
                 throw new \Exception('IP is not valid', 500);
             }
         } catch (\Exception $exception) {
-            \Yii::info('ERROR::' . print_r($_SERVER, true) .print_r($ip, true). ' | ' .print_r(inet_ntop($ip), true), 'stat');
+            \Yii::info('ERROR::' . print_r($_SERVER, true) . print_r($ip, true) . ' | ' . print_r(inet_ntop($ip), true), 'stat');
 
             Yii::error(
                 $exception->getMessage() . " IP: " . $ip, __METHOD__
@@ -229,14 +231,16 @@ trait StatsTrait
     /**
      * @return array
      */
-    public function getInsertIds() {
+    public function getInsertIds()
+    {
         return $this->insertIds;
     }
 
     /**
      * @param array $insertIds
      */
-    public function setInsertIds($insertIds) {
+    public function setInsertIds($insertIds)
+    {
         $this->insertIds = $insertIds;
     }
 }
