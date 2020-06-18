@@ -65,6 +65,11 @@ class Stats extends StatsActiveRecord
     public $totalV, $totalUV, $totalC, $totalUC;
 
     /**
+     * @var string объединение меток по партнёрам
+     */
+    public $groupCategory;
+
+    /**
      * @inheritdoc
      */
     public static function tableName()
