@@ -1,7 +1,12 @@
 <?php
 return [
     'traceLevel' => YII_DEBUG ? 3 : 0,
-    'targets' => [
+    'targets' => YII_DEBUG ? [
+        [
+            'class' => 'yii\log\DbTarget',
+            'levels' => ['error', 'warning'],
+        ],
+    ] : [
         [
             'class' => 'yii\log\FileTarget',
             'levels' => ['error', 'warning'],
@@ -13,10 +18,6 @@ return [
             'levels' => ['info'],
             'logFile' => '@app/runtime/logs/stat.txt',
             'logVars' => [],
-        ],
-        [
-            'class' => 'yii\log\DbTarget',
-            'levels' => ['error', 'warning'],
         ],
     ]
 ];
