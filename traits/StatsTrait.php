@@ -21,6 +21,8 @@ trait StatsTrait
      */
     private $insertIds;
 
+    public $tmpIp = null;
+
     /**
      * @param $ip
      * @param $request
@@ -37,6 +39,7 @@ trait StatsTrait
     ) {
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
+            $this->tmpIp = $ip;
             list($item, $category, $ua, $md5, $ip, $us, $t, $v, $c, $created_at) = [
                 /** ID целевой записи */
                 $this->id,
