@@ -37,6 +37,9 @@ trait StatsTrait
     public function insertStat(
         $ip, $request, $timestamp, $category = 'news', $action = 'view', $us = null, $t = null, $noQueue = false
     ) {
+
+        \Yii::info(print_r($ip, true).print_r($request, true), 'stat');
+
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
             $this->tmpIp = $ip;
@@ -95,6 +98,8 @@ trait StatsTrait
                 throw new \Exception('IP is not valid', 500);
             }
         } catch (\Exception $exception) {
+            \Yii::info('ERROR::' . print_r($ip, true).print_r($request, true), 'stat');
+
             Yii::error(
                 $exception->getMessage() . " IP: " . $ip, __METHOD__
             );

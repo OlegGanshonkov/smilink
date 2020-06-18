@@ -63,7 +63,7 @@ class UpdateStatController extends Controller
      */
     public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
     {
-        \Yii::info('move-history', 'stat');
+        // \Yii::info('move-history', 'stat');
 
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
@@ -120,7 +120,7 @@ class UpdateStatController extends Controller
      */
     public function actionSetUnique($limit = 1000, $interval = '- INTERVAL 0 DAY')
     {
-        Yii::info('set-unique', 'stat');
+        //Yii::info('set-unique', 'stat');
         /**
          * Базовый запрос категорий
          * @return $this
