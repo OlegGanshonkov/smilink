@@ -9,6 +9,7 @@ use app\modules\panel\models\StatsTarget;
 use app\modules\panel\models\StatsUserAgent;
 use app\modules\panel\models\StatsUTMSource;
 use yii\helpers\Html;
+use yii\helpers\ArrayHelper;
 use yii;
 
 /**
@@ -22,6 +23,11 @@ trait StatsTrait
     private $insertIds;
 
     /**
+     * @var null
+     */
+    public $tmpIp = null;
+
+    /**
      * @param $ip
      * @param $request
      * @param $timestamp
@@ -29,6 +35,7 @@ trait StatsTrait
      * @param string $action The Action
      * @param boolean $us UTM model
      * @param boolean $t Target model
+     * @param boolean $p Partner model
      * @param boolean $noQueue
      * @return bool
      */
@@ -37,32 +44,31 @@ trait StatsTrait
         $request,
         $timestamp,
         $category = 'news',
-        $action = 'view',
+        $action   = 'view',
         $us = null,
-        $t = null,
-        $p = null,
+        $t  = null,
+        $p  = null,
         $noQueue = false
     ) {
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
-            $userAgent = mb_strlen($request->userAgent) > 255 ?
-                mb_substr($request->userAgent, 0, 254) : $request->userAgent;
-            $userAgent = empty($userAgent) ? '-' : $userAgent;
             list($item, $category, $ua, $md5, $ip, $us, $t, $p, $v, $c, $created_at) = [
                 /** ID целевой записи */
                 $this->id,
                 /** Категория */
                 $category,
                 /** Строка user agent */
-                $userAgent,
+                $this->getUserAgent($request->userAgent),
                 /** Хеш user agent */
-                md5($userAgent),
+                md5($this->getUserAgent($request->userAgent)),
                 /** IP адрес */
                 inet_pton($ip),
                 /** UTM Source */
                 $us ? $us : null,
                 /** Target */
                 $t ? $t : null,
+                /** Partner */
+                $p ? ArrayHelper::getValue(explode('_id', $t), 0) : null,
                 /** Клик/Просмотр */
                 $action == Stats::ACTION_VIEW  ? true : false,
                 $action == Stats::ACTION_CLICK ? true : false,
@@ -84,12 +90,11 @@ trait StatsTrait
                     }
                     $stat = Yii::$app->statsDb->createCommand()->batchInsert(Stats::tableName(), $columns, $data);
                 } else {
-                    $stat = Yii::$app->statsDb->createCommand()
-                        ->insert(
-                            Stats::tableName(), compact(
-                                'v', 'c', 'item', 'category', 'ua', 'ip', 'us', 't', 'p', 'created_at'
-                            )
-                        );
+                    $stat = Yii::$app->statsDb->createCommand()->insert(
+                        Stats::tableName(), compact(
+                            'v', 'c', 'item', 'category', 'ua', 'ip', 'us', 't', 'p', 'created_at'
+                        )
+                    );
                 }
                 if (!$stat->execute()) {
                     throw new \Exception(
@@ -104,10 +109,10 @@ trait StatsTrait
                 throw new \Exception('IP is not valid', 500);
             }
         } catch (\Exception $exception) {
-            \Yii::info('ERROR::' . print_r($_SERVER, true) . print_r($ip, true) . ' | ' . print_r(inet_ntop($ip), true), 'stat');
-
-            Yii::error(
-                $exception->getMessage() . " IP: " . $ip, __METHOD__
+            Yii::info(
+                implode('', [
+                    'ERROR::', print_r($_SERVER, true), print_r($ip, true), ' | ', print_r(inet_ntop($ip), true)
+                ]), __METHOD__
             );
             if (!$noQueue) {
                 Yii::$app->get('queue')->push(new StatsJob(

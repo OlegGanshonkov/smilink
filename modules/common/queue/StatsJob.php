@@ -55,7 +55,7 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
                 $this->ip = @inet_ntop($this->ip);
                 if ($this->ip === false) {
                     throw new \Exception(
-                        'Не правильно упакованный $ip', 500
+                        'Не правильно упакованный ip: ' . $this->ip, 500
                     );
                 }
             }
