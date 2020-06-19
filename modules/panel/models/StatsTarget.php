@@ -2,13 +2,14 @@
 
 namespace app\modules\panel\models;
 
-use yii\helpers\ArrayHelper;
-
 /**
  * StatsTarget model
  *
  * @property integer $id
  * @property string $name
+ *
+ * @property Stats $stats
+ * @property Stats $stat
  */
 class StatsTarget extends StatsActiveRecord
 {
@@ -63,23 +64,22 @@ class StatsTarget extends StatsActiveRecord
     }
 
     /**
-     * List of partners
-     * @return array
+     * @return \yii\db\ActiveQuery
      */
-    public static function partners()
+    public function getStats()
     {
-        $partners = [];
-        $targets = ArrayHelper::map(StatsTarget::find()->all(), 'id', 'name');
-        foreach ($targets as $key => $target){
-            $partner = ArrayHelper::getValue(explode('_id', $target), 0);
-            if ($partner){
-                $partners[$partner][] = $key;
-            }
-        }
-        foreach ($partners as $key => $partner){
-            $partners[$key] = implode(',', $partner);
-        }
+        return $this->hasMany(
+            Stats::class, ['t' => 'id']
+        );
+    }
 
-        return array_flip($partners);
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStat()
+    {
+        return $this->hasOne(
+            Stats::class, ['t' => 'id']
+        );
     }
 }

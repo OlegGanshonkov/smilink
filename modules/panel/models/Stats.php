@@ -20,6 +20,7 @@ use yii\helpers\ArrayHelper;
  * @property float $ctr
  * @property integer $us UTM Source (Источник)
  * @property integer $t Target (Метка/Цель)
+ * @property integer $p Partner (Партнер)
  * @property integer $created_at
  *
  * @property integer $totalV
@@ -32,6 +33,7 @@ use yii\helpers\ArrayHelper;
  * @property StatsIP $ipItem
  * @property StatsUTMSource $usItem
  * @property StatsTarget $tItem
+ * @property StatsPartner $pItem
  */
 class Stats extends StatsActiveRecord
 {
@@ -62,7 +64,7 @@ class Stats extends StatsActiveRecord
      * @var integer
      * See StatsSearch
      */
-    public $totalV, $totalUV, $totalC, $totalUC;
+    public $totalV, $totalUV, $totalC, $totalUC, $date;
 
     /**
      * @var string объединение меток по партнёрам
@@ -140,7 +142,7 @@ class Stats extends StatsActiveRecord
                 'on' => self::SCENARIO_HISTORY,
             ],
             [
-                ['ctr', 'us', 't'],
+                ['ctr', 'us', 't', 'p'],
                 'safe'
             ]
         ];
@@ -160,6 +162,8 @@ class Stats extends StatsActiveRecord
             'totalUC' => 'Уник. клики',
             'us'  => 'UTM источник',
             't'  => 'Метка',
+            'p'   => 'Партнёр',
+            'date'   => 'Дата'
         ];
     }
 
@@ -171,7 +175,7 @@ class Stats extends StatsActiveRecord
         $scenarios = parent::scenarios();
 
         $scenarios[self::SCENARIO_HISTORY] = [
-            'history', 'c', 'uc', 'v', 'uv', 'category', 'us', 't', 'ctr'
+            'history', 'c', 'uc', 'v', 'uv', 'category', 'us', 't', 'ctr', 'p'
         ];
 
         return $scenarios;
@@ -270,7 +274,17 @@ class Stats extends StatsActiveRecord
     public function getTItem()
     {
         return $this->hasOne(
-            StatsTarget::class, ['id' => 't']
+            StatsTarget::class, ['id' => 'p']
+        );
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPItem()
+    {
+        return $this->hasOne(
+            StatsPartner::class, ['id' => 'p']
         );
     }
 

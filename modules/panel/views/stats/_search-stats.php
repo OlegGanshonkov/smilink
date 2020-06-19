@@ -8,6 +8,7 @@ use \app\modules\panel\models\Stats;
 use \app\modules\panel\models\StatsUTMSource;
 use \yii\helpers\ArrayHelper;
 use \app\modules\panel\models\StatsTarget;
+use \app\modules\panel\models\StatsPartner;
 
 /* @var $searchModel StatsSearch */
 
@@ -94,68 +95,106 @@ HTML;
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 'partners')->dropDownList(
-                                        StatsTarget::partners(), [
+                                    <?= $form->field($searchModel, 'p')->dropDownList(
+                                        ArrayHelper::map(StatsPartner::find()->all(), 'id', 'name'), [
                                             'prompt' => 'Выберите партнёра...'
                                         ]
                                     ) ?>
                                 </div>
                             </div>
-                            <div style="margin: 10px;" class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                <div class="input-group text-center">
-                                    <?= Html::a(
-                                        'Сегодня',
-                                        [
-                                            'stats/index',
-                                            'StatsSearch[dateBegin]' => date('d.m.Y', strtotime('now')),
-                                            'StatsSearch[dateAfter]' => date('d.m.Y', strtotime('now')),
-                                        ],
-                                        [
-                                            'class' => 'btn btn-' .
-                                            (
-                                                $searchModel->dateBegin == date('d.m.Y', strtotime('now')) &&
-                                                $searchModel->dateAfter == date('d.m.Y', strtotime('now')) ?
-                                                    'warning' : 'primary'
-                                            ),
-                                        ]
-                                    ) ?>
-                                    &nbsp;&nbsp;
-                                    <?= Html::a(
-                                        'Вчера',
-                                        [
-                                            'stats/index',
-                                            'StatsSearch[dateBegin]' => date('d.m.Y', strtotime('yesterday')),
-                                            'StatsSearch[dateAfter]' => date('d.m.Y', strtotime('yesterday')),
-                                            'label' => 'yesterday',
-                                        ],
-                                        [
-                                            'class' => 'btn btn-' .
-                                            (
-                                                $searchModel->dateBegin == date('d.m.Y', strtotime('yesterday')) &&
-                                                $searchModel->dateAfter == date('d.m.Y', strtotime('yesterday')) ?
-                                                    'warning' : 'primary'
-                                            ),
-                                        ]
-                                    ) ?>
-                                    &nbsp;&nbsp;
-                                    <?= Html::a(
-                                        'Месяц в целом',
-                                        [
-                                            'stats/index',
-                                            'StatsSearch[dateBegin]' => date('d.m.Y',
-                                                mktime(0, 0, 0, date('m'), 1)),
-                                            'StatsSearch[dateAfter]' => date('d.m.Y',
-                                                mktime(23, 59, 0, date('m'), date('t'))),
-                                        ],
-                                        [
-                                            'class' => 'btn btn-' .
-                                            (
-                                                $searchModel->dateBegin == date('d.m.Y', mktime(0, 0, 0, date('m'), 1)) &&
-                                                $searchModel->dateAfter == date('d.m.Y', mktime(23, 59, 0, date('m'), date('t'))) ?
-                                                    'warning' : 'primary'
-                                            ),
-                                        ]
-                                    ) ?>
+                            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                <div class="col-sm-12">
+                                    <label class="control-label" for="statssearch-dateafter">Группы</label>
+                                    <div class="input-group form-group">
+                                        <?= Html::a(' По записям', ['items'], [
+                                                'class' => 'btn btn-success',
+                                            ]
+                                        ) ?>
+                                        &nbsp;&nbsp;
+                                        <?= Html::a(' По источникам', ['source'], [
+                                                'class' => 'btn btn-success',
+                                            ]
+                                        ) ?>
+                                        &nbsp;&nbsp;
+                                        <?= Html::a(' По меткам', ['targets'], [
+                                                'class' => 'btn btn-success',
+                                            ]
+                                        ) ?>
+                                        &nbsp;&nbsp;
+                                        <?= Html::a(' По партнерам', ['partners'], [
+                                                'class' => 'btn btn-success',
+                                            ]
+                                        ) ?>
+                                        &nbsp;&nbsp;
+                                        <?= Html::a(' По категориям', ['category'], [
+                                                'class' => 'btn btn-success',
+                                            ]
+                                        ) ?>
+                                        &nbsp;&nbsp;
+                                        <?= Html::a(' По дате', ['date'], [
+                                                'class' => 'btn btn-success',
+                                            ]
+                                        ) ?>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                                    <div class="input-group">
+                                        <?= Html::a(
+                                            'Сегодня',
+                                            [
+                                                'stats/index',
+                                                'StatsSearch[dateBegin]' => date('d.m.Y', strtotime('now')),
+                                                'StatsSearch[dateAfter]' => date('d.m.Y', strtotime('now')),
+                                            ],
+                                            [
+                                                'class' => 'btn btn-' .
+                                                (
+                                                    $searchModel->dateBegin == date('d.m.Y', strtotime('now')) &&
+                                                    $searchModel->dateAfter == date('d.m.Y', strtotime('now')) ?
+                                                        'warning' : 'primary'
+                                                ),
+                                            ]
+                                        ) ?>
+                                        &nbsp;&nbsp;
+                                        <?= Html::a(
+                                            'Вчера',
+                                            [
+                                                'stats/index',
+                                                'StatsSearch[dateBegin]' => date('d.m.Y', strtotime('yesterday')),
+                                                'StatsSearch[dateAfter]' => date('d.m.Y', strtotime('yesterday')),
+                                                'label' => 'yesterday',
+                                            ],
+                                            [
+                                                'class' => 'btn btn-' .
+                                                (
+                                                    $searchModel->dateBegin == date('d.m.Y', strtotime('yesterday')) &&
+                                                    $searchModel->dateAfter == date('d.m.Y', strtotime('yesterday')) ?
+                                                        'warning' : 'primary'
+                                                ),
+                                            ]
+                                        ) ?>
+                                        &nbsp;&nbsp;
+                                        <?= Html::a(
+                                            'Месяц в целом',
+                                            [
+                                                'stats/index',
+                                                'StatsSearch[dateBegin]' => date('d.m.Y',
+                                                    mktime(0, 0, 0, date('m'), 1)),
+                                                'StatsSearch[dateAfter]' => date('d.m.Y',
+                                                    mktime(23, 59, 0, date('m'), date('t'))),
+                                            ],
+                                            [
+                                                'class' => 'btn btn-' .
+                                                (
+                                                    $searchModel->dateBegin == date('d.m.Y', mktime(0, 0, 0, date('m'), 1)) &&
+                                                    $searchModel->dateAfter == date('d.m.Y', mktime(23, 59, 0, date('m'), date('t'))) ?
+                                                        'warning' : 'primary'
+                                                ),
+                                            ]
+                                        ) ?>
+                                    </div>
                                 </div>
                             </div>
                         </div>

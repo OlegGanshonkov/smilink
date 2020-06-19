@@ -11,18 +11,13 @@ use app\modules\panel\models\StatsTarget;
 /* @var $dataProvider yii\data\ActiveDataProvider */
 /* @var $searchModel StatsSearch */
 
-$forceUpdate = '$forceUpdate';
-
 $this->title = Yii::t('app', 'Статистика');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <?php $this->registerJs(<<<JS
     let updateStatTotal = function() {
         $.each($('.stat-search'), (attribute, data) => {
-            $.get('/panel/stats/get-total-stat', {
-                'attr': $(data).attr('data-attr'), 'params': window.location.search.replace('?', '')
-            })
-            .done(function(result) {
+            $.post(window.location.href, {'attr': $(data).attr('data-attr'), 'total': true}).done((result) => {
                 $(data).html(result)
             })
         });
@@ -51,9 +46,6 @@ JS
                                 'attribute' => 'item', 'format' => 'raw',
                                 'value' => function ($model) use ($searchModel) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    if (!$searchModel->category && $model->category == 'full_news'){
-                                        $model->category = 'news';
-                                    }
                                     return Html::tag('span',
                                         $model->item, [
                                             'class' => 'label label-' . Stats::getCategoryCssStyle($model->category)
@@ -69,15 +61,12 @@ JS
                                     [
                                         'class' => 'label label-default',
                                     ]
-                                ),
+                                )
                             ],
                             [
                                 'attribute' => 'category', 'format' => 'raw',
                                 'value' => function ($model) use ($searchModel) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    if (!$searchModel->category && $model->category == 'full_news'){
-                                        $model->category = 'news';
-                                    }
                                     return Html::tag('span',
                                         Stats::getCategoryName($model->category), [
                                             'class' => 'label label-' . Stats::getCategoryCssStyle($model->category)
@@ -106,11 +95,22 @@ JS
                                 'attribute' => 't', 'format' => 'raw',
                                 'value' => function ($model) use ($searchModel) {
                                     /** @var \app\modules\panel\models\Stats $model */
-                                    if ($searchModel->partners){
-                                        return ArrayHelper::getValue(StatsTarget::partners(), $searchModel->partners);
-                                    }
                                     return Html::tag('span',
                                         isset($model->tItem) ? $model->tItem->name : '(не задано)', [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
+                                },
+                                'options' => [
+                                    'style' => 'width: 4%'
+                                ]
+                            ],
+                            [
+                                'attribute' => 'p', 'format' => 'raw',
+                                'value' => function ($model) use ($searchModel) {
+                                    /** @var \app\modules\panel\models\Stats $model */
+                                    return Html::tag('span',
+                                        isset($model->pItem) ? $model->pItem->name : '(не задано)', [
                                             'class' => 'label label-default'
                                         ]
                                     );
@@ -198,6 +198,20 @@ JS
                                         'data-attr' => 'uc'
                                     ]
                                 ),
+                            ],
+                            [
+                                'attribute' => 'date', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\Stats $model */
+                                    return Html::tag('span',
+                                        $model->date, [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
+                                },
+                                'options' => [
+                                    'style' => 'width: 4%'
+                                ]
                             ]
                         ],
                         'tableOptions' => [

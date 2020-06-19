@@ -6,6 +6,7 @@ use app\components\helpers\ParamsHelper;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
+use yii\helpers\ArrayHelper;
 
 /**
  * StatsSearch represents the model behind the search form of `app\modules\panel\models\StatsSearch`.
@@ -13,19 +14,19 @@ use yii\db\Expression;
 class StatsSearch extends Stats
 {
     /**
-     * @var string
+     * search scenarios
      */
-    public $dateBegin, $dateAfter;
+    const SCENARIO_SEARCH_SOURCE   = 'search_source';
+    const SCENARIO_SEARCH_CATEGORY = 'search_category';
+    const SCENARIO_SEARCH_TARGETS  = 'search_targets';
+    const SCENARIO_SEARCH_DATE     = 'search_date';
+    const SCENARIO_SEARCH_PARTNER  = 'search_partner';
+    const SCENARIO_SEARCH_ITEMS    = 'search_items';
 
     /**
      * @var string
      */
-    public $partners;
-
-    /**
-     * @var string
-     */
-    public $searchAttribute;
+    public $dateBegin, $dateAfter, $date;
 
     /**
      * @inheritdoc
@@ -71,7 +72,7 @@ class StatsSearch extends Stats
                     }
                 },
             ],
-            [['category', 'dateBegin', 'dateAfter', 'us', 't', 'partners'], 'safe'],
+            [['category', 'dateBegin', 'dateAfter', 'us', 't', 'p'], 'safe'],
         ];
     }
 
@@ -80,8 +81,17 @@ class StatsSearch extends Stats
      */
     public function scenarios()
     {
-        // bypass scenarios() implementation in the parent class
-        return Model::scenarios();
+        return ArrayHelper::merge(
+            parent::scenarios(),
+            [
+                self::SCENARIO_SEARCH_CATEGORY => ['dateBegin', 'dateAfter'],
+                self::SCENARIO_SEARCH_PARTNER  => ['dateBegin', 'dateAfter'],
+                self::SCENARIO_SEARCH_SOURCE   => ['dateBegin', 'dateAfter'],
+                self::SCENARIO_SEARCH_TARGETS  => ['dateBegin', 'dateAfter'],
+                self::SCENARIO_SEARCH_DATE     => ['dateBegin', 'dateAfter'],
+                self::SCENARIO_SEARCH_ITEMS    => ['dateBegin', 'dateAfter'],
+            ]
+        );
     }
 
     /**
@@ -142,44 +152,62 @@ class StatsSearch extends Stats
             ]);
         }
 
-        if (!$this->searchAttribute) {
-            // calculate
-            $query->select([
-                'item',
-                'category',
-                '(
-                    CASE 
-                        WHEN category = "news" THEN "news"
-                        WHEN category = "full_news" THEN "news"
-                        ELSE category
-                    END                    
-                ) as groupCategory',
-                'created_at',
-                'us',
-                't',
-                'c'  => new Expression('SUM(c)'),
-                'uc' => new Expression('SUM(uc)'),
-                'v'  => new Expression('SUM(v)'),
-                'uv' => new Expression('SUM(uv)'),
-            ]);
+        // calculate
+        $query->select([
+            'item',
+            'category',
+            'DATE_FORMAT(FROM_UNIXTIME(`created_at`), \'%Y-%m-%d\') as date',
+            'created_at',
+            'us',
+            't',
+            'p',
+            'c'  => new Expression('SUM(c)'),
+            'uc' => new Expression('SUM(uc)'),
+            'v'  => new Expression('SUM(v)'),
+            'uv' => new Expression('SUM(uv)'),
+        ]);
 
-            // group by item and category
-            $query->groupBy(
-                'item, us, groupCategory'
-            );
-        } else {
-            $query->select([
-                "$this->searchAttribute" => new Expression("SUM($this->searchAttribute)"),
-            ]);
-
-            // group by item and category
-            $query->groupBy(
-                'item, us, category'
-            );
+        switch ($this->scenario) {
+            case self::SCENARIO_SEARCH_TARGETS:
+                $query->groupBy(
+                    't'
+                );
+                break;
+            case self::SCENARIO_SEARCH_SOURCE:
+                $query->groupBy(
+                    'us'
+                );
+                break;
+            case self::SCENARIO_SEARCH_CATEGORY:
+                $query->groupBy(
+                    'category'
+                );
+                break;
+            case self::SCENARIO_SEARCH_PARTNER:
+                $query->groupBy(
+                    'p'
+                );
+                break;
+            case self::SCENARIO_SEARCH_ITEMS:
+                $query->groupBy(
+                    'item'
+                );
+                break;
+            case self::SCENARIO_SEARCH_DATE:
+                $query->groupBy(
+                    'date'
+                );
+                break;
+            default:
+                $query->groupBy(
+                    'item, us, category'
+                );
+                break;
         }
 
-
-
+        /**
+         * $onlyQuery нужен для выполнения внешних (других) параметров запроса.
+         */
         if (!$onlyQuery) {
             // filtering date
             $query->andFilterWhere(['>=', '[[created_at]]', $this->dateBegin]);
@@ -189,20 +217,9 @@ class StatsSearch extends Stats
             $query->andFilterWhere([
                 'category' => $this->category,
                 'us' => $this->us,
+                't' => $this->t,
+                'p' => $this->p,
             ]);
-
-            if($this->partners){
-                $query->andWhere(['in', 't', explode(',', $this->partners)]);
-            } else {
-                $query->andFilterWhere([
-                    't' => $this->t,
-                ]);
-            }
-
-            //var_dump($query->prepare(\Yii::$app->db->queryBuilder)->createCommand()->rawSql);
-            //exit();
-            //die;
-
             // caching
             $query->cache(
                 ParamsHelper::getParam('stat_cache_dependency_time')
@@ -224,7 +241,7 @@ class StatsSearch extends Stats
             'category'  => 'Категория',
             'us'  => 'UTM источник',
             't'   => 'Метка',
-            'partners'   => 'Партнёры',
+            'p'   => 'Партнёры',
         ];
     }
 }

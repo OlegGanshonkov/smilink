@@ -1,0 +1,150 @@
+<?php
+
+use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
+use \yii\widgets\Pjax;
+use \app\modules\panel\models\Stats;
+use \yii\helpers\Html;
+use app\modules\panel\models\StatsTarget;
+
+/* @var $this yii\web\View */
+/* @var $dataProvider yii\data\ActiveDataProvider */
+/* @var $searchModel StatsSearch */
+
+$forceUpdate = '$forceUpdate';
+
+$this->title = Yii::t('app', 'Статистика по источникам');
+$this->params['breadcrumbs'][] = $this->title;
+?>
+<?php $this->registerJs(<<<JS
+    let updateStatTotal = function() {
+        $.each($('.stat-search'), (attribute, data) => {
+            $.post(window.location.href, {'attr': $(data).attr('data-attr'), 'total': true}).done((result) => {
+                $(data).html(result)
+            })
+        });
+    }
+    $(document).ready(function() {
+        $(document).on('pjax:success', function() {
+            updateStatTotal();
+        });
+        updateStatTotal();
+    })
+JS
+) ?>
+<?= $this->render('_search-stats', compact('searchModel')) ?>
+
+<div class="panel">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 app-stats">
+                <?php Pjax::begin(); ?>
+                    <?= GridView::widget([
+                        'dataProvider' => $dataProvider,
+                        'filterModel' => $searchModel,
+                        'showFooter' => true,
+                        'columns' => [
+                            [
+                                'attribute' => 'us', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\Stats $model */
+                                    return Html::tag('span',
+                                        isset($model->usItem) ? $model->usItem->name : '(не задано)', [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
+                                },
+                                'options' => [
+                                    'style' => 'width: 4%'
+                                ]
+                            ],
+                            [
+                                'attribute' => 'totalV', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\Stats $model */
+                                    return Html::tag('span',
+                                        $model->v, [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
+                                },
+                                'options' => [
+                                    'style' => 'width: 4%'
+                                ],
+                                'footer' => Html::tag(
+                                    'span', '', [
+                                        'class' => 'label label-success stat-search',
+                                        'data-attr' => 'v'
+                                    ]
+                                ),
+                            ],
+                            [
+                                'attribute' => 'totalUV', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\Stats $model */
+                                    return Html::tag('span',
+                                        $model->uv, [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
+                                },
+                                'options' => [
+                                    'style' => 'width: 4%'
+                                ],
+                                'footer' => Html::tag(
+                                    'span', '', [
+                                        'class' => 'label label-success stat-search',
+                                        'data-attr' => 'uv'
+                                    ]
+                                ),
+                            ],
+                            [
+                                'attribute' => 'totalC', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\Stats $model */
+                                    return Html::tag('span',
+                                        $model->c, [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
+                                },
+                                'options' => [
+                                    'style' => 'width: 4%'
+                                ],
+                                'footer' => Html::tag(
+                                    'span', '', [
+                                        'class' => 'label label-success stat-search',
+                                        'data-attr' => 'c'
+                                    ]
+                                ),
+                            ],
+                            [
+                                'attribute' => 'totalUC', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var \app\modules\panel\models\Stats $model */
+                                    return Html::tag('span',
+                                        $model->uc, [
+                                            'class' => 'label label-default'
+                                        ]
+                                    );
+                                },
+                                'options' => [
+                                    'style' => 'width: 4%'
+                                ],
+                                'footer' => Html::tag(
+                                    'span', '', [
+                                        'class' => 'label label-success stat-search',
+                                        'data-attr' => 'uc'
+                                    ]
+                                ),
+                            ]
+                        ],
+                        'tableOptions' => [
+                            'class' => 'table table-striped'
+                        ]
+                    ]); ?>
+                <?php Pjax::end(); ?>
+            </div>
+        </div>
+    </div>
+</div>

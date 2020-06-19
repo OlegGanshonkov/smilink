@@ -38,7 +38,7 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     /**
      * @var string
      */
-    public $us = null, $t = null;
+    public $us = null, $t = null, $p = null;
 
     /**
      * @var StatsTrait
@@ -51,28 +51,30 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     public function execute($queue)
     {
         try {
-            $tmpIp = $this->ip;
-            $this->ip = @inet_ntop($this->ip);
-            if ($this->ip === false) {
-                throw new \Exception(
-                    'Не правильно упакованный $ip: ' . $tmpIp, 500
-                );
+            if(ctype_print($this->ip)){
+                $this->ip = @inet_ntop($this->ip);
+                if ($this->ip === false) {
+                    throw new \Exception(
+                        'Не правильно упакованный $ip', 500
+                    );
+                }
             }
             if (method_exists($this->model, 'insertStat')) {
                 if (
-                !$this->model->insertStat(
-                    $this->ip,
-                    $this->request,
-                    $this->timestamp,
-                    $this->category,
-                    $this->action,
-                    $this->us,
-                    $this->t,
-                    true
-                )
+                    !$this->model->insertStat(
+                        $this->ip,
+                        $this->request,
+                        $this->timestamp,
+                        $this->category,
+                        $this->action,
+                        $this->us,
+                        $this->t,
+                        $this->p,
+                        true
+                    )
                 ) {
                     throw new \Exception(
-                        'Stat has not created!' . " IP: " . $this->ip, 500
+                        'Stat has not created!', 500
                     );
                 }
             } else {
@@ -85,7 +87,7 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
                 $exception->getMessage(), __METHOD__
             );
             throw new
-            \RuntimeException($exception->getMessage(), $exception->getCode());
+                \RuntimeException($exception->getMessage(), $exception->getCode());
         }
     }
 
