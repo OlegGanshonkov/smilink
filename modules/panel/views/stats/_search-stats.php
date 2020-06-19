@@ -97,45 +97,18 @@ HTML;
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                                     <?= $form->field($searchModel, 'p')->dropDownList(
                                         ArrayHelper::map(StatsPartner::find()->all(), 'id', 'name'), [
-                                            'prompt' => 'Выберите партнёра...'
+                                            'prompt' => 'Выберите партнёра...',
                                         ]
                                     ) ?>
                                 </div>
                             </div>
-                            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
-                                <div class="col-sm-12">
-                                    <label class="control-label" for="statssearch-dateafter">Группы</label>
-                                    <div class="input-group form-group">
-                                        <?= Html::a(' По записям', ['items'], [
-                                                'class' => 'btn btn-success',
-                                            ]
-                                        ) ?>
-                                        &nbsp;&nbsp;
-                                        <?= Html::a(' По источникам', ['source'], [
-                                                'class' => 'btn btn-success',
-                                            ]
-                                        ) ?>
-                                        &nbsp;&nbsp;
-                                        <?= Html::a(' По меткам', ['targets'], [
-                                                'class' => 'btn btn-success',
-                                            ]
-                                        ) ?>
-                                        &nbsp;&nbsp;
-                                        <?= Html::a(' По партнерам', ['partners'], [
-                                                'class' => 'btn btn-success',
-                                            ]
-                                        ) ?>
-                                        &nbsp;&nbsp;
-                                        <?= Html::a(' По категориям', ['category'], [
-                                                'class' => 'btn btn-success',
-                                            ]
-                                        ) ?>
-                                        &nbsp;&nbsp;
-                                        <?= Html::a(' По дате', ['date'], [
-                                                'class' => 'btn btn-success',
-                                            ]
-                                        ) ?>
-                                    </div>
+                            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                    <?= $form->field($searchModel, 'scenario')->dropDownList(
+                                        StatsSearch::getSearchGroup(), [
+                                            'prompt' => 'Выберите группу...'
+                                        ])->label('Группа')
+                                    ?>
                                 </div>
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">

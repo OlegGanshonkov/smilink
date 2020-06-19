@@ -23,6 +23,8 @@ class StatsSearch extends Stats
     const SCENARIO_SEARCH_PARTNER  = 'search_partner';
     const SCENARIO_SEARCH_ITEMS    = 'search_items';
 
+    public $scenario;
+
     /**
      * @var string
      */
@@ -35,6 +37,10 @@ class StatsSearch extends Stats
     {
         $this->dateBegin = mktime(0, 0, 0);
         $this->dateAfter = mktime(23, 59, 59);
+
+        if (!$this->scenario) {
+            $this->scenario = 'default';
+        }
 
         parent::init();
     }
@@ -72,7 +78,7 @@ class StatsSearch extends Stats
                     }
                 },
             ],
-            [['category', 'dateBegin', 'dateAfter', 'us', 't', 'p'], 'safe'],
+            [['category', 'dateBegin', 'dateAfter', 'us', 't', 'p', 'scenario'], 'safe'],
         ];
     }
 
@@ -81,15 +87,17 @@ class StatsSearch extends Stats
      */
     public function scenarios()
     {
+        $defaultAttr = ['dateBegin', 'dateAfter', 'category', 'us', 't', 'p'];
+
         return ArrayHelper::merge(
             parent::scenarios(),
             [
-                self::SCENARIO_SEARCH_CATEGORY => ['dateBegin', 'dateAfter'],
-                self::SCENARIO_SEARCH_PARTNER  => ['dateBegin', 'dateAfter'],
-                self::SCENARIO_SEARCH_SOURCE   => ['dateBegin', 'dateAfter'],
-                self::SCENARIO_SEARCH_TARGETS  => ['dateBegin', 'dateAfter'],
-                self::SCENARIO_SEARCH_DATE     => ['dateBegin', 'dateAfter'],
-                self::SCENARIO_SEARCH_ITEMS    => ['dateBegin', 'dateAfter'],
+                self::SCENARIO_SEARCH_CATEGORY => $defaultAttr,
+                self::SCENARIO_SEARCH_PARTNER  => $defaultAttr,
+                self::SCENARIO_SEARCH_SOURCE   => $defaultAttr,
+                self::SCENARIO_SEARCH_TARGETS  => $defaultAttr,
+                self::SCENARIO_SEARCH_DATE     => $defaultAttr,
+                self::SCENARIO_SEARCH_ITEMS    => $defaultAttr,
             ]
         );
     }
@@ -243,5 +251,29 @@ class StatsSearch extends Stats
             't'   => 'Метка',
             'p'   => 'Партнёры',
         ];
+    }
+
+    /**
+     * Возвращает mapping: search scenario => label.
+     *
+     * @param bool $name
+     *
+     * @return array|mixed
+     */
+    public static function getSearchGroup($name = false)
+    {
+        $group = [
+            self::SCENARIO_SEARCH_ITEMS    => 'По записям',
+            self::SCENARIO_SEARCH_PARTNER  => 'По партнерам',
+            self::SCENARIO_SEARCH_CATEGORY => 'По категориям',
+            self::SCENARIO_SEARCH_SOURCE   => 'По источнику',
+            self::SCENARIO_SEARCH_TARGETS  => 'По меткам',
+            self::SCENARIO_SEARCH_DATE     => 'По дате',
+        ];
+        if ($name) {
+            return $group[$name];
+        } else {
+            return $group;
+        }
     }
 }
