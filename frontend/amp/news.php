@@ -7,7 +7,7 @@
 use yii\helpers\Url;
 
 if ($curl = curl_init()) {
-    $curlUrl = Url::base(true) . '/api/v1/' . 'fullnews/' . $newsId;
+    $curlUrl = Url::base(true) . '/api/v1/' . 'news/' . $newsId;
     curl_setopt($curl, CURLOPT_URL, $curlUrl);
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
     $news = curl_exec($curl);
@@ -37,7 +37,8 @@ if ($curl = curl_init()) {
         <div class="center_img"
              on="tap:AMP.navigateTo(url='/amp/fullnews/<?= $news->id; ?>', target='_blank')"
              tabindex="0" role="button"
-             style="background-image:url(<?= $news->fullImage; ?>)">
+             style="background-image:url(<?= $news->fullImage; ?>)"
+             id="goToFull">
             <div class="text_img">
                 <p class="text_img_p"><?= $news->name; ?></p>
                 <a class="button_img">ЧИТАТЬ ПОДРОБНЕЕ</a>
@@ -67,4 +68,31 @@ if ($curl = curl_init()) {
 
     </div>
 </div>
-</div>
+
+<!-- Переход на полную новость -->
+<amp-analytics>
+    <script type="application/json">
+        {
+            "requests": {
+                "event": "//<?= Yii::$app->request->hostName; ?>/api/v1/fullnews/stat"
+            },
+            "triggers": {
+                "anchorClicks": {
+                    "on": "click",
+                    "selector": "#goToFull",
+                    "request": "event"
+                }
+            },
+            "extraUrlParams": {
+                "id": "<?= $newsId; ?>",
+                "params": <?= json_encode(Yii::$app->request->queryParams); ?>
+            },
+            "transport": {
+                "beacon": true,
+                "xhrpost": false,
+                "useBody": true,
+                "image": false
+            }
+        }
+    </script>
+</amp-analytics>

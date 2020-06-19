@@ -16,7 +16,16 @@ use app\models\ContactForm;
 class AmpController extends Controller
 {
     public $layout = 'amp';
+
+    /**
+     * @var null|integer
+     */
     public $newsId = null;
+
+    public function getViewPath()
+    {
+        return Yii::getAlias('@app/frontend/amp');
+    }
 
     /**
      * Displays homepage.
