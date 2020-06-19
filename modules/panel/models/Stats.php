@@ -274,7 +274,7 @@ class Stats extends StatsActiveRecord
     public function getTItem()
     {
         return $this->hasOne(
-            StatsTarget::class, ['id' => 'p']
+            StatsTarget::class, ['id' => 't']
         );
     }
 

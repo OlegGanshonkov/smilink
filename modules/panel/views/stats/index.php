@@ -45,11 +45,19 @@ JS
                                     'attribute' => 'item', 'format' => 'raw',
                                     'value' => function ($model) use ($searchModel) {
                                         /** @var \app\modules\panel\models\Stats $model */
-                                        return Html::tag('span',
-                                            $model->item, [
-                                                'class' => 'label label-' . Stats::getCategoryCssStyle($model->category)
-                                            ]
-                                        );
+                                        if ($searchModel->scenario == StatsSearch::SCENARIO_SEARCH_ITEMS) {
+                                            return Html::tag('span',
+                                                $model->recordItem->name, [
+                                                    'class' => 'label label-default'
+                                                ]
+                                            );
+                                        } else {
+                                            return Html::tag('span',
+                                                $model->item, [
+                                                    'class' => 'label label-' . Stats::getCategoryCssStyle($model->category)
+                                                ]
+                                            );
+                                        }
                                     },
                                     'options' => [
                                         'style' => 'width: 4%'

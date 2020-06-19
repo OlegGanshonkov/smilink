@@ -110,7 +110,6 @@ HTML;
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                                     <?= $form->field($searchModel, 'scenario')->dropDownList(
                                         StatsSearch::getSearchGroup(), [
-                                            'prompt' => 'Выберите группу...',
                                             'onchange'=>'this.form.submit()'
                                         ])->label('Группа')
                                     ?>

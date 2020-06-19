@@ -3,7 +3,6 @@
 namespace app\modules\panel\models;
 
 use app\components\helpers\ParamsHelper;
-use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use yii\helpers\ArrayHelper;
@@ -23,8 +22,6 @@ class StatsSearch extends Stats
     const SCENARIO_SEARCH_PARTNER  = 'search_partner';
     const SCENARIO_SEARCH_ITEMS    = 'search_items';
 
-    public $scenario;
-
     /**
      * @var string
      */
@@ -39,7 +36,7 @@ class StatsSearch extends Stats
         $this->dateAfter = mktime(23, 59, 59);
 
         if (!$this->scenario) {
-            $this->scenario = 'default';
+            $this->scenario = self::SCENARIO_DEFAULT;
         }
 
         parent::init();
@@ -208,7 +205,7 @@ class StatsSearch extends Stats
                 break;
             default:
                 $query->groupBy(
-                    'item, us, category'
+                    'item, us, p, t, category'
                 );
                 break;
         }
@@ -263,6 +260,7 @@ class StatsSearch extends Stats
     public static function getSearchGroup($name = false)
     {
         $group = [
+            self::SCENARIO_DEFAULT         => 'Выберите группу',
             self::SCENARIO_SEARCH_ITEMS    => 'По записям',
             self::SCENARIO_SEARCH_PARTNER  => 'По партнерам',
             self::SCENARIO_SEARCH_CATEGORY => 'По категориям',
