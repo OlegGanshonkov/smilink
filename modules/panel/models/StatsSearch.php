@@ -75,7 +75,7 @@ class StatsSearch extends Stats
                     }
                 },
             ],
-            [['category', 'dateBegin', 'dateAfter', 'us', 't', 'p', 'scenario'], 'safe'],
+            [['category', 'dateBegin', 'dateAfter', 'us', 't', 'p', 'scenario', 'uc', 'c', 'v', 'uv'], 'safe'],
         ];
     }
 
@@ -129,17 +129,17 @@ class StatsSearch extends Stats
             // sorting
             $dataProvider->setSort([
                 'attributes' => [
-                    'totalC' => [
-                        'asc' => ['totalC'  => SORT_ASC], 'desc'  => ['totalC' => SORT_DESC],
+                    'c' => [
+                        'asc' => ['c'  => SORT_ASC], 'desc'  => ['c' => SORT_DESC],
                     ],
-                    'totalUC' => [
-                        'asc' => ['totalUC' => SORT_ASC], 'desc' => ['totalUC' => SORT_DESC],
+                    'uc' => [
+                        'asc' => ['uc' => SORT_ASC], 'desc' => ['uc' => SORT_DESC],
                     ],
-                    'totalV' => [
-                        'asc' => ['totalV'  => SORT_ASC], 'desc'  => ['totalV' => SORT_DESC],
+                    'v' => [
+                        'asc' => ['v'  => SORT_ASC], 'desc'  => ['v' => SORT_DESC],
                     ],
-                    'totalUV' => [
-                        'asc' => ['totalUV' => SORT_ASC], 'desc' => ['totalUV' => SORT_DESC],
+                    'uv' => [
+                        'asc' => ['uv' => SORT_ASC], 'desc' => ['uv' => SORT_DESC],
                     ],
                     'item' => [
                         'asc' => ['item' => SORT_ASC], 'desc' => ['item' => SORT_DESC],
@@ -152,6 +152,12 @@ class StatsSearch extends Stats
                     ],
                     't' => [
                         'asc' => ['t' => SORT_ASC], 'desc' => ['t' => SORT_DESC],
+                    ],
+                    'p' => [
+                        'asc' => ['p' => SORT_ASC], 'desc' => ['p' => SORT_DESC],
+                    ],
+                    'date' => [
+                        'asc' => ['date' => SORT_ASC], 'desc' => ['date' => SORT_DESC],
                     ]
                 ],
             ]);

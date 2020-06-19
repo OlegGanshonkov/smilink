@@ -64,7 +64,7 @@ class Stats extends StatsActiveRecord
      * @var integer
      * See StatsSearch
      */
-    public $totalV, $totalUV, $totalC, $totalUC, $date;
+    public $date;
 
     /**
      * @var string объединение меток по партнёрам
@@ -156,10 +156,10 @@ class Stats extends StatsActiveRecord
         return [
             'item' => 'ID записи',
             'category' => 'Категория',
-            'totalV' => 'Показы',
-            'totalUV' => 'Уник. показы',
-            'totalC' => 'Клики',
-            'totalUC' => 'Уник. клики',
+            'v' => 'Показы',
+            'uv' => 'Уник. показы',
+            'c' => 'Клики',
+            'uc' => 'Уник. клики',
             'us'  => 'UTM источник',
             't'  => 'Метка',
             'p'   => 'Партнёр',

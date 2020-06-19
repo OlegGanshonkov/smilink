@@ -163,7 +163,7 @@ JS
                                         $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_DATE ? true : false,
                                 ],
                                 [
-                                    'attribute' => 'totalV', 'format' => 'raw',
+                                    'attribute' => 'v', 'format' => 'raw',
                                     'value' => function ($model) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
@@ -183,7 +183,7 @@ JS
                                     ),
                                 ],
                                 [
-                                    'attribute' => 'totalUV', 'format' => 'raw',
+                                    'attribute' => 'uv', 'format' => 'raw',
                                     'value' => function ($model) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
@@ -203,7 +203,7 @@ JS
                                     ),
                                 ],
                                 [
-                                    'attribute' => 'totalC', 'format' => 'raw',
+                                    'attribute' => 'c', 'format' => 'raw',
                                     'value' => function ($model) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
@@ -223,7 +223,7 @@ JS
                                     ),
                                 ],
                                 [
-                                    'attribute' => 'totalUC', 'format' => 'raw',
+                                    'attribute' => 'uc', 'format' => 'raw',
                                     'value' => function ($model) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
