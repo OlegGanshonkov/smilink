@@ -211,7 +211,7 @@ class StatsSearch extends Stats
                 break;
             default:
                 $query->groupBy(
-                    'item, us, p, t, category'
+                    'item, us, p, t, category, date'
                 );
                 break;
         }
