@@ -16,101 +16,16 @@ class StatsController extends BaseController
      */
     public function actionIndex()
     {
-        return
-            $this->view('index',
-                new StatsSearch(),
-                StatsSearch::SCENARIO_DEFAULT
-            );
-    }
-
-    /**
-     * Lists all Stats models (Source).
-     * @return mixed
-     */
-    public function actionSource()
-    {
-        return
-            $this->view('source/index',
-                 new StatsSearch(),
-                StatsSearch::SCENARIO_SEARCH_SOURCE
-            );
-    }
-
-    /**
-     * Lists all Stats models (Date).
-     * @return mixed
-     */
-    public function actionDate()
-    {
-        return
-            $this->view('date/index',
-                 new StatsSearch(),
-                StatsSearch::SCENARIO_SEARCH_DATE
-            );
-    }
-
-    /**
-     * Lists all Stats models (Partners).
-     * @return mixed
-     */
-    public function actionPartners()
-    {
-        return
-            $this->view('partners/index',
-                 new StatsSearch(),
-                StatsSearch::SCENARIO_SEARCH_PARTNER
-            );
-    }
-
-    /**
-     * Lists all Stats models (Targets).
-     * @return mixed
-     */
-    public function actionTargets()
-    {
-        return
-            $this->view('targets/index',
-                 new StatsSearch(),
-                StatsSearch::SCENARIO_SEARCH_TARGETS
-            );
-    }
-
-    /**
-     * Lists all Stats models (Targets).
-     * @return mixed
-     */
-    public function actionCategory()
-    {
-        return
-            $this->view('category/index',
-                 new StatsSearch(),
-                StatsSearch::SCENARIO_SEARCH_CATEGORY
-            );
-    }
-
-    /**
-     * Lists all Stats models (Targets).
-     * @return mixed
-     */
-    public function actionItems()
-    {
-        return
-            $this->view('items/index',
-                 new StatsSearch(),
-                StatsSearch::SCENARIO_SEARCH_ITEMS
-            );
+        return $this->view('index', new StatsSearch());
     }
 
     /**
      * @param $view
      * @param StatsSearch $searchModel
-     * @param $scenario
      * @return string
      */
-    public function view($view, $searchModel, $scenario)
+    public function view($view, $searchModel)
     {
-        $searchModel->setScenario($scenario);
-
         if ($dataProvider = $searchModel->search(Yii::$app->request->queryParams)) {
             if (Yii::$app->request->post('total')) {
                 return $this->getTotal(

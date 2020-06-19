@@ -70,7 +70,8 @@ HTML;
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                                     <?= $form->field($searchModel, 'category')->dropDownList(
                                         Stats::getCategoryName(), [
-                                            'prompt' => 'Выберите категорию...'
+                                            'prompt' => 'Выберите категорию...',
+                                            'onchange'=>'this.form.submit()'
                                         ]
                                     ) ?>
                                 </div>
@@ -79,7 +80,8 @@ HTML;
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                                     <?= $form->field($searchModel, 'us')->dropDownList(
                                         ArrayHelper::map(StatsUTMSource::find()->all(), 'id', 'name'), [
-                                            'prompt' => 'Выберите источник...'
+                                            'prompt' => 'Выберите источник...',
+                                            'onchange'=>'this.form.submit()'
                                         ]
                                     ) ?>
                                 </div>
@@ -88,7 +90,8 @@ HTML;
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                                     <?= $form->field($searchModel, 't')->dropDownList(
                                         ArrayHelper::map(StatsTarget::find()->all(), 'id', 'name'), [
-                                            'prompt' => 'Выберите метку...'
+                                            'prompt' => 'Выберите метку...',
+                                            'onchange'=>'this.form.submit()'
                                         ]
                                     ) ?>
                                 </div>
@@ -98,6 +101,7 @@ HTML;
                                     <?= $form->field($searchModel, 'p')->dropDownList(
                                         ArrayHelper::map(StatsPartner::find()->all(), 'id', 'name'), [
                                             'prompt' => 'Выберите партнёра...',
+                                            'onchange'=>'this.form.submit()'
                                         ]
                                     ) ?>
                                 </div>
@@ -106,7 +110,8 @@ HTML;
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                                     <?= $form->field($searchModel, 'scenario')->dropDownList(
                                         StatsSearch::getSearchGroup(), [
-                                            'prompt' => 'Выберите группу...'
+                                            'prompt' => 'Выберите группу...',
+                                            'onchange'=>'this.form.submit()'
                                         ])->label('Группа')
                                     ?>
                                 </div>
