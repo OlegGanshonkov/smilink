@@ -83,7 +83,8 @@ class StatController extends Controller
             $newsType == 1 ? Stats::ITEM_CATEGORY_NEWS : Stats::ITEM_CATEGORY_FULL_NEWS,
             Stats::ACTION_CLICK,
             $utm_source,
-            $target
+            $target,
+            $target //for partner
         );
     }
 
