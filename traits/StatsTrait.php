@@ -109,11 +109,7 @@ trait StatsTrait
                 throw new \Exception('IP is not valid', 500);
             }
         } catch (\Exception $exception) {
-            Yii::info(
-                implode('', [
-                    'ERROR::', print_r($_SERVER, true), print_r($ip, true), ' | ', print_r(inet_ntop($ip), true)
-                ]), __METHOD__
-            );
+
             if (!$noQueue) {
                 Yii::$app->get('queue')->push(new StatsJob(
                     array_merge(
