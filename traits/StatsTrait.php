@@ -58,9 +58,9 @@ trait StatsTrait
                 /** Категория */
                 $category,
                 /** Строка user agent */
-                $this->getUserAgent($request->userAgent),
+                $request->userAgent,
                 /** Хеш user agent */
-                md5($this->getUserAgent($request->userAgent)),
+                md5($request->userAgent),
                 /** IP адрес */
                 inet_pton($ip),
                 /** UTM Source */
@@ -109,6 +109,8 @@ trait StatsTrait
                 throw new \Exception('IP is not valid', 500);
             }
         } catch (\Exception $exception) {
+
+            Yii::info('stat', print_r($exception->getMessage()));
 
             if (!$noQueue) {
                 Yii::$app->get('queue')->push(new StatsJob(
