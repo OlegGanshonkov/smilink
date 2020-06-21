@@ -4,6 +4,7 @@ namespace app\traits;
 
 use app\modules\common\queue\StatsJob;
 use app\modules\panel\models\Stats;
+use app\modules\panel\models\StatsPartner;
 use app\modules\panel\models\StatsIP;
 use app\modules\panel\models\StatsTarget;
 use app\modules\panel\models\StatsUserAgent;
