@@ -85,7 +85,7 @@ if ($curl = curl_init()) {
     </div>
 </div>
 
-<!-- Click on block -->
+<!-- Click on block TODO: неработает на стороннем блоке smi2 -->
 <amp-analytics>
     <script type="application/json">
         {
