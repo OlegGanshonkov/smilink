@@ -7,9 +7,11 @@
 use yii\helpers\Url;
 
 if ($curl = curl_init()) {
+    $agent = Yii::$app->request->userAgent;
     $curlUrl = Url::base(true) . '/api/v1/' . 'news/' . $newsId;
     curl_setopt($curl, CURLOPT_URL, $curlUrl);
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_USERAGENT, $agent);
     $news = curl_exec($curl);
     $news = $news ? json_decode($news) : null;
 }
