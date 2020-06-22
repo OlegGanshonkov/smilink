@@ -27,7 +27,9 @@ if ($curl = curl_init()) {
 <div class="content">
     <div class="colum colum_left">
         <div class="cont_colum">
-            <?= $this->render('_teaserLeft', ['teasers' => $teasers->{1}]); ?>
+            <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockLeft">
+                <?= $this->render('_teaserLeft', ['teasers' => $teasers->{1}]); ?>
+            </div>
 
             <div class="colum_cont">
                 <!-- EXT Code -->
@@ -54,7 +56,9 @@ if ($curl = curl_init()) {
                 <!-- Yandex.RTB R-A-584591-12 -->
                 <div id="yandex_rtb_R-A-584591-12"></div>
             </div>
-            <?= $this->render('_teaserCenter', ['teasers' => $teasers->{2}]); ?>
+            <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockCenter">
+                <?= $this->render('_teaserCenter', ['teasers' => $teasers->{2}]); ?>
+            </div>
 
         </div>
     </div>
@@ -88,6 +92,36 @@ if ($curl = curl_init()) {
             "extraUrlParams": {
                 "id": "<?= $newsId; ?>",
                 "params": <?= json_encode(Yii::$app->request->queryParams); ?>
+            },
+            "transport": {
+                "beacon": true,
+                "xhrpost": false,
+                "useBody": true,
+                "image": false
+            }
+        }
+    </script>
+</amp-analytics>
+
+<!-- Click on block -->
+<amp-analytics>
+    <script type="application/json">
+        {
+            "requests": {
+                "event": "//<?= Yii::$app->request->hostName; ?>/api/v1/stat/target"
+            },
+            "triggers": {
+                "anchorClicks": {
+                    "on": "click",
+                    "selector": ".smn_spy",
+                    "request": "event"
+                }
+            },
+            "extraUrlParams": {
+                "id": "<?= $newsId; ?>",
+                "params": <?= json_encode(Yii::$app->request->queryParams); ?>,
+                "target": "${blockName}",
+                "newsType": "1"
             },
             "transport": {
                 "beacon": true,

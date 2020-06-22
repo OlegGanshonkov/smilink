@@ -27,15 +27,19 @@ if ($curl = curl_init()) {
 <div class="content">
     <div class="colum colum_left">
         <div class="cont_colum">
-            <?= $this->render('_teaserLeft', ['teasers' => $teasers->{1}]); ?>
+            <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockLeft">
+                <?= $this->render('_teaserLeft', ['teasers' => $teasers->{1}]); ?>
+            </div>
 
             <div class="colum_cont">
-                <amp-ad type="smi2"
-                        width="auto"
-                        height="330"
-                        layout="fixed-height"
-                        data-blockid="95796">
-                </amp-ad>
+                <div class="smn_spy" data-vars-block-name="smi2_id_95796">
+                    <amp-ad type="smi2"
+                            width="auto"
+                            height="330"
+                            layout="fixed-height"
+                            data-blockid="95796">
+                    </amp-ad>
+                </div>
             </div>
         </div>
     </div>
@@ -62,7 +66,9 @@ if ($curl = curl_init()) {
                 </ul>
                 <div>&nbsp;</div>
             </div>
-            <?= $this->render('_teaserCenter', ['teasers' => $teasers->{2}]); ?>
+            <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockCenter">
+                <?= $this->render('_teaserCenter', ['teasers' => $teasers->{2}]); ?>
+            </div>
 
             <!-- EXT Code -->
         </div>
@@ -78,4 +84,36 @@ if ($curl = curl_init()) {
 
     </div>
 </div>
-</div>
+
+<!-- Click on block -->
+<amp-analytics>
+    <script type="application/json">
+        {
+            "requests": {
+                "event": "//<?= Yii::$app->request->hostName; ?>/api/v1/stat/target"
+            },
+            "triggers": {
+                "button": {
+                    "on": "click",
+                    "selector": ".smn_spy",
+                    "request": "event"
+                }
+            },
+            "extraUrlParams": {
+                "id": "<?= $newsId; ?>",
+                "params": <?= json_encode(Yii::$app->request->queryParams); ?>,
+                "target": "${blockName}",
+                "newsType": "2"
+            },
+            "transport": {
+                "beacon": true,
+                "xhrpost": false,
+                "useBody": true,
+                "image": false
+            }
+        }
+
+
+
+    </script>
+</amp-analytics>
