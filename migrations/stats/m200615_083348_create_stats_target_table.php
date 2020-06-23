@@ -29,7 +29,6 @@ class m200615_083348_create_stats_target_table extends Migration
      */
     public function safeDown()
     {
-        $this->dropIndex('NAME-target',self::TABLE_NAME);
         $this->dropTable(self::TABLE_NAME);
     }
 }

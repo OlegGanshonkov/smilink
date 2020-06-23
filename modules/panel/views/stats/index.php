@@ -93,11 +93,11 @@ JS
                                             ? true : false
                                 ],
                                 [
-                                    'attribute' => 'us', 'format' => 'raw',
+                                    'attribute' => 'utmSource', 'format' => 'raw',
                                     'value' => function ($model) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
-                                            isset($model->usItem) ? $model->usItem->name : '(не задано)', [
+                                            isset($model->utmSourceItem) ? $model->utmSourceItem->name : '(не задано)', [
                                                 'class' => 'label label-default'
                                             ]
                                         );
@@ -111,11 +111,11 @@ JS
                                             ? true : false
                                 ],
                                 [
-                                    'attribute' => 't', 'format' => 'raw',
+                                    'attribute' => 'target', 'format' => 'raw',
                                     'value' => function ($model) use ($searchModel) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
-                                            isset($model->tItem) ? $model->tItem->name : '(не задано)', [
+                                            isset($model->targetItem) ? $model->targetItem->name : '(не задано)', [
                                                 'class' => 'label label-default'
                                             ]
                                         );
@@ -129,11 +129,11 @@ JS
                                             ? true : false
                                 ],
                                 [
-                                    'attribute' => 'p', 'format' => 'raw',
+                                    'attribute' => 'partner', 'format' => 'raw',
                                     'value' => function ($model) use ($searchModel) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
-                                            isset($model->pItem) ? $model->pItem->name : '(не задано)', [
+                                            isset($model->partnerItem) ? $model->partnerItem->name : '(не задано)', [
                                                 'class' => 'label label-default'
                                             ]
                                         );
@@ -163,11 +163,11 @@ JS
                                         $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_DATE ? true : false,
                                 ],
                                 [
-                                    'attribute' => 'v', 'format' => 'raw',
+                                    'attribute' => 'view', 'format' => 'raw',
                                     'value' => function ($model) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
-                                            $model->v, [
+                                            $model->view, [
                                                 'class' => 'label label-default'
                                             ]
                                         );
@@ -178,16 +178,16 @@ JS
                                     'footer' => Html::tag(
                                         'span', '', [
                                             'class' => 'label label-success stat-search',
-                                            'data-attr' => 'v'
+                                            'data-attr' => 'view'
                                         ]
                                     ),
                                 ],
                                 [
-                                    'attribute' => 'uv', 'format' => 'raw',
+                                    'attribute' => 'uniqueView', 'format' => 'raw',
                                     'value' => function ($model) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
-                                            $model->uv, [
+                                            $model->uniqueView, [
                                                 'class' => 'label label-default'
                                             ]
                                         );
@@ -198,16 +198,16 @@ JS
                                     'footer' => Html::tag(
                                         'span', '', [
                                             'class' => 'label label-success stat-search',
-                                            'data-attr' => 'uv'
+                                            'data-attr' => 'uniqueView'
                                         ]
                                     ),
                                 ],
                                 [
-                                    'attribute' => 'c', 'format' => 'raw',
+                                    'attribute' => 'click', 'format' => 'raw',
                                     'value' => function ($model) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
-                                            $model->c, [
+                                            $model->click, [
                                                 'class' => 'label label-default'
                                             ]
                                         );
@@ -218,16 +218,16 @@ JS
                                     'footer' => Html::tag(
                                         'span', '', [
                                             'class' => 'label label-success stat-search',
-                                            'data-attr' => 'c'
+                                            'data-attr' => 'click'
                                         ]
                                     ),
                                 ],
                                 [
-                                    'attribute' => 'uc', 'format' => 'raw',
+                                    'attribute' => 'uniqueClick', 'format' => 'raw',
                                     'value' => function ($model) {
                                         /** @var \app\modules\panel\models\Stats $model */
                                         return Html::tag('span',
-                                            $model->uc, [
+                                            $model->uniqueClick, [
                                                 'class' => 'label label-default'
                                             ]
                                         );
@@ -238,7 +238,7 @@ JS
                                     'footer' => Html::tag(
                                         'span', '', [
                                             'class' => 'label label-success stat-search',
-                                            'data-attr' => 'uc'
+                                            'data-attr' => 'uniqueClick'
                                         ]
                                     ),
                                 ],

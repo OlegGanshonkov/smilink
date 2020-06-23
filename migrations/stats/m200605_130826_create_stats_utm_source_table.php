@@ -21,7 +21,7 @@ class m200605_130826_create_stats_utm_source_table extends Migration
             'id' => $this->primaryKey(11)->unsigned()->comment('ID'),
             'name' => $this->string(255)->notNull()->comment('Наименование'),
         ]);
-        $this->createIndex('NAME-utm',self::TABLE_NAME, ['name'], true);
+        $this->createIndex('UTM-name',self::TABLE_NAME, ['name'], true);
     }
 
     /**
@@ -29,7 +29,6 @@ class m200605_130826_create_stats_utm_source_table extends Migration
      */
     public function safeDown()
     {
-        $this->dropIndex('NAME-utm',self::TABLE_NAME);
         $this->dropTable(self::TABLE_NAME);
     }
 }

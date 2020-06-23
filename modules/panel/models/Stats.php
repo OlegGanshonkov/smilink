@@ -9,30 +9,25 @@ use yii\helpers\ArrayHelper;
  * Stats model
  *
  * @property integer $id
- * @property string $ua
+ * @property string $userAgent
  * @property string $ip
  * @property string $category
  * @property string $item ID целевой записи
- * @property integer $v Просмотр
- * @property integer $uv Уникальный просмотр
- * @property integer $c Клик
- * @property integer $uc Уникальные клик
+ * @property integer $view Просмотр
+ * @property integer $uniqueView Уникальный просмотр
+ * @property integer $click Клик
+ * @property integer $uniqueClick Уникальные клик
  * @property float $ctr
- * @property integer $us UTM Source (Источник)
- * @property integer $t Target (Метка/Цель)
- * @property integer $p Partner (Партнер)
+ * @property integer $utmSource UTM Source (Источник)
+ * @property integer $target Target (Метка/Цель)
+ * @property integer $partner Partner (Партнер)
  * @property integer $created_at
  *
- * @property integer $totalV
- * @property integer $totalUV
- * @property integer $totalC
- * @property integer $totalUC
- *
  * @property Model $recordItem
- * @property StatsUserAgent $uaItem
+ * @property StatsUserAgent $userAgentItem
  * @property StatsIP $ipItem
- * @property StatsUTMSource $usItem
- * @property StatsTarget $tItem
+ * @property StatsUTMSource $utmSourceItem
+ * @property StatsTarget $targetItem
  * @property StatsPartner $pItem
  */
 class Stats extends StatsActiveRecord
@@ -102,14 +97,14 @@ class Stats extends StatsActiveRecord
         return [
             [
                 [
-                    'ua', 'ip'
+                    'userAgent', 'ip'
                 ],
                 'required',
                 'on' => self::SCENARIO_DEFAULT,
             ],
             [
                 [
-                    'c', 'uc', 'v', 'uv'
+                    'click', 'uniqueClick', 'view', 'uniqueView'
                 ],
                 'default',
                 'value' => false
@@ -124,13 +119,13 @@ class Stats extends StatsActiveRecord
                 ],
             ],
             [
-                'us',
+                'utmSource',
                 'exist',
                 'targetClass' => StatsUTMSource::class,
                 'targetAttribute' => 'id',
             ],
             [
-                't',
+                'target',
                 'exist',
                 'targetClass' => StatsTarget::class,
                 'targetAttribute' => 'id',
@@ -142,7 +137,7 @@ class Stats extends StatsActiveRecord
                 'on' => self::SCENARIO_HISTORY,
             ],
             [
-                ['ctr', 'us', 't', 'p'],
+                ['ctr', 'utmSource', 'target', 'partner'],
                 'safe'
             ]
         ];
@@ -156,13 +151,13 @@ class Stats extends StatsActiveRecord
         return [
             'item' => 'ID записи',
             'category' => 'Категория',
-            'v' => 'Показы',
-            'uv' => 'Уник. показы',
-            'c' => 'Клики',
-            'uc' => 'Уник. клики',
-            'us'  => 'UTM источник',
-            't'  => 'Метка',
-            'p'   => 'Партнёр',
+            'view' => 'Показы',
+            'uniqueView' => 'Уник. показы',
+            'click' => 'Клики',
+            'uniqueClick' => 'Уник. клики',
+            'utmSource'  => 'UTM источник',
+            'target'  => 'Метка',
+            'partner'   => 'Партнёр',
             'date'   => 'Дата'
         ];
     }
@@ -175,7 +170,7 @@ class Stats extends StatsActiveRecord
         $scenarios = parent::scenarios();
 
         $scenarios[self::SCENARIO_HISTORY] = [
-            'history', 'c', 'uc', 'v', 'uv', 'category', 'us', 't', 'ctr', 'p'
+            'history', 'click', 'uniqueClick', 'view', 'uniqueView', 'category', 'utmSource', 'target', 'ctr', 'partner'
         ];
 
         return $scenarios;
@@ -251,7 +246,7 @@ class Stats extends StatsActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getUaItem()
+    public function getUserAgentItem()
     {
         return $this->hasOne(
             StatsUserAgent::class, ['id' => 'ua']
@@ -261,20 +256,20 @@ class Stats extends StatsActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getUsItem()
+    public function getUTMSourceItem()
     {
         return $this->hasOne(
-            StatsUTMSource::class, ['id' => 'us']
+            StatsUTMSource::class, ['id' => 'utmSource']
         );
     }
 
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getTItem()
+    public function getTargetItem()
     {
         return $this->hasOne(
-            StatsTarget::class, ['id' => 't']
+            StatsTarget::class, ['id' => 'target']
         );
     }
 
@@ -284,7 +279,7 @@ class Stats extends StatsActiveRecord
     public function getPItem()
     {
         return $this->hasOne(
-            StatsPartner::class, ['id' => 'p']
+            StatsPartner::class, ['id' => 'partner']
         );
     }
 

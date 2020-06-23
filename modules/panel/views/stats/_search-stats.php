@@ -78,7 +78,7 @@ HTML;
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 'us')->dropDownList(
+                                    <?= $form->field($searchModel, 'utmSource')->dropDownList(
                                         ArrayHelper::map(StatsUTMSource::find()->all(), 'id', 'name'), [
                                             'prompt' => 'Выберите источник...',
                                             'onchange'=>'this.form.submit()'
@@ -88,7 +88,7 @@ HTML;
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 't')->dropDownList(
+                                    <?= $form->field($searchModel, 'target')->dropDownList(
                                         ArrayHelper::map(StatsTarget::find()->all(), 'id', 'name'), [
                                             'prompt' => 'Выберите метку...',
                                             'onchange'=>'this.form.submit()'
@@ -98,7 +98,7 @@ HTML;
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
                                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 'p')->dropDownList(
+                                    <?= $form->field($searchModel, 'partner')->dropDownList(
                                         ArrayHelper::map(StatsPartner::find()->all(), 'id', 'name'), [
                                             'prompt' => 'Выберите партнёра...',
                                             'onchange'=>'this.form.submit()'

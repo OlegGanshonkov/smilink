@@ -19,10 +19,10 @@ class m200618_201230_add_column_partner_on_stats_table extends Migration
     {
         $this->addColumn(
             self::TABLE_NAME,
-            'p',
-            $this->integer(11)->unsigned()->comment('ID партнера')->after('t')
+            'partner',
+            $this->integer(11)->unsigned()->comment('ID партнера')->after('target')
         );
-        $this->createIndex('STATS-partner',self::TABLE_NAME, ['p']);
+        $this->createIndex('STATS-partner',self::TABLE_NAME, ['partner']);
     }
 
     /**
@@ -30,10 +30,6 @@ class m200618_201230_add_column_partner_on_stats_table extends Migration
      */
     public function safeDown()
     {
-        $this->dropIndex('STATS-partner',self::TABLE_NAME);
-        $this->dropColumn(
-            self::TABLE_NAME,
-            'p'
-        );
+        $this->dropColumn(self::TABLE_NAME, 'partner');
     }
 }

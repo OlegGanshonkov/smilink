@@ -75,7 +75,22 @@ class StatsSearch extends Stats
                     }
                 },
             ],
-            [['category', 'dateBegin', 'dateAfter', 'us', 't', 'p', 'scenario', 'uc', 'c', 'v', 'uv'], 'safe'],
+            [
+                [
+                    'category', 
+                    'dateBegin', 
+                    'dateAfter',
+                    'utmSource',
+                    'target',
+                    'partner',
+                    'scenario',
+                    'uniqueClick',
+                    'click',
+                    'view',
+                    'uniqueView'
+                ], 
+                'safe'
+            ],
         ];
     }
 
@@ -84,7 +99,7 @@ class StatsSearch extends Stats
      */
     public function scenarios()
     {
-        $defaultAttr = ['dateBegin', 'dateAfter', 'category', 'us', 't', 'p'];
+        $defaultAttr = ['dateBegin', 'dateAfter', 'category', 'utmSource', 'target', 'partner'];
 
         return ArrayHelper::merge(
             parent::scenarios(),
@@ -129,17 +144,17 @@ class StatsSearch extends Stats
             // sorting
             $dataProvider->setSort([
                 'attributes' => [
-                    'c' => [
-                        'asc' => ['c'  => SORT_ASC], 'desc'  => ['c' => SORT_DESC],
+                    'click' => [
+                        'asc' => ['click'  => SORT_ASC], 'desc'  => ['click' => SORT_DESC],
                     ],
-                    'uc' => [
-                        'asc' => ['uc' => SORT_ASC], 'desc' => ['uc' => SORT_DESC],
+                    'uniqueClick' => [
+                        'asc' => ['uniqueClick' => SORT_ASC], 'desc' => ['uniqueClick' => SORT_DESC],
                     ],
-                    'v' => [
-                        'asc' => ['v'  => SORT_ASC], 'desc'  => ['v' => SORT_DESC],
+                    'view' => [
+                        'asc' => ['view'  => SORT_ASC], 'desc'  => ['view' => SORT_DESC],
                     ],
-                    'uv' => [
-                        'asc' => ['uv' => SORT_ASC], 'desc' => ['uv' => SORT_DESC],
+                    'uniqueView' => [
+                        'asc' => ['uniqueView' => SORT_ASC], 'desc' => ['uniqueView' => SORT_DESC],
                     ],
                     'item' => [
                         'asc' => ['item' => SORT_ASC], 'desc' => ['item' => SORT_DESC],
@@ -147,14 +162,14 @@ class StatsSearch extends Stats
                     'category' => [
                         'asc' => ['category' => SORT_ASC], 'desc' => ['category' => SORT_DESC],
                     ],
-                    'us' => [
-                        'asc' => ['us' => SORT_ASC], 'desc' => ['us' => SORT_DESC],
+                    'utmSource' => [
+                        'asc' => ['utmSource' => SORT_ASC], 'desc' => ['utmSource' => SORT_DESC],
                     ],
-                    't' => [
-                        'asc' => ['t' => SORT_ASC], 'desc' => ['t' => SORT_DESC],
+                    'target' => [
+                        'asc' => ['target' => SORT_ASC], 'desc' => ['target' => SORT_DESC],
                     ],
-                    'p' => [
-                        'asc' => ['p' => SORT_ASC], 'desc' => ['p' => SORT_DESC],
+                    'partner' => [
+                        'asc' => ['partner' => SORT_ASC], 'desc' => ['partner' => SORT_DESC],
                     ],
                     'date' => [
                         'asc' => ['date' => SORT_ASC], 'desc' => ['date' => SORT_DESC],
@@ -169,24 +184,24 @@ class StatsSearch extends Stats
             'category',
             'DATE_FORMAT(FROM_UNIXTIME(`created_at`), \'%Y-%m-%d\') as date',
             'created_at',
-            'us',
-            't',
-            'p',
-            'c'  => new Expression('SUM(c)'),
-            'uc' => new Expression('SUM(uc)'),
-            'v'  => new Expression('SUM(v)'),
-            'uv' => new Expression('SUM(uv)'),
+            'utmSource',
+            'target',
+            'partner',
+            'click'  => new Expression('SUM(click)'),
+            'uniqueClick' => new Expression('SUM(uniqueClick)'),
+            'view'  => new Expression('SUM(view)'),
+            'uniqueView' => new Expression('SUM(uniqueView)'),
         ]);
 
         switch ($this->scenario) {
             case self::SCENARIO_SEARCH_TARGETS:
                 $query->groupBy(
-                    't'
+                    'target'
                 );
                 break;
             case self::SCENARIO_SEARCH_SOURCE:
                 $query->groupBy(
-                    'us'
+                    'utmSource'
                 );
                 break;
             case self::SCENARIO_SEARCH_CATEGORY:
@@ -196,7 +211,7 @@ class StatsSearch extends Stats
                 break;
             case self::SCENARIO_SEARCH_PARTNER:
                 $query->groupBy(
-                    'p'
+                    'partner'
                 );
                 break;
             case self::SCENARIO_SEARCH_ITEMS:
@@ -211,7 +226,7 @@ class StatsSearch extends Stats
                 break;
             default:
                 $query->groupBy(
-                    'item, us, p, t, category, date'
+                    'item, utmSource, partner, target, category, date'
                 );
                 break;
         }
@@ -227,9 +242,9 @@ class StatsSearch extends Stats
             // grid filtering conditions
             $query->andFilterWhere([
                 'category' => $this->category,
-                'us' => $this->us,
-                't' => $this->t,
-                'p' => $this->p,
+                'utmSource' => $this->utmSource,
+                'target' => $this->target,
+                'partner' => $this->partner,
             ]);
             // caching
             $query->cache(
@@ -250,9 +265,9 @@ class StatsSearch extends Stats
             'dateBegin' => 'Дата с',
             'dateAfter' => 'Дата по',
             'category'  => 'Категория',
-            'us'  => 'UTM источник',
-            't'   => 'Метка',
-            'p'   => 'Партнёры',
+            'utmSource'  => 'UTM источник',
+            'target'   => 'Метка',
+            'partner'   => 'Партнёры',
         ];
     }
 

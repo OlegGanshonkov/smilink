@@ -34,9 +34,9 @@ trait StatsTrait
      * @param $timestamp
      * @param string $category Category
      * @param string $action The Action
-     * @param boolean $us UTM model
-     * @param boolean $t Target model
-     * @param boolean $p Partner model
+     * @param boolean $utmSource UTM model
+     * @param boolean $target Target model
+     * @param boolean $partner Partner model
      * @param boolean $noQueue
      * @return bool
      */
@@ -44,16 +44,16 @@ trait StatsTrait
         $ip,
         $request,
         $timestamp,
-        $category = 'news',
-        $action   = 'view',
-        $us = null,
-        $t  = null,
-        $p  = null,
-        $noQueue = false
+        $category  = 'news',
+        $action    = 'view',
+        $utmSource = null,
+        $target    = null,
+        $partner   = null,
+        $noQueue   = false
     ) {
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
-            list($item, $category, $ua, $md5, $ip, $us, $t, $p, $v, $c, $created_at) = [
+            list($item, $category, $userAgent, $md5, $ip, $utmSource, $target, $partner, $view, $click, $created_at) = [
                 /** ID целевой записи */
                 $this->id,
                 /** Категория */
@@ -65,11 +65,11 @@ trait StatsTrait
                 /** IP адрес */
                 inet_pton($ip),
                 /** UTM Source */
-                $us ? $us : null,
+                $utmSource ? $utmSource : null,
                 /** Target */
-                $t ? $t : null,
+                $target ? $target : null,
                 /** Partner */
-                $p ? ArrayHelper::getValue(explode('_id', $t), 0) : null,
+                $partner ? ArrayHelper::getValue(explode('_id', $target), 0) : null,
                 /** Клик/Просмотр */
                 $action == Stats::ACTION_VIEW  ? true : false,
                 $action == Stats::ACTION_CLICK ? true : false,
@@ -77,23 +77,29 @@ trait StatsTrait
                 $timestamp
             ];
             if ($ip) {
-                $ua = $this->createUA($md5, $ua); //Получаем или создаем UA
                 $ip = $this->createIP($ip); //Получаем или создаем IP
-                $us = $this->createUS($us); //Получаем или создаем US
-                $t  = $this->createT($t);   //Получаем или создаем Target
-                $p  = $this->createP($p);   //Получаем или создаем Partner
+                $userAgent = $this->createUA($md5, $userAgent); //Получаем или создаем UserAgent
+                $utmSource = $this->createUS($utmSource); //Получаем или создаем UTMSource
+                $target    = $this->createT($target);     //Получаем или создаем Target
+                $partner   = $this->createP($partner);    //Получаем или создаем Partner
 
                 if ($this->getInsertIds()) {
-                    $columns = ['v', 'c', 'item', 'category', 'ua', 'ip', 'us', 't', 'p', 'created_at'];
+                    $columns = [
+                        'view', 'click', 'item', 'category', 'userAgent', 'ip', 'utmSource', 'target',
+                        'partner', 'created_at'
+                    ];
                     $data = [];
                     foreach ($this->getInsertIds() as $insertId) {
-                        $data[] = [$v, $c, $insertId, $category, $ua, $ip, $us, $t, $created_at];
+                        $data[] = [
+                            $view, $click, $insertId, $category, $userAgent, $ip, $utmSource, $target, $created_at
+                        ];
                     }
                     $stat = Yii::$app->statsDb->createCommand()->batchInsert(Stats::tableName(), $columns, $data);
                 } else {
                     $stat = Yii::$app->statsDb->createCommand()->insert(
                         Stats::tableName(), compact(
-                            'v', 'c', 'item', 'category', 'ua', 'ip', 'us', 't', 'p', 'created_at'
+                            'view', 'click', 'item', 'category', 'userAgent', 'ip', 'utmSource',
+                            'target', 'partner', 'created_at'
                         )
                     );
                 }
@@ -116,7 +122,7 @@ trait StatsTrait
             if (!$noQueue) {
                 Yii::$app->get('queue')->push(new StatsJob(
                     array_merge(
-                        compact('timestamp', 'ip', 'request', 'category', 'action', 'us', 't', 'p'),
+                        compact('timestamp', 'ip', 'request', 'category', 'action', 'utmSource', 'target', 'partner'),
                         [
                             'model' => $this
                         ]
@@ -129,21 +135,21 @@ trait StatsTrait
 
     /**
      * @param $md5
-     * @param $ua
+     * @param $userAgent
      * @return integer
      * @throws \Exception
      */
-    public function createUA($md5, $ua)
+    public function createUA($md5, $userAgent)
     {
-        if ($uaModel = StatsUserAgent::find()->byMd5($md5)->one()) {
-            return $uaModel->id;
+        if ($userAgentModel = StatsUserAgent::find()->byMd5($md5)->one()) {
+            return $userAgentModel->id;
         } else {
-            if ($uaModel = new StatsUserAgent(compact('ua', 'md5'))) {
-                if ($uaModel->save()) {
-                    return $uaModel->primaryKey;
+            if ($userAgentModel = new StatsUserAgent(compact('userAgent', 'md5'))) {
+                if ($userAgentModel->save()) {
+                    return $userAgentModel->primaryKey;
                 } else {
                     throw new \Exception(
-                        'Не удалось создать запись userAgent: ' . Html::errorSummary($uaModel), 500
+                        'Не удалось создать запись userAgent: ' . Html::errorSummary($userAgentModel), 500
                     );
                 }
             }
@@ -180,15 +186,15 @@ trait StatsTrait
     public function createUS($name)
     {
         if (!empty($name)) {
-            if ($usModel = StatsUTMSource::find()->byName($name)->one()) {
-                return $usModel->id;
+            if ($utmSourceModel = StatsUTMSource::find()->byName($name)->one()) {
+                return $utmSourceModel->id;
             } else {
-                if ($usModel = new StatsUTMSource(compact('name'))) {
-                    if ($usModel->save()) {
-                        return $usModel->primaryKey;
+                if ($utmSourceModel = new StatsUTMSource(compact('name'))) {
+                    if ($utmSourceModel->save()) {
+                        return $utmSourceModel->primaryKey;
                     } else {
                         throw new \Exception(
-                            'Не удалось создать запись UTM Source: ' . Html::errorSummary($usModel), 500
+                            'Не удалось создать запись UTM Source: ' . Html::errorSummary($utmSourceModel), 500
                         );
                     }
                 }
@@ -205,15 +211,15 @@ trait StatsTrait
     public function createT($name)
     {
         if (!empty($name)) {
-            if ($tModel = StatsTarget::find()->byName($name)->one()) {
-                return $tModel->id;
+            if ($targetModel = StatsTarget::find()->byName($name)->one()) {
+                return $targetModel->id;
             } else {
-                if ($tModel = new StatsTarget(compact('name'))) {
-                    if ($tModel->save()) {
-                        return $tModel->primaryKey;
+                if ($targetModel = new StatsTarget(compact('name'))) {
+                    if ($targetModel->save()) {
+                        return $targetModel->primaryKey;
                     } else {
                         throw new \Exception(
-                            'Не удалось создать запись Target: ' . Html::errorSummary($tModel), 500
+                            'Не удалось создать запись Target: ' . Html::errorSummary($targetModel), 500
                         );
                     }
                 }
@@ -230,15 +236,15 @@ trait StatsTrait
     public function createP($name)
     {
         if (!empty($name)) {
-            if ($pModel = StatsPartner::find()->byName($name)->one()) {
-                return $pModel->id;
+            if ($partnerModel = StatsPartner::find()->byName($name)->one()) {
+                return $partnerModel->id;
             } else {
-                if ($pModel = new StatsPartner(compact('name'))) {
-                    if ($pModel->save()) {
-                        return $pModel->primaryKey;
+                if ($partnerModel = new StatsPartner(compact('name'))) {
+                    if ($partnerModel->save()) {
+                        return $partnerModel->primaryKey;
                     } else {
                         throw new \Exception(
-                            'Не удалось создать запись Partner: ' . Html::errorSummary($pModel), 500
+                            'Не удалось создать запись Partner: ' . Html::errorSummary($partnerModel), 500
                         );
                     }
                 }

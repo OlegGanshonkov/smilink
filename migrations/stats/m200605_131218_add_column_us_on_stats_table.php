@@ -19,10 +19,10 @@ class m200605_131218_add_column_us_on_stats_table extends Migration
     {
         $this->addColumn(
             self::TABLE_NAME,
-            'us',
-            $this->integer(11)->unsigned()->comment('ID UTM Source')->after('ua')
+            'utmSource',
+            $this->integer(11)->unsigned()->comment('ID UTM Source')->after('userAgent')
         );
-        $this->createIndex('STATS-us',self::TABLE_NAME, ['us']);
+        $this->createIndex('STATS-utmSource',self::TABLE_NAME, ['utmSource']);
     }
 
     /**
@@ -30,10 +30,6 @@ class m200605_131218_add_column_us_on_stats_table extends Migration
      */
     public function safeDown()
     {
-        $this->dropIndex('STATS-us',self::TABLE_NAME);
-        $this->dropColumn(
-            self::TABLE_NAME,
-            'us'
-        );
+        $this->dropColumn(self::TABLE_NAME, 'utmSource');
     }
 }

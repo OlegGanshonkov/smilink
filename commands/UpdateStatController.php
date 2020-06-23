@@ -92,8 +92,8 @@ class UpdateStatController extends Controller
                                     ['history'  => false],
                                     ['category' => $item['category']],
                                     ['item' => $item['item']],
-                                    ['us'   => $item['us']],
-                                    ['t'    => $item['t']],
+                                    ['utmSource'   => $item['utmSource']],
+                                    ['target'    => $item['target']],
                                 ]);
                             }
                         }
@@ -176,22 +176,22 @@ class UpdateStatController extends Controller
      * @param $category
      * @param $limit
      * @param $interval
-     * @param $v
-     * @param $c
-     * @param bool $uc
+     * @param $view
+     * @param $click
+     * @param bool $uniqueClick
      * @return bool
      */
-    public function setUClick($item, $category, $limit, $interval, $v, $c, $uc = true)
+    public function setUClick($item, $category, $limit, $interval, $view, $click, $uniqueClick = true)
     {
         /**
          * Обновление уникальных просмотров
          * @var Stats $item
          */
-        foreach ($this->baseStatQuery($item, $category, $limit, $interval, $v, $c)->all() as $item) {
-            if ($item->uc)
+        foreach ($this->baseStatQuery($item, $category, $limit, $interval, $view, $click)->all() as $item) {
+            if ($item->uniqueView)
                 return true;
-            if ($item->c) {
-                $item->updateAttributes(compact('uc'));
+            if ($item->uniqueClick) {
+                $item->updateAttributes(compact('uniqueClick'));
             }
         }
         return true;
@@ -202,25 +202,25 @@ class UpdateStatController extends Controller
      * @param $category
      * @param $limit
      * @param $interval
-     * @param $v
-     * @param $c
-     * @param $uv
+     * @param $view
+     * @param $click
+     * @param $uniqueView
      * @return bool
      */
-    public function setUView($item, $category, $limit, $interval, $v, $c, $uv = true)
+    public function setUView($item, $category, $limit, $interval, $view, $click, $uniqueView = true)
     {
         /**
          * Обновление уникальных кликов
          * @var Stats $item
          */
         foreach ($this->baseStatQuery(
-            $item, $category, $limit, $interval, $v, $c)->all() as $item
+            $item, $category, $limit, $interval, $view, $click)->all() as $item
         ) {
-            if ($item->uv) {
+            if ($item->$uniqueView) {
                 return true;
             }
-            if ($item->v) {
-                $item->updateAttributes(compact('uv'));
+            if ($item->view) {
+                $item->updateAttributes(compact('uniqueView'));
             }
         }
         return true;
@@ -232,11 +232,11 @@ class UpdateStatController extends Controller
      * @param $category
      * @param $limit
      * @param $interval
-     * @param bool $v
-     * @param bool $c
+     * @param bool $view
+     * @param bool $click
      * @return $this
      */
-    public function baseStatQuery($item, $category, $limit, $interval, $v = false, $c = false) {
+    public function baseStatQuery($item, $category, $limit, $interval, $view = false, $click = false) {
         $stat =
             Stats::find()
                 ->where([
@@ -248,22 +248,22 @@ class UpdateStatController extends Controller
                 )->andWhere(
                     compact('category')
                 )->groupBy(
-            'us, t, ua, ip'
+            'utmSource, target, userAgent, ip'
                 );
-        if ($v) {
+        if ($view) {
             $stat
                 ->andWhere(
-                    compact('v')
+                    compact('view')
                 )->orderBy(
-                    "uv ASC"
+                    "uniqueView ASC"
                 );
         }
-        if ($c) {
+        if ($click) {
             $stat
                 ->andWhere(
-                    compact('c')
+                    compact('click')
                 )->orderBy(
-                    "uc ASC"
+                    "uniqueClick ASC"
                 );
         }
         if ($limit) {

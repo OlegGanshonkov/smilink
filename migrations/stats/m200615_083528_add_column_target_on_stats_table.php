@@ -19,10 +19,10 @@ class m200615_083528_add_column_target_on_stats_table extends Migration
     {
         $this->addColumn(
             self::TABLE_NAME,
-            't',
-            $this->integer(11)->unsigned()->comment('ID Target')->after('us')
+            'target',
+            $this->integer(11)->unsigned()->comment('ID Target')->after('utmSource')
         );
-        $this->createIndex('STATS-t',self::TABLE_NAME, ['t']);
+        $this->createIndex('STATS-target',self::TABLE_NAME, ['target']);
     }
 
     /**
@@ -30,10 +30,6 @@ class m200615_083528_add_column_target_on_stats_table extends Migration
      */
     public function safeDown()
     {
-        $this->dropIndex('STATS-t',self::TABLE_NAME);
-        $this->dropColumn(
-            self::TABLE_NAME,
-            't'
-        );
+        $this->dropColumn(self::TABLE_NAME, 'target');
     }
 }

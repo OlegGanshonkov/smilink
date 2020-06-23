@@ -30,10 +30,6 @@ class m200616_150724_add_column_history_on_stats_table extends Migration
      */
     public function safeDown()
     {
-        $this->dropIndex('STATS-history',self::TABLE_NAME);
-        $this->dropColumn(
-            self::TABLE_NAME,
-            'history'
-        );
+        $this->dropColumn(self::TABLE_NAME, 'history');
     }
 }
