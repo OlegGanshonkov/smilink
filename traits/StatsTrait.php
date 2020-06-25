@@ -2,6 +2,7 @@
 
 namespace app\traits;
 
+use app\components\helpers\LogHelper;
 use app\modules\common\queue\StatsJob;
 use app\modules\panel\models\Stats;
 use app\modules\panel\models\StatsPartner;
@@ -63,7 +64,7 @@ trait StatsTrait
                 /** Хеш user agent */
                 md5($request->userAgent),
                 /** IP адрес */
-                inet_pton($ip),
+                $ip,
                 /** UTM Source */
                 $utmSource ? $utmSource : null,
                 /** Target */
@@ -76,49 +77,46 @@ trait StatsTrait
                 /** Timestamp */
                 $timestamp
             ];
-            if ($ip) {
-                $ip = $this->createIP($ip); //Получаем или создаем IP
-                $userAgent = $this->createUA($md5, $userAgent); //Получаем или создаем UserAgent
-                $utmSource = $this->createUS($utmSource); //Получаем или создаем UTMSource
-                $target    = $this->createT($target);     //Получаем или создаем Target
-                $partner   = $this->createP($partner);    //Получаем или создаем Partner
 
-                if ($this->getInsertIds()) {
-                    $columns = [
-                        'view', 'click', 'item', 'category', 'userAgent', 'ip', 'utmSource', 'target',
-                        'partner', 'created_at'
+            $ip        = $this->createIP($ip);                     //Получаем или создаем IP
+            $userAgent = $this->createUserAgent($md5, $userAgent); //Получаем или создаем UserAgent
+            $utmSource = $this->createUTMSource($utmSource);       //Получаем или создаем UTMSource
+            $target    = $this->createTarget($target);             //Получаем или создаем Target
+            $partner   = $this->createPartner($partner);           //Получаем или создаем Partner
+
+            if ($this->getInsertIds()) {
+                $columns = [
+                    'view', 'click', 'item', 'category', 'userAgent', 'ip', 'utmSource', 'target',
+                    'partner', 'created_at'
+                ];
+                $data = [];
+                foreach ($this->getInsertIds() as $insertId) {
+                    $data[] = [
+                        $view, $click, $insertId, $category, $userAgent, $ip, $utmSource, $target, $created_at
                     ];
-                    $data = [];
-                    foreach ($this->getInsertIds() as $insertId) {
-                        $data[] = [
-                            $view, $click, $insertId, $category, $userAgent, $ip, $utmSource, $target, $created_at
-                        ];
-                    }
-                    $stat = Yii::$app->statsDb->createCommand()->batchInsert(Stats::tableName(), $columns, $data);
-                } else {
-                    $stat = Yii::$app->statsDb->createCommand()->insert(
-                        Stats::tableName(), compact(
-                            'view', 'click', 'item', 'category', 'userAgent', 'ip', 'utmSource',
-                            'target', 'partner', 'created_at'
-                        )
-                    );
                 }
-                if (!$stat->execute()) {
-                    throw new \Exception(
-                        'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500
-                    );
-                } else {
-                    $transaction->commit();
-                    return
-                        true;
-                }
+                $stat = Yii::$app->statsDb->createCommand()->batchInsert(Stats::tableName(), $columns, $data);
             } else {
-                throw new \Exception('IP is not valid', 500);
+                $stat = Yii::$app->statsDb->createCommand()->insert(
+                    Stats::tableName(), compact(
+                        'view', 'click', 'item', 'category', 'userAgent', 'ip', 'utmSource',
+                        'target', 'partner', 'created_at'
+                    )
+                );
+            }
+            if (!$stat->execute()) {
+                throw new \Exception(
+                    'Не удалось создать запись статистики: ' . Html::errorSummary($stat), 500
+                );
+            } else {
+                $transaction->commit();
+                return
+                    true;
             }
         } catch (\Exception $exception) {
-
-            Yii::info('stat', print_r($exception->getMessage()));
-
+            LogHelper::setError(
+                $exception
+            );
             if (!$noQueue) {
                 Yii::$app->get('queue')->push(new StatsJob(
                     array_merge(
@@ -139,7 +137,7 @@ trait StatsTrait
      * @return integer
      * @throws \Exception
      */
-    public function createUA($md5, $userAgent)
+    public function createUserAgent($md5, $userAgent)
     {
         if ($userAgentModel = StatsUserAgent::find()->byMd5($md5)->one()) {
             return $userAgentModel->id;
@@ -163,15 +161,15 @@ trait StatsTrait
      */
     public function createIP($ip)
     {
-        if ($statIP = StatsIP::find()->byIP($ip)->one()) {
-            return $statIP->id;
+        if ($ipModel = StatsIP::find()->byIP(inet_pton($ip))->one()) {
+            return $ipModel->id;
         } else {
-            if ($statIP = new StatsIP(compact('ip'))) {
-                if ($statIP->save()) {
-                    return $statIP->primaryKey;
+            if ($ipModel = new StatsIP(compact('ip'))) {
+                if ($ipModel->save()) {
+                    return $ipModel->primaryKey;
                 } else {
                     throw new \Exception(
-                        'Не удалось создать запись statIP: ' . Html::errorSummary($statIP), 500
+                        'Не удалось создать запись IP: ' . Html::errorSummary($ipModel), 500
                     );
                 }
             }
@@ -183,7 +181,7 @@ trait StatsTrait
      * @return integer
      * @throws \Exception
      */
-    public function createUS($name)
+    public function createUTMSource($name)
     {
         if (!empty($name)) {
             if ($utmSourceModel = StatsUTMSource::find()->byName($name)->one()) {
@@ -194,7 +192,8 @@ trait StatsTrait
                         return $utmSourceModel->primaryKey;
                     } else {
                         throw new \Exception(
-                            'Не удалось создать запись UTM Source: ' . Html::errorSummary($utmSourceModel), 500
+                            'Не удалось создать запись UTM Source: ' . Html::errorSummary($utmSourceModel),
+                            500
                         );
                     }
                 }
@@ -208,7 +207,7 @@ trait StatsTrait
      * @return integer
      * @throws \Exception
      */
-    public function createT($name)
+    public function createTarget($name)
     {
         if (!empty($name)) {
             if ($targetModel = StatsTarget::find()->byName($name)->one()) {
@@ -233,7 +232,7 @@ trait StatsTrait
      * @return integer
      * @throws \Exception
      */
-    public function createP($name)
+    public function createPartner($name)
     {
         if (!empty($name)) {
             if ($partnerModel = StatsPartner::find()->byName($name)->one()) {
@@ -256,15 +255,27 @@ trait StatsTrait
     /**
      * @param $ip
      * @param $request
-     * @param $us
+     * @param $utmSource
+     * @param $partner
+     * @param $target
      * @param $timestamp
      * @param string $category
      * @param string $action
      * @return bool
      */
-    public function manually($ip, $request, $timestamp, $category = 'news', $action = 'view', $us = null)
-    {
-        return $this->insertStat($ip, $request, $timestamp, $category, $action, $us);
+    public function manually(
+        $ip,
+        $request,
+        $timestamp,
+        $category = 'news',
+        $action   = 'view',
+        $utmSource = null,
+        $partner = null,
+        $target  = null
+    ) {
+        return $this->insertStat(
+            $ip, $request, $timestamp, $category, $action, $utmSource, $target, $partner
+        );
     }
 
     /**

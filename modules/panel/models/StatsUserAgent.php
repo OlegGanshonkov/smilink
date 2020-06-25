@@ -6,7 +6,7 @@ namespace app\modules\panel\models;
  * StatsUserAgent model
  *
  * @property integer $id
- * @property string $ua
+ * @property string $userAgent
  * @property string $md5
  */
 class StatsUserAgent extends StatsActiveRecord
@@ -27,7 +27,7 @@ class StatsUserAgent extends StatsActiveRecord
         return [
             [
                 [
-                    'ua', 'md5'
+                    'userAgent', 'md5'
                 ],
                 'required'
             ]

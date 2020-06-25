@@ -173,6 +173,9 @@ class StatsSearch extends Stats
                     ],
                     'date' => [
                         'asc' => ['date' => SORT_ASC], 'desc' => ['date' => SORT_DESC],
+                    ],
+                    'ctr' => [
+                        'asc' => ['ctr' => SORT_ASC], 'ctr' => ['date' => SORT_DESC],
                     ]
                 ],
             ]);
@@ -191,6 +194,7 @@ class StatsSearch extends Stats
             'uniqueClick' => new Expression('SUM(uniqueClick)'),
             'view'  => new Expression('SUM(view)'),
             'uniqueView' => new Expression('SUM(uniqueView)'),
+            'ctr' => new Expression('SUM(uniqueView)/SUM(uniqueClick)*100'),
         ]);
 
         switch ($this->scenario) {

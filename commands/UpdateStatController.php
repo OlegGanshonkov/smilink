@@ -63,8 +63,6 @@ class UpdateStatController extends Controller
      */
     public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
     {
-        // \Yii::info('move-history', 'stat');
-
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
             if ($this->actionSetUnique(false, $interval)) {
@@ -120,7 +118,6 @@ class UpdateStatController extends Controller
      */
     public function actionSetUnique($limit = 1000, $interval = '- INTERVAL 0 DAY')
     {
-        //Yii::info('set-unique', 'stat');
         /**
          * Базовый запрос категорий
          * @return $this
@@ -166,8 +163,8 @@ class UpdateStatController extends Controller
      */
     public function statUpdate($item, $category, $limit, $interval)
     {
-        if ($this->setUView($item, $category, $limit, $interval, true, false)) {
-            return $this->setUClick($item, $category, $limit, $interval, false, true);
+        if ($this->setUniqueView($item, $category, $limit, $interval, true, false)) {
+            return $this->setUniqueClick($item, $category, $limit, $interval, false, true);
         }
     }
 
@@ -181,7 +178,7 @@ class UpdateStatController extends Controller
      * @param bool $uniqueClick
      * @return bool
      */
-    public function setUClick($item, $category, $limit, $interval, $view, $click, $uniqueClick = true)
+    public function setUniqueClick($item, $category, $limit, $interval, $view, $click, $uniqueClick = true)
     {
         /**
          * Обновление уникальных просмотров
@@ -190,7 +187,7 @@ class UpdateStatController extends Controller
         foreach ($this->baseStatQuery($item, $category, $limit, $interval, $view, $click)->all() as $item) {
             if ($item->uniqueView)
                 return true;
-            if ($item->uniqueClick) {
+            if ($item->click) {
                 $item->updateAttributes(compact('uniqueClick'));
             }
         }
@@ -207,7 +204,7 @@ class UpdateStatController extends Controller
      * @param $uniqueView
      * @return bool
      */
-    public function setUView($item, $category, $limit, $interval, $view, $click, $uniqueView = true)
+    public function setUniqueView($item, $category, $limit, $interval, $view, $click, $uniqueView = true)
     {
         /**
          * Обновление уникальных кликов
@@ -216,7 +213,7 @@ class UpdateStatController extends Controller
         foreach ($this->baseStatQuery(
             $item, $category, $limit, $interval, $view, $click)->all() as $item
         ) {
-            if ($item->$uniqueView) {
+            if ($item->uniqueView) {
                 return true;
             }
             if ($item->view) {

@@ -2,6 +2,7 @@
 
 namespace app\modules\common\queue;
 
+use app\components\helpers\LogHelper;
 use app\traits\StatsTrait;
 use yii\base\BaseObject;
 use yii\queue\JobInterface;
@@ -38,7 +39,7 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     /**
      * @var string
      */
-    public $us = null, $t = null, $p = null;
+    public $utmSource = null, $target = null, $partner = null;
 
     /**
      * @var StatsTrait
@@ -51,12 +52,6 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
     public function execute($queue)
     {
         try {
-            if(ctype_print($this->ip)){
-                $this->ip = @inet_ntop($this->ip);
-                if ($this->ip === false) {
-                    $this->ip = '127.0.0.2';
-                }
-            }
             if (method_exists($this->model, 'insertStat')) {
                 if (
                     !$this->model->insertStat(
@@ -65,9 +60,9 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
                         $this->timestamp,
                         $this->category,
                         $this->action,
-                        $this->us,
-                        $this->t,
-                        $this->p,
+                        $this->utmSource,
+                        $this->target,
+                        $this->partner,
                         true
                     )
                 ) {
@@ -81,8 +76,8 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
                 );
             }
         } catch (\Exception $exception) {
-            Yii::error(
-                $exception->getMessage(), __METHOD__
+            LogHelper::setError(
+                $exception
             );
             throw new
                 \RuntimeException($exception->getMessage(), $exception->getCode());

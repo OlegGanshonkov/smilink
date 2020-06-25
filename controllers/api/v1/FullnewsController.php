@@ -79,7 +79,8 @@ class FullnewsController extends BaseApiController
             Stats::ITEM_CATEGORY_FULL_NEWS,
             Stats::ACTION_VIEW,
             $utm_source,
-            $target
+            $target,
+            $target //for partner
         );
 
         return $model;
@@ -104,7 +105,8 @@ class FullnewsController extends BaseApiController
             Stats::ITEM_CATEGORY_FULL_NEWS,
             Stats::ACTION_CLICK,
             $utm_source,
-            $target
+            $target,
+            $target //for partner
         );
     }
 

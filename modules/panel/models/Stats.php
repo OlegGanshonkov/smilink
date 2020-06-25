@@ -18,6 +18,7 @@ use yii\helpers\ArrayHelper;
  * @property integer $click Клик
  * @property integer $uniqueClick Уникальные клик
  * @property float $ctr
+ * @property float $date
  * @property integer $utmSource UTM Source (Источник)
  * @property integer $target Target (Метка/Цель)
  * @property integer $partner Partner (Партнер)
@@ -28,7 +29,7 @@ use yii\helpers\ArrayHelper;
  * @property StatsIP $ipItem
  * @property StatsUTMSource $utmSourceItem
  * @property StatsTarget $targetItem
- * @property StatsPartner $pItem
+ * @property StatsPartner $partnerItem
  */
 class Stats extends StatsActiveRecord
 {
@@ -52,14 +53,15 @@ class Stats extends StatsActiveRecord
 
     /**
      * @var integer
+     * See StatsSearch
      */
-    public $updated_at;
+    public $date;
 
     /**
      * @var integer
      * See StatsSearch
      */
-    public $date;
+    public $ctr;
 
     /**
      * @var string объединение меток по партнёрам
@@ -84,6 +86,7 @@ class Stats extends StatsActiveRecord
             [
                 'timestamp' => [
                     'class' => TimestampBehavior::class,
+                    'updatedAtAttribute' => false,
                 ]
             ]
         );
@@ -139,6 +142,9 @@ class Stats extends StatsActiveRecord
             [
                 ['ctr', 'utmSource', 'target', 'partner'],
                 'safe'
+            ],
+            [
+                'created_at', 'safe', 'on' => self::SCENARIO_HISTORY
             ]
         ];
     }
@@ -158,7 +164,8 @@ class Stats extends StatsActiveRecord
             'utmSource'  => 'UTM источник',
             'target'  => 'Метка',
             'partner'   => 'Партнёр',
-            'date'   => 'Дата'
+            'date'   => 'Дата',
+            'ctr'   => 'CTR'
         ];
     }
 

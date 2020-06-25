@@ -243,6 +243,26 @@ JS
                                     ),
                                 ],
                                 [
+                                    'attribute' => 'ctr', 'format' => 'raw',
+                                    'value' => function ($model) {
+                                        /** @var \app\modules\panel\models\Stats $model */
+                                        return Html::tag('span',
+                                            number_format($model->ctr , 2, ',', ' ') . ' %', [
+                                                'class' => 'label label-default'
+                                            ]
+                                        );
+                                    },
+                                    'options' => [
+                                        'style' => 'width: 4%'
+                                    ],
+                                    'footer' => Html::tag(
+                                        'span', '', [
+                                            'class' => 'label label-success stat-search',
+                                            'data-attr' => 'ctr'
+                                        ]
+                                    ),
+                                ],
+                                [
                                     'attribute' => 'date', 'format' => 'raw',
                                     'value' => function ($model) {
                                         /** @var \app\modules\panel\models\Stats $model */

@@ -11,6 +11,11 @@ namespace app\modules\panel\models;
 class StatsIP extends StatsActiveRecord
 {
     /**
+     * @var string
+     */
+    protected $ip;
+
+    /**
      * @inheritdoc
      */
     public static function tableName()
@@ -25,11 +30,20 @@ class StatsIP extends StatsActiveRecord
     {
         return [
             [
-                [
-                    'ip'
-                ],
+                'ip',
                 'required'
-            ]
+            ],
+            [
+                'ip',
+                'ip'
+            ],
+            [
+                'ip',
+                'filter',
+                'filter' => function ($value) {
+                    return inet_pton($value);
+                },
+            ],
         ];
     }
 
@@ -51,6 +65,14 @@ class StatsIP extends StatsActiveRecord
     public static function find()
     {
         return new StatsIPQuery(get_called_class());
+    }
+
+    /**
+     * @return string
+     */
+    public function getIp()
+    {
+        return inet_pton($this->ip);
     }
 
     /**
