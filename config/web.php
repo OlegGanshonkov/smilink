@@ -60,7 +60,7 @@ $config = [
             'class' => 'yii\redis\Connection',
             'hostname' => 'localhost',
             'port' => 6379,
-            'database' => 0,
+            'database' => REDIS_DB,
         ],
         'queue' => [
             'class' => \yii\queue\redis\Queue::class, //https://github.com/yiisoft/yii2-queue/blob/master/docs/guide/driver-redis.md
