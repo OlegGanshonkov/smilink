@@ -79,6 +79,9 @@ class UpdateStatController extends Controller
                             $stats->setScenario(
                                 Stats::SCENARIO_HISTORY
                             );
+                            $stats->detachBehavior(
+                                'timestamp'
+                            );
                             if (!$stats->save()) {
                                 throw new \Exception(
                                     'Stats history has not saved!' . Html::errorSummary($stats), 500
