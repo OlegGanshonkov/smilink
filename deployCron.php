@@ -19,13 +19,10 @@ if (count($branches) > 0) {
     }
 }
 
-echo $command;
-die;
 
 if (!empty($command)) {
-    //$command = 'sudo -u root ' . __DIR__ . '/deploy';
-    //shell_exec($command);
-    //@file_put_contents($file, '');
+    shell_exec($command);
+    @file_put_contents($file, '');
 }
 
 
