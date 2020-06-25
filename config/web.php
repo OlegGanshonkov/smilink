@@ -65,12 +65,12 @@ $config = [
         'queue' => [
             'class' => \yii\queue\redis\Queue::class, //https://github.com/yiisoft/yii2-queue/blob/master/docs/guide/driver-redis.md
             'redis' => 'redis',
-            'channel' => 'queue'
+            'channel' => 'queue'.QUEUE
         ],
         'newsQueue' => [
             'class' => \yii\queue\redis\Queue::class,
             'redis' => 'redis',
-            'channel' => 'news-queue'
+            'channel' => 'news-queue'.QUEUE
         ],
         /*
         'queue' => [
