@@ -283,7 +283,7 @@ class Stats extends StatsActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getPItem()
+    public function getPartnerItem()
     {
         return $this->hasOne(
             StatsPartner::class, ['id' => 'partner']
