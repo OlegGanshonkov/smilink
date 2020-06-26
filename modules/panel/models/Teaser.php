@@ -3,6 +3,7 @@
 namespace app\modules\panel\models;
 
 use app\modules\common\queue\CompanyRelationJob;
+use app\traits\StatsTrait;
 use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\caching\TagDependency;
@@ -24,6 +25,8 @@ use yii\caching\TagDependency;
  */
 class Teaser extends \yii\db\ActiveRecord
 {
+    use StatsTrait;
+
     const STATUS_OFF = 1;
     const STATUS_ON = 2;
     const STATUS_TEST = 3;

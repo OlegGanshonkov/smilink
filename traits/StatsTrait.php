@@ -92,7 +92,7 @@ trait StatsTrait
                 $data = [];
                 foreach ($this->getInsertIds() as $insertId) {
                     $data[] = [
-                        $view, $click, $insertId, $category, $userAgent, $ip, $utmSource, $target, $created_at
+                        $view, $click, $insertId, $category, $userAgent, $ip, $utmSource, $target, $partner, $created_at
                     ];
                 }
                 $stat = Yii::$app->statsDb->createCommand()->batchInsert(Stats::tableName(), $columns, $data);

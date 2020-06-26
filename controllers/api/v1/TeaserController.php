@@ -9,6 +9,8 @@ use app\modules\panel\models\TeaserSearch;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
+use app\modules\panel\models\Stats;
+use yii\web\NotFoundHttpException;
 
 /**
  * Class TeaserController
@@ -44,6 +46,7 @@ class TeaserController extends BaseApiController
     {
         return [
             'index' => ['get'],
+            'stat' => ['post'],
         ];
     }
 
@@ -58,13 +61,54 @@ class TeaserController extends BaseApiController
         $searchModel = new $modelClass();
         $result = [];
         $exclude = [];
+        $insertIds = [];
+        $excludeBlock = \Yii::$app->request->get('excludeBlock');
+        $excludeBlock = $excludeBlock ? explode(',', $excludeBlock) : null;
+
         foreach (Teaser::BLOCK_TYPES as $key => $blockType){
+            if ($excludeBlock && in_array($key, $excludeBlock)){
+                continue;
+            }
             $searchModel->blockType = $key;
             $searchModel->exclude = $exclude;
             $result[$key] = $searchModel->searchFront();
+            $insertIds = array_merge($insertIds, ArrayHelper::getColumn($result[$key], 'id'));
             $exclude = array_merge($exclude, ArrayHelper::getColumn($result[$key], 'id'));
         }
+
+        $utm_source = \Yii::$app->request->get('utm_source');
+
+        $searchModel->setInsertIds($insertIds);
+        $searchModel->insertStat(
+            $_SERVER['REMOTE_ADDR'],
+            \Yii::$app->request,
+            (new \DateTime())->getTimestamp(),
+            Stats::ITEM_CATEGORY_TEASER,
+            Stats::ACTION_VIEW,
+            $utm_source
+        );
+
         return $result;
     }
 
+    public function actionStat()
+    {
+        $post = json_decode(file_get_contents('php://input'), true);
+        $id = ArrayHelper::getValue($post, 'id');
+        $utm_source = ArrayHelper::getValue($post, 'params.utm_source');
+
+        $model = $this->modelClass::findOne($id);
+        if ($model === null) {
+            throw new NotFoundHttpException();
+        }
+
+        return $model->insertStat(
+            $_SERVER['REMOTE_ADDR'],
+            \Yii::$app->request,
+            (new \DateTime())->getTimestamp(),
+            Stats::ITEM_CATEGORY_TEASER,
+            Stats::ACTION_CLICK,
+            $utm_source
+        );
+    }
 }

@@ -5,6 +5,7 @@ namespace app\commands;
 use app\modules\panel\models\News;
 use app\modules\panel\models\Stats;
 use app\modules\panel\models\StatsSearch;
+use app\modules\panel\models\Teaser;
 use yii\console\Controller;
 use yii\helpers\Html;
 use yii\helpers\Console;
@@ -148,6 +149,12 @@ class UpdateStatController extends Controller
                     case Stats::ITEM_CATEGORY_FULL_NEWS:
                         foreach (News::find()->all() as $news) {
                             $this->statUpdate($news->id, $category->category, $limit, $interval);
+                        }
+                        break;
+                    case Stats::ITEM_CATEGORY_TEASER:
+                        foreach (Teaser::find()->all() as $teaser) {
+                            /** @var $teaser Teaser */
+                            $this->statUpdate($teaser->id, $category->category, $limit, $interval);
                         }
                         break;
                 }

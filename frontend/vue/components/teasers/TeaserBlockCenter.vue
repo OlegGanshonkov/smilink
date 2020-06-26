@@ -3,7 +3,7 @@
         <h2>ЧИТАЮТ СЕЙЧАС</h2>
         <div id="teaserBlockCenter" class="row">
             <div class="teaser col-md-4" v-for="(item, index) in teasers">
-                <a :href="item.url" target="_blank">
+                <a @click="showTeaser(item.id)" :href="item.url" target="_blank">
                     <div class="image"><img :src="item.image"/></div>
                     <p>{{ item.name }}</p>
                 </a>
@@ -27,7 +27,18 @@
             return {
             }
         },
-        methods: {},
+        methods: {
+            showTeaser(teaserId) {
+                let vm = this;
+
+                axios.post('/api/v1/' + 'teaser/stat', {
+                    id: teaserId,
+                    params: vm.$route.query
+                });
+
+                return true;
+            },
+        },
         mounted() {
         }
     }
