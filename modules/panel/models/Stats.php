@@ -263,7 +263,7 @@ class Stats extends StatsActiveRecord
     /**
      * @return \yii\db\ActiveQuery
      */
-    public function getUTMSourceItem()
+    public function getUtmSourceItem()
     {
         return $this->hasOne(
             StatsUTMSource::class, ['id' => 'utmSource']
