@@ -57,7 +57,7 @@ $action = $customAction ? $customAction . '/' . Yii::$app->request->get('id') : 
     <?php endif; ?>
 
     <?= ParamsHelper::getParam('seo_google_analytic') ?>
-
+    <?= ABTEST ? 'a654: '.@ABTEST : ''; ?>
 <?php endif; ?>
 <?php $this->endBody() ?>
 </body>

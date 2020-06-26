@@ -1,11 +1,28 @@
 <?php
-$file = __DIR__ . '/web/deploy.txt';
+$file = '/var/www/smilist.ru/web/deploy.txt';
 
 $branch = @file_get_contents($file);
 
-if ($branch === 'master') {
-    $command = 'sudo -u root ' . __DIR__ . '/deploy';
+$branches = $branch ? explode(';', $branch) : [];
+
+$command = '';
+if (count($branches) > 0) {
+    foreach ($branches as $item) {
+        if (!empty($item)) {
+            $and = ($command == '') ? '' : ' && ';
+            if ($item == 'master'){
+                $command .= $and . ' ' . 'sudo -u root /var/www/smilist.ru/deploy';
+            } else {
+                $command .= $and . ' ' . 'sudo -u root /var/www/' . $item . '.smilist.ru/deploy';
+            }
+        }
+    }
+}
+
+
+if (!empty($command)) {
     shell_exec($command);
     @file_put_contents($file, '');
 }
+
 
