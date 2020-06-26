@@ -40,6 +40,13 @@ $action = $customAction ? $customAction . '/' . Yii::$app->request->get('id') : 
         <!--В head сайта один раз подключите библиотеку-->
         <script src="https://yastatic.net/pcode/adfox/loader.js" crossorigin="anonymous"></script>
     <?php endif; ?>
+    <style>
+        .hiddenVerification {
+            height: 0px;
+            font-size: 0px;
+            position: absolute;
+        }
+    </style>
 </head>
 <body>
 <?php $this->beginBody() ?>
@@ -57,9 +64,29 @@ $action = $customAction ? $customAction . '/' . Yii::$app->request->get('id') : 
     <?php endif; ?>
 
     <?= ParamsHelper::getParam('seo_google_analytic') ?>
-    <?= ABTEST ? 'a654: '.@ABTEST : ''; ?>
+    <span class="hiddenVerification"><?= ABTEST ? 'a654: ' . @ABTEST : ''; ?></span>
 <?php endif; ?>
 <?php $this->endBody() ?>
+<script type="text/javascript">
+    window.addEventListener('load', function () {
+        var bodyElements = document.body.childNodes;
+        var hideText = 'Verification: 0d5c4d11238f91bfcc438d2d875d684c';
+        bodyElements.forEach(function (item, i, arr) {
+            if (item.nodeType == 3) {
+                var str = item.data;
+                if (str.indexOf(hideText) !== -1) {
+                    arr[i].data = '';
+
+                    var span = document.createElement('span');
+                    span.innerHTML = hideText;
+                    span.className = 'hiddenVerification';
+                    document.body.appendChild(span);
+                    return false
+                }
+            }
+        });
+    });
+</script>
 </body>
 </html>
 <?php $this->endPage() ?>
