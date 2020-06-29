@@ -51,8 +51,14 @@ class StatsController extends BaseController
         $dataProvider->setPagination(false);
 
         foreach ($dataProvider->models as $item) {
-            $total += $item[$attr];
+                $total += $item[$attr] . ' %';
         }
-        return $total ? $total : 0;
+        if ($attr == 'ctr') {
+            return implode('', [
+                number_format($total ? $total : 0, 2), ' %'
+            ]);
+        } else {
+            return number_format($total ? $total : 0, 0);
+        }
     }
 }
