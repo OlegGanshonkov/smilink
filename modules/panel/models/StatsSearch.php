@@ -13,6 +13,11 @@ use yii\helpers\ArrayHelper;
 class StatsSearch extends Stats
 {
     /**
+     * set default scenarios
+     */
+    const SCENARIO_DEFAULT = 'search_date';
+
+    /**
      * search scenarios
      */
     const SCENARIO_SEARCH_SOURCE   = 'search_source';
@@ -77,8 +82,8 @@ class StatsSearch extends Stats
             ],
             [
                 [
-                    'category', 
-                    'dateBegin', 
+                    'category',
+                    'dateBegin',
                     'dateAfter',
                     'utmSource',
                     'target',
@@ -88,7 +93,7 @@ class StatsSearch extends Stats
                     'click',
                     'view',
                     'uniqueView'
-                ], 
+                ],
                 'safe'
             ],
         ];
@@ -298,13 +303,5 @@ class StatsSearch extends Stats
         } else {
             return $group;
         }
-    }
-
-    /**
-     * @return string
-     */
-    public function getScenario()
-    {
-        return self::SCENARIO_SEARCH_DATE;
     }
 }
