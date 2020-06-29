@@ -299,4 +299,12 @@ class StatsSearch extends Stats
             return $group;
         }
     }
+
+    /**
+     * @return string
+     */
+    public function getScenario()
+    {
+        return self::SCENARIO_SEARCH_DATE;
+    }
 }
