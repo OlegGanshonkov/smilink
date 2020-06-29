@@ -194,7 +194,7 @@ class StatsSearch extends Stats
             'uniqueClick' => new Expression('SUM(uniqueClick)'),
             'view'  => new Expression('SUM(view)'),
             'uniqueView' => new Expression('SUM(uniqueView)'),
-            'ctr' => new Expression('SUM(uniqueView)/SUM(uniqueClick)*100'),
+            'ctr' => new Expression('SUM(uniqueClick)/SUM(uniqueView)*100'),
         ]);
 
         switch ($this->scenario) {

@@ -181,6 +181,7 @@ JS
                                             'data-attr' => 'view'
                                         ]
                                     ),
+                                    'filter'=> false,
                                 ],
                                 [
                                     'attribute' => 'uniqueView', 'format' => 'raw',
@@ -201,6 +202,7 @@ JS
                                             'data-attr' => 'uniqueView'
                                         ]
                                     ),
+                                    'filter'=> false,
                                 ],
                                 [
                                     'attribute' => 'click', 'format' => 'raw',
@@ -221,6 +223,7 @@ JS
                                             'data-attr' => 'click'
                                         ]
                                     ),
+                                    'filter'=> false,
                                 ],
                                 [
                                     'attribute' => 'uniqueClick', 'format' => 'raw',
@@ -241,6 +244,7 @@ JS
                                             'data-attr' => 'uniqueClick'
                                         ]
                                     ),
+                                    'filter'=> false,
                                 ],
                                 [
                                     'attribute' => 'ctr', 'format' => 'raw',
