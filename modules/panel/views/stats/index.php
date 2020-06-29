@@ -71,7 +71,7 @@ JS
                                     ),
                                     'visible' =>
                                         $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_ITEMS ||
-                                        $searchModel->scenario == StatsSearch::SCENARIO_DEFAULT
+                                        $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_DATE
                                             ? true : false
                                 ],
                                 [
@@ -107,7 +107,7 @@ JS
                                     ],
                                     'visible' =>
                                         $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_SOURCE ||
-                                        $searchModel->scenario == StatsSearch::SCENARIO_DEFAULT
+                                        $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_DATE
                                             ? true : false
                                 ],
                                 [
@@ -125,7 +125,7 @@ JS
                                     ],
                                     'visible' =>
                                         $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_TARGETS ||
-                                        $searchModel->scenario == StatsSearch::SCENARIO_DEFAULT
+                                        $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_DATE
                                             ? true : false
                                 ],
                                 [
@@ -143,7 +143,7 @@ JS
                                     ],
                                     'visible' =>
                                         $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_PARTNER ||
-                                        $searchModel->scenario == StatsSearch::SCENARIO_DEFAULT
+                                        $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_DATE
                                             ? true : false
                                 ],
                                 [
@@ -160,7 +160,7 @@ JS
                                         'style' => 'width: 4%'
                                     ],
                                     'visible' =>
-                                        $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_DATE ? true : false,
+                                        $searchModel->scenario != StatsSearch::SCENARIO_SEARCH_DATE ? true : false,
                                 ],
                                 [
                                     'attribute' => 'view', 'format' => 'raw',
@@ -276,7 +276,7 @@ JS
                                         'style' => 'width: 4%'
                                     ],
                                     'visible' =>
-                                        $searchModel->scenario != StatsSearch::SCENARIO_SEARCH_DATE ? true : false,
+                                        $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_DATE ? true : false,
                                 ]
                             ],
                             'tableOptions' => [

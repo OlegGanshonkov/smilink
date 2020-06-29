@@ -13,11 +13,6 @@ use yii\helpers\ArrayHelper;
 class StatsSearch extends Stats
 {
     /**
-     * set default scenarios
-     */
-    const SCENARIO_DEFAULT = 'search_date';
-
-    /**
      * search scenarios
      */
     const SCENARIO_SEARCH_SOURCE   = 'search_source';
@@ -233,6 +228,11 @@ class StatsSearch extends Stats
                     'date'
                 );
                 break;
+            case self::SCENARIO_DEFAULT:
+                $query->groupBy(
+                    'date'
+                );
+                break;
             default:
                 $query->groupBy(
                     'item, utmSource, partner, target, date'
@@ -290,13 +290,13 @@ class StatsSearch extends Stats
     public static function getSearchGroup($name = false)
     {
         $group = [
-            self::SCENARIO_DEFAULT         => 'Выберите группу',
+            self::SCENARIO_DEFAULT         => 'По дате',
             self::SCENARIO_SEARCH_ITEMS    => 'По записям',
             self::SCENARIO_SEARCH_PARTNER  => 'По партнерам',
             self::SCENARIO_SEARCH_CATEGORY => 'По категориям',
             self::SCENARIO_SEARCH_SOURCE   => 'По источнику',
             self::SCENARIO_SEARCH_TARGETS  => 'По меткам',
-            self::SCENARIO_SEARCH_DATE     => 'По дате',
+//            self::SCENARIO_SEARCH_DATE     => 'По дате',
         ];
         if ($name) {
             return $group[$name];
