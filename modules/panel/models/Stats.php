@@ -25,9 +25,6 @@ use yii\helpers\ArrayHelper;
  * @property integer $created_at
  *
  * @property Model $recordItem
- * @property News $newsItem
- * @property News $fullNewsItem
- * @property Teaser $teaserItem
  * @property StatsUserAgent $userAgentItem
  * @property StatsIP $ipItem
  * @property StatsUTMSource $utmSourceItem
@@ -234,7 +231,7 @@ class Stats extends StatsActiveRecord
     }
 
     /**
-     * @return $this
+     * @return \yii\db\ActiveQuery
      */
     public function getRecordItem()
     {
@@ -267,7 +264,7 @@ class Stats extends StatsActiveRecord
     public function getUserAgentItem()
     {
         return $this->hasOne(
-            StatsUserAgent::class, ['id' => 'ua']
+            StatsUserAgent::class, ['id' => 'userAgent']
         );
     }
 
