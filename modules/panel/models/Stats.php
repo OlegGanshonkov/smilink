@@ -25,6 +25,9 @@ use yii\helpers\ArrayHelper;
  * @property integer $created_at
  *
  * @property Model $recordItem
+ * @property News $newsItem
+ * @property News $fullNewsItem
+ * @property Teaser $teaserItem
  * @property StatsUserAgent $userAgentItem
  * @property StatsIP $ipItem
  * @property StatsUTMSource $utmSourceItem
@@ -231,13 +234,21 @@ class Stats extends StatsActiveRecord
     }
 
     /**
-     * @return \yii\db\ActiveQuery
+     * @return $this
      */
     public function getRecordItem()
     {
-        return $this->hasOne(
-            News::class, ['id' => 'item']
-        );
+        if ($this->category == self::ITEM_CATEGORY_NEWS ||
+            $this->category == self::ITEM_CATEGORY_FULL_NEWS
+        ) {
+            return $this->hasOne(
+                News::class, ['id' => 'item']
+            );
+        } else if ($this->category == self::ITEM_CATEGORY_TEASER) {
+            return $this->hasOne(
+                Teaser::class, ['id' => 'item']
+            );
+        }
     }
 
     /**
