@@ -89,7 +89,7 @@ JS
                                     ],
                                     'visible' =>
                                         $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_CATEGORY ||
-                                        $searchModel->scenario == StatsSearch::SCENARIO_DEFAULT
+                                        $searchModel->category
                                             ? true : false
                                 ],
                                 [

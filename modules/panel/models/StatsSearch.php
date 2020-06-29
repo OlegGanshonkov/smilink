@@ -230,7 +230,7 @@ class StatsSearch extends Stats
                 break;
             default:
                 $query->groupBy(
-                    'item, utmSource, partner, target, category, date'
+                    'item, utmSource, partner, target, date'
                 );
                 break;
         }
