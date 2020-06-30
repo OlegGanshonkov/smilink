@@ -2,6 +2,7 @@
 
 namespace app\controllers\api\v1;
 
+use app\components\helpers\ParamsHelper;
 use app\controllers\api\BaseApiController;
 use app\modules\panel\models\News;
 use app\modules\panel\models\Teaser;
@@ -51,10 +52,10 @@ class TeaserController extends BaseApiController
     }
 
     /**
+     * @param bool $hideExternalTeaser
      * @return array
-     * @throws \Exception
      */
-    protected function searchTeasers()
+    protected function searchTeasers($hideExternalTeaser = false)
     {
         $modelClass = $this->modelClass;
         /** @var TeaserSearch $searchModel */
@@ -64,6 +65,7 @@ class TeaserController extends BaseApiController
         $insertIds = [];
         $excludeBlock = \Yii::$app->request->get('excludeBlock');
         $excludeBlock = $excludeBlock ? explode(',', $excludeBlock) : null;
+        $utm_source = \Yii::$app->request->get('utm_source');
 
         // Тестовый тизер в первой позиции
         $testTeaser = $searchModel->searchFrontTest();
@@ -77,15 +79,29 @@ class TeaserController extends BaseApiController
             if ($excludeBlock && in_array($key, $excludeBlock)) {
                 continue;
             }
+
             $searchModel->blockType = $key;
             $searchModel->exclude = $exclude;
-            $result[$key] = isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
-                $searchModel->searchFront();
+
+            if ($params = json_decode(ParamsHelper::getParam('teaser_match_to_source'))) {
+                if ($utm_source && isset($params->$utm_source)) {
+                    $result[$key] = $result[$key] = isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront($params->$utm_source)) :
+                        $searchModel->searchFront($params->$utm_source);
+                    $hideExternalTeaser = true;
+                } else {
+                    $result[$key] = isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
+                        $searchModel->searchFront();
+                }
+            } else {
+                $result[$key] = isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
+                    $searchModel->searchFront();
+            }
+
             $insertIds = array_merge($insertIds, ArrayHelper::getColumn($result[$key], 'id'));
             $exclude = array_merge($exclude, ArrayHelper::getColumn($result[$key], 'id'));
         }
 
-        $utm_source = \Yii::$app->request->get('utm_source');
+        $result['hideExternalTeaser'] = $hideExternalTeaser;
 
         $searchModel->setInsertIds($insertIds);
         $searchModel->insertStat(

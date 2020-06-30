@@ -91,12 +91,16 @@ class TeaserSearch extends Teaser
     }
 
     /**
-     *
-     * @return array
+     * @param bool $company
+     * @return mixed
      */
-    public function searchFront()
+    public function searchFront($company = false)
     {
         $query = Teaser::find();
+
+        if ($company) {
+            $query->andWhere(['in', 'company', $company]);
+        }
 
         switch ($this->blockType) {
             case Teaser::BLOCK_TYPE_LEFT:

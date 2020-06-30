@@ -6,7 +6,7 @@
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum number_block">
-                        <div class="smn_spy" data-name="smi2_id_unit_95618">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95618">
                             <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
                     </div>
@@ -15,7 +15,7 @@
                         <!-- <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left> -->
 
                         <div class="colum_cont">
-                            <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
+                            <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
                                 <!-- Composite Start -->
                                 <div id="M584751ScriptRootC906903"></div>
                                 <!-- Composite End -->
@@ -37,13 +37,13 @@
 
                     <div class="cont_colum">
                         <div style="margin-bottom: 15px;">
-                            <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-12">
+                            <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-12">
                                 <!-- Yandex.RTB R-A-584591-12 -->
                                 <div id="yandex_rtb_R-A-584591-12"></div>
                             </div>
                         </div>
 
-                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC919625">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC919625">
                             <!-- Composite Start -->
                             <div id="M584751ScriptRootC919625"></div>
                             <!-- Composite End -->
@@ -57,13 +57,13 @@
                 <div class="colum colum_right">
 
                     <div class="cont_colum">
-                        <div class="smn_spy" data-name="mirtesen_id_unit_95621">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="mirtesen_id_unit_95621">
                             <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
                         </div>
                     </div>
 
                     <div class="cont_colum">
-                        <div class="smn_spy" data-name="smi2_id_unit_95619">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95619">
                             <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
                     </div>
@@ -78,7 +78,7 @@
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum number_block">
-                        <div class="smn_spy" data-name="smi2_id_unit_95618">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95618">
                             <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
                     </div>
@@ -90,7 +90,7 @@
                             <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                         </div>
 
-                        <div class="colum_cont">
+                        <div v-if="!teasers.hideExternalTeaser" class="colum_cont">
                             <div class="smn_spy" data-name="smi2_id_unit_95805">
                                 <div id="unit_95805"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                             </div>
@@ -102,7 +102,8 @@
                             </div>
                         </div>
 
-                        <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-7">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy"
+                             data-name="yandexRtb_id_yandex_rtb_R-A-584591-7">
                             <!-- Yandex.RTB R-A-584591-7 -->
                             <div id="yandex_rtb_R-A-584591-7"></div>
                         </div>
@@ -120,18 +121,18 @@
                     </div>
 
                     <div class="cont_colum">
-                        <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-2">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-2">
                             <div style="margin-bottom: 15px;">
                                 <!-- Yandex.RTB R-A-584591-2 -->
                                 <div id="yandex_rtb_R-A-584591-2"></div>
                             </div>
                         </div>
 
-                        <div class="smn_spy" data-name="smi2_id_unit_95806">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95806">
                             <div id="unit_95806"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
                         </div>
 
-                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906906">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906906">
                             <!-- Composite Start -->
                             <!-- <div id="M584751ScriptRootC906906"></div> -->
                             <!-- Composite End -->
@@ -141,7 +142,7 @@
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
 
-                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906911">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906911">
                             <!-- Composite Start -->
                             <div id="M584751ScriptRootC906911"></div>
                             <!-- Composite End -->
@@ -152,33 +153,33 @@
                 <div class="colum colum_right">
 
                     <div class="cont_colum">
-                        <div class="smn_spy" data-name="mirtesen_id_unit_95621">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="mirtesen_id_unit_95621">
                             <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
                         </div>
                     </div>
 
                     <div class="cont_colum">
-                        <div class="smn_spy" data-name="smi2_id_unit_95619">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95619">
                             <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
                     </div>
 
-                    <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-6">
+                    <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-6">
                         <!-- Yandex.RTB R-A-584591-6 -->
                         <div id="yandex_rtb_R-A-584591-6"></div>
                     </div>
                 </div>
                 <div class="full_center">
-                    <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-5">
+                    <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-5">
                         <!-- Yandex.RTB R-A-584591-5 -->
                         <div id="yandex_rtb_R-A-584591-5"></div>
                     </div>
 
-                    <div class="smn_spy" data-name="smi2_id_unit_95807">
+                    <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95807">
                         <div id="unit_95807"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
                     </div>
 
-                    <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906908">
+                    <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906908">
                         <!-- Composite Start -->
                         <!-- <div id="M584751ScriptRootC906908"></div> -->
                         <!-- Composite End -->

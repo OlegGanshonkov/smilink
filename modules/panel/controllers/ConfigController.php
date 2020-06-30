@@ -68,6 +68,16 @@ class ConfigController extends BaseController
     }
 
     /**
+     * Performs batch update of application configuration records.
+     */
+    public function actionTeaser()
+    {
+        return $this->render('teaser', [
+            'models' => $this->models,
+        ]);
+    }
+
+    /**
      * Restores default values for the application configuration.
      */
     public function actionDefault()

@@ -159,7 +159,7 @@ JS
                                     'style' => 'width: 4%'
                                 ],
                                 'visible' =>
-                                    $searchModel->scenario != StatsSearch::SCENARIO_SEARCH_DATE ? true : false,
+                                    $searchModel->scenario == StatsSearch::SCENARIO_DEFAULT ? true : false,
                             ],
                             [
                                 'attribute' => 'view', 'format' => 'raw',
@@ -279,7 +279,8 @@ JS
                                     'style' => 'width: 4%'
                                 ],
                                 'visible' =>
-                                    $searchModel->scenario == StatsSearch::SCENARIO_SEARCH_DATE ? true : false,
+                                    $searchModel->scenario != StatsSearch::SCENARIO_DEFAULT
+                                        ? true : false,
                             ]
                         ],
                         'tableOptions' => [

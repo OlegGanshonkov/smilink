@@ -151,6 +151,14 @@ return [
                 ['integer'],
             ],
             'value' => '0',
+        ],
+        'teaser_match_to_source' => [
+            'label' => 'Вывод тизеров по совпадению источника. {Источник: ID кат.тизера}',
+            'description' => '(строка JSON)',
+            'rules' => [
+                ['string'],
+            ],
+            'value' => '{"smi2": "1"}',
         ]
     ],
 ];

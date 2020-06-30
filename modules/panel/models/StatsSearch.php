@@ -290,7 +290,7 @@ class StatsSearch extends Stats
     public static function getSearchGroup($name = false)
     {
         $group = [
-            self::SCENARIO_DEFAULT         => 'По дате',
+            self::SCENARIO_DEFAULT         => 'По дате (по умолчанию)',
             self::SCENARIO_SEARCH_ITEMS    => 'По записям',
             self::SCENARIO_SEARCH_PARTNER  => 'По партнерам',
             self::SCENARIO_SEARCH_CATEGORY => 'По категориям',
