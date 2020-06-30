@@ -114,6 +114,10 @@ JS
                                     [
                                         'label' => 'Статистика',
                                         'url' => ['config/stat'],
+                                    ],
+                                    [
+                                        'label' => 'Тизеры',
+                                        'url' => ['config/teaser'],
                                     ]
                                 ],
                             ]
