@@ -5,9 +5,6 @@ namespace app\modules\panel\models;
 use yii\base\Model;
 use yii\caching\TagDependency;
 use yii\data\ActiveDataProvider;
-use yii\db\ActiveRecord;
-use yii\db\Expression;
-use yii\helpers\ArrayHelper;
 use Yii;
 
 /**
@@ -98,15 +95,20 @@ class TeaserSearch extends Teaser
     {
         $query = Teaser::find();
 
-        if ($company) {
-            $query->andWhere(['in', 'company', $company]);
-        }
-
         switch ($this->blockType) {
             case Teaser::BLOCK_TYPE_LEFT:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                $query->limit($this->hasTest ? 3 : 4);
+                if ($company) {
+                    $query->limit(11);
+                } else {
+                    $query->limit(4);
+                }
+                break;
+            case self::BLOCK_TYPE_RIGHT:
+                $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->where(['not in', 'teaser.id', $this->exclude]);
+                $query->limit(12);
                 break;
             case Teaser::BLOCK_TYPE_CENTER:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
@@ -118,6 +120,10 @@ class TeaserSearch extends Teaser
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 $query->limit(5);
                 break;
+        }
+
+        if ($company) {
+            $query->andWhere(['in', 'company', $company]);
         }
 
         $cache = Yii::$app->cache;
