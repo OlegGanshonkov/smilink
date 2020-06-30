@@ -6,10 +6,13 @@ use app\modules\panel\models\News;
 use app\modules\panel\models\Stats;
 use app\modules\panel\models\StatsSearch;
 use app\modules\panel\models\Teaser;
+use yii\caching\TagDependency;
 use yii\console\Controller;
+use yii\db\Expression;
 use yii\helpers\Html;
 use yii\helpers\Console;
 use yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * Class UpdateStatController
@@ -53,6 +56,10 @@ class UpdateStatController extends Controller
         for ($i = 1; $i <= $countsProcess; $i++) {
             system("php {$this->basePath}/yii update-stat/set-unique > /dev/null &");
         }
+
+        $countsProcess++;
+        system("php {$this->basePath}/yii update-stat/set-item-stat > /dev/null &");
+
         Console::stdout("Запущен(о) $countsProcess процесс(a/ов)" . PHP_EOL);
     }
 
@@ -91,11 +98,11 @@ class UpdateStatController extends Controller
                                 Stats::deleteAll([
                                     'AND',
                                     "DATE_FORMAT(FROM_UNIXTIME(`created_at`), '%Y-%m-%d') = CURDATE() $interval",
-                                    ['history'  => false],
+                                    ['history' => false],
                                     ['category' => $item['category']],
                                     ['item' => $item['item']],
-                                    ['utmSource'   => $item['utmSource']],
-                                    ['target'    => $item['target']],
+                                    ['utmSource' => $item['utmSource']],
+                                    ['target' => $item['target']],
                                 ]);
                             }
                         }
@@ -243,7 +250,8 @@ class UpdateStatController extends Controller
      * @param bool $click
      * @return $this
      */
-    public function baseStatQuery($item, $category, $limit, $interval, $view = false, $click = false) {
+    public function baseStatQuery($item, $category, $limit, $interval, $view = false, $click = false)
+    {
         $stat =
             Stats::find()
                 ->where([
@@ -255,7 +263,7 @@ class UpdateStatController extends Controller
                 )->andWhere(
                     compact('category')
                 )->groupBy(
-            'utmSource, target, userAgent, ip'
+                    'utmSource, target, userAgent, ip'
                 );
         if ($view) {
             $stat
@@ -277,5 +285,48 @@ class UpdateStatController extends Controller
             $stat->limit($limit);
         }
         return $stat;
+    }
+
+    public function actionSetItemStat()
+    {
+        // TODO: Пока только для тизеров сделано, потом для новостей наверное понадобится
+        $query = Stats::find();
+
+        $query->select([
+            'item',
+            'click' => new Expression('SUM(click)'),
+            'uniqueClick' => new Expression('SUM(uniqueClick)'),
+            'view' => new Expression('SUM(view)'),
+            'uniqueView' => new Expression('SUM(uniqueView)'),
+            'ctr' => new Expression('SUM(uniqueClick)/SUM(uniqueView)*100'),
+        ]);
+        $query->where(['category' => Stats::ITEM_CATEGORY_TEASER]);
+        $query->groupBy('item');
+        $query->orderBy(['view' => SORT_ASC]);
+        $teaserStat = $query->asArray()->all();
+
+        $transaction = Yii::$app->getDb()->beginTransaction();
+        try {
+            foreach ($teaserStat as $teaser) {
+                Yii::$app->db->createCommand()
+                    ->update(Teaser::tableName(),
+                        [
+                            'click' => ArrayHelper::getValue($teaser, 'name'),
+                            'uniqueClick' => ArrayHelper::getValue($teaser, 'uniqueClick'),
+                            'view' => ArrayHelper::getValue($teaser, 'view'),
+                            'uniqueView' => ArrayHelper::getValue($teaser, 'uniqueView'),
+                            'ctr' => ArrayHelper::getValue($teaser, 'ctr')
+                        ],
+                        ['id' => ArrayHelper::getValue($teaser, 'item')])
+                    ->execute();
+            }
+            $transaction->commit();
+            TagDependency::invalidate(Yii::$app->cache, Teaser::TAG_TEASER_SEARCH_FRONT_TEST);
+        } catch (yii\db\Exception $e) {
+            $transaction->rollBack();
+            Yii::error(
+                $e->getMessage(), __METHOD__
+            );
+        }
     }
 }

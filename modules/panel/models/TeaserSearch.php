@@ -5,6 +5,8 @@ namespace app\modules\panel\models;
 use yii\base\Model;
 use yii\caching\TagDependency;
 use yii\data\ActiveDataProvider;
+use yii\db\ActiveRecord;
+use yii\db\Expression;
 use yii\helpers\ArrayHelper;
 use Yii;
 
@@ -22,6 +24,11 @@ class TeaserSearch extends Teaser
      * @var array
      */
     public $exclude;
+
+    /**
+     * @var bool
+     */
+    public $hasTest = false;
 
     /**
      * {@inheritdoc}
@@ -93,12 +100,12 @@ class TeaserSearch extends Teaser
 
         switch ($this->blockType) {
             case Teaser::BLOCK_TYPE_LEFT:
-                $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                $query->limit(4);
+                $query->limit($this->hasTest ? 3 : 4);
                 break;
             case Teaser::BLOCK_TYPE_CENTER:
-                $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 $query->limit(3);
                 break;
@@ -115,5 +122,23 @@ class TeaserSearch extends Teaser
         return $cache->getOrSet($key, function () use ($query) {
             return $query->all();
         }, 0, new TagDependency(['tags' => Teaser::TAG_TEASER_SEARCH_FRONT]));
+    }
+
+    /**
+     * Поиск тестового тизера. < 1000 показов
+     * @return Teaser|null
+     */
+    public function searchFrontTest()
+    {
+        $query = Teaser::find();
+        $query->where(['<', 'teaser.view', 1000]);
+        $query->orderBy(['teaser.view' => SORT_ASC]);
+
+        $cache = Yii::$app->cache;
+        $key = Teaser::TAG_TEASER_SEARCH_FRONT_TEST;
+
+        return $cache->getOrSet($key, function () use ($query) {
+            return $query->one();
+        }, 0, new TagDependency(['tags' => Teaser::TAG_TEASER_SEARCH_FRONT_TEST]));
     }
 }

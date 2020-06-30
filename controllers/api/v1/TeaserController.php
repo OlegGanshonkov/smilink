@@ -65,13 +65,22 @@ class TeaserController extends BaseApiController
         $excludeBlock = \Yii::$app->request->get('excludeBlock');
         $excludeBlock = $excludeBlock ? explode(',', $excludeBlock) : null;
 
-        foreach (Teaser::BLOCK_TYPES as $key => $blockType){
-            if ($excludeBlock && in_array($key, $excludeBlock)){
+        // Тестовый тизер в первой позиции
+        $testTeaser = $searchModel->searchFrontTest();
+        if ($testTeaser) {
+            $exclude = array_merge($exclude, [$testTeaser->id]);
+            $result[Teaser::BLOCK_TYPE_LEFT] = [$testTeaser];
+            $searchModel->hasTest = true;
+        }
+
+        foreach (Teaser::BLOCK_TYPES as $key => $blockType) {
+            if ($excludeBlock && in_array($key, $excludeBlock)) {
                 continue;
             }
             $searchModel->blockType = $key;
             $searchModel->exclude = $exclude;
-            $result[$key] = $searchModel->searchFront();
+            $result[$key] = isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
+                $searchModel->searchFront();
             $insertIds = array_merge($insertIds, ArrayHelper::getColumn($result[$key], 'id'));
             $exclude = array_merge($exclude, ArrayHelper::getColumn($result[$key], 'id'));
         }

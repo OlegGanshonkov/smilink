@@ -50,6 +50,7 @@ class Teaser extends \yii\db\ActiveRecord
     ];
 
     const TAG_TEASER_SEARCH_FRONT = 'teaserSearchFront';
+    const TAG_TEASER_SEARCH_FRONT_TEST = 'teaserSearchFrontTest';
 
     /**
      * {@inheritdoc}
@@ -66,7 +67,8 @@ class Teaser extends \yii\db\ActiveRecord
     {
         return [
             [['name', 'category', 'company'], 'required'],
-            [['status', 'category', 'company', 'created_at', 'updated_at'], 'integer'],
+            [['status', 'category', 'company', 'created_at', 'updated_at', 'click', 'view', 'uniqueClick', 'uniqueView'], 'integer'],
+            [['ctr'], 'safe'],
             [['name'], 'string', 'max' => 120],
             [['image', 'url'], 'string', 'max' => 255],
             [['status'], 'default', 'value' => self::STATUS_OFF],

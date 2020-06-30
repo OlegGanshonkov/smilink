@@ -28,7 +28,8 @@ $config = [
     ],
     'components' => [
         'cache' => [
-            'class' => 'yii\caching\FileCache',
+            'class' => 'yii\redis\Cache',
+            'redis' => 'redis'
         ],
         'log' => require(__DIR__ . '/log.php'),
         'authManager' => [

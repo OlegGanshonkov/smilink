@@ -244,7 +244,7 @@
                 vm.news = response.data;
             });
 
-            let requestTeasers = axios.get('/api/v1/' + 'teaser' + '?excludeBlock=2,3', {
+            let requestTeasers = axios.get('/api/v1/' + 'teaser' + '?excludeBlock=3', {
                 params: vm.$route.query
             });
             requestTeasers.then(function (response) {
