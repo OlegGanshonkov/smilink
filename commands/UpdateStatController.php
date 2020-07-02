@@ -311,7 +311,7 @@ class UpdateStatController extends Controller
                 Yii::$app->db->createCommand()
                     ->update(Teaser::tableName(),
                         [
-                            'click' => ArrayHelper::getValue($teaser, 'name'),
+                            'click' => ArrayHelper::getValue($teaser, 'click'),
                             'uniqueClick' => ArrayHelper::getValue($teaser, 'uniqueClick'),
                             'view' => ArrayHelper::getValue($teaser, 'view'),
                             'uniqueView' => ArrayHelper::getValue($teaser, 'uniqueView'),
@@ -322,6 +322,7 @@ class UpdateStatController extends Controller
             }
             $transaction->commit();
             TagDependency::invalidate(Yii::$app->cache, Teaser::TAG_TEASER_SEARCH_FRONT_TEST);
+            TagDependency::invalidate(Yii::$app->cache, Teaser::TAG_TEASER_SEARCH_FRONT);
         } catch (yii\db\Exception $e) {
             $transaction->rollBack();
             Yii::error(

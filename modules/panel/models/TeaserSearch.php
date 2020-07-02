@@ -23,6 +23,7 @@ class TeaserSearch extends Teaser
     public $exclude;
 
     /**
+     * Флаг показывающий есть тестовый тизер или нет
      * @var bool
      */
     public $hasTest = false;

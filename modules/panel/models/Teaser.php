@@ -21,6 +21,11 @@ use yii\helpers\ArrayHelper;
  * @property string|null $url Целевая ссылка
  * @property int|null $created_at Дата создания (unix)
  * @property int|null $updated_at Дата обновления (unix)
+ * @property int $click клики
+ * @property int $view просмотры
+ * @property int $uniqueClick уникальные клики
+ * @property int $uniqueView уникальные просмотры
+ * @property float $ctr CTR
  *
  * @property TeaserCategory $teaserCategory Категория
  */
@@ -49,9 +54,9 @@ class Teaser extends \yii\db\ActiveRecord
     const BLOCK_TYPE_BOTTOM_CENTER = 6;
     const BLOCK_TYPES = [
         self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
+        self::BLOCK_TYPE_CENTER => 'blockTypeCenter',
         self::BLOCK_TYPE_TOP_RIGHT => 'blockTypeTopRight',
         self::BLOCK_TYPE_BOTTOM_RIGHT => 'blockTypeBottomRight',
-        self::BLOCK_TYPE_CENTER => 'blockTypeCenter',
         self::BLOCK_TYPE_BOTTOM_CENTER => 'blockTypeBottomCenter',
         self::BLOCK_TYPE_IN_TEXT => 'blockTypeInText',
     ];
@@ -109,6 +114,12 @@ class Teaser extends \yii\db\ActiveRecord
             'url' => 'Целевая ссылка',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
+            'click' => 'Клики',
+            'view' => 'Просмотры',
+            'uniqueClick' => 'Уникальные клики',
+            'uniqueView' => 'Уникальные просмотры',
+            'ctr' => 'CTR',
+
         ];
     }
 

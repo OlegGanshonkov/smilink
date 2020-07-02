@@ -79,33 +79,38 @@ $this->params['breadcrumbs'][] = $this->title;
                             },
                         ],
                         [
-                            'header' => 'Показы', 'format' => 'raw',
+                            'attribute' => 'view',  'format' => 'raw',
                             'value' => function ($model) {
-                                return 0;
+                                /** @var Teaser $model */
+                                return $model->view;
                             },
                         ],
                         [
-                            'header' => 'Уник. показы', 'format' => 'raw',
+                            'attribute' => 'uniqueView', 'format' => 'raw',
                             'value' => function ($model) {
-                                return 0;
+                                /** @var Teaser $model */
+                                return $model->uniqueView;
                             },
                         ],
                         [
-                            'header' => 'Клики', 'format' => 'raw',
+                            'attribute' => 'click', 'format' => 'raw',
                             'value' => function ($model) {
-                                return 0;
+                                /** @var Teaser $model */
+                                return $model->click;
                             },
                         ],
                         [
-                            'header' => 'Уник. клики', 'format' => 'raw',
+                            'attribute' => 'uniqueClick', 'format' => 'raw',
                             'value' => function ($model) {
-                                return 0;
+                                /** @var Teaser $model */
+                                return $model->uniqueClick;
                             },
                         ],
                         [
-                            'header' => 'CTR', 'format' => 'raw',
+                            'attribute' => 'ctr', 'format' => 'raw',
                             'value' => function ($model) {
-                                return 0;
+                                /** @var Teaser $model */
+                                return $model->ctr;
                             },
                         ],
                         ['class' => 'yii\grid\ActionColumn',
