@@ -140,7 +140,11 @@ class TeaserSearch extends Teaser
         }
 
         $cache = Yii::$app->cache;
-        $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType;
+        if ($company) {
+            $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $company;
+        } else {
+            $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType;
+        }
 
         return $cache->getOrSet($key, function () use ($query) {
             return $query->all();

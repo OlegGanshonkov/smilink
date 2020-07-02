@@ -101,6 +101,11 @@
                             <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
                     </div>
+                    <div class="cont_colum">
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
+                            <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
+                        </div>
+                    </div>
                     <div v-if="!teasers.hideExternalTeaser" class="cont_colum">
                         <!-- <iframe width="560" height="315" src="https://www.youtube.com/embed/owsfdh4gxyc" frameborder="0" allowfullscreen></iframe> -->
 
@@ -119,11 +124,6 @@
                              data-name="yandexRtb_id_yandex_rtb_R-A-584591-7">
                             <!-- Yandex.RTB R-A-584591-7 -->
                             <div id="yandex_rtb_R-A-584591-7"></div>
-                        </div>
-                    </div>
-                    <div v-if="teasers.hideExternalTeaser && teasers[1].length" class="cont_colum">
-                        <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
-                            <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                         </div>
                     </div>
                 </div>
