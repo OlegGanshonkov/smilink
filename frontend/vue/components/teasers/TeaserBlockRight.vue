@@ -1,0 +1,121 @@
+<template>
+    <div>
+        <h2>Новости партнеров</h2>
+        <div id="teaserBlockRight">
+            <div class="teaser" v-for="(item, index) in teasers">
+                <a @click="showTeaser(item.id)" :href="item.url" target="_blank">
+                    <div class="image col-md-4 col-xs-4"><img :src="item.image"/></div>
+                    <p class="col-md-8 col-xs-8">{{ item.name }}</p>
+                </a>
+                <div class="endItem"></div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script>
+    import Vue from 'vue';
+    import axios from 'axios';
+
+    export default {
+        name: "TeaserBlockRight",
+        props: {
+            teasers: Array
+        },
+        data() {
+            return {
+            }
+        },
+        methods: {
+            showTeaser(teaserId) {
+                let vm = this;
+
+                axios.post('/api/v1/' + 'teaser/stat', {
+                    id: teaserId,
+                    params: vm.$route.query
+                });
+
+                return true;
+            },
+        },
+        mounted() {
+        }
+    }
+</script>
+
+<style scoped>
+
+    .endItem {
+        clear: both;
+        height: 0px;
+    }
+
+    #teaserBlockRight {
+    }
+
+    .teaser {
+        margin-bottom: 15px;
+        overflow: visible;
+    }
+
+    .teaser a {
+        color: black;
+        line-height: 16px;
+        overflow: visible;
+        display: flex;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    }
+
+    .teaser a:hover {
+        color: rgb(0, 123, 255);
+    }
+
+    .teaser .image img {
+    }
+
+    .teaser p {
+        padding-right: 5px;
+        padding-left: 5px;
+        margin-bottom: 0px;
+    }
+
+    @media screen and (min-width: 768px) {
+        .teaser .image {
+            padding-right: 10px;
+            padding-left: 0px;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        h2 {
+            width: 100%;
+            text-decoration: none;
+            border-bottom: 1px solid red;
+        }
+        .teaser {
+            border:2px dashed #FF4742;
+            margin-bottom: 10px;
+        }
+
+        .teaser a {
+            -ms-flex-wrap: inherit;
+            flex-wrap: inherit;
+        }
+
+        .teaser .image  {
+            height: 75px;
+            width: 100px;
+            overflow: hidden;
+            padding: 0px;
+        }
+        .teaser p {
+            flex: 1 0;
+            padding-top: 5px;
+        }
+        .teaser .image img {
+        }
+    }
+
+
+</style>

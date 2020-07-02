@@ -164,6 +164,12 @@
                         </div>
                     </div>
 
+                    <div v-if="teasers.hideExternalTeaser" class="cont_colum">
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
+                            <teaser-block-right v-if="teasers" :teasers="teasers[4]"></teaser-block-right>
+                        </div>
+                    </div>
+
                     <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-6">
                         <!-- Yandex.RTB R-A-584591-6 -->
                         <div id="yandex_rtb_R-A-584591-6"></div>
@@ -196,6 +202,7 @@
     import Vue from 'vue';
     import axios from 'axios';
     import TeaserBlockLeft from './teasers/TeaserBlockLeft';
+    import TeaserBlockRight from './teasers/TeaserBlockRight';
     import TeaserBlockCenter from './teasers/TeaserBlockCenter';
     import LayoutHead from "./LayoutHead";
     import LayoutFooter from './LayoutFooter';
@@ -207,6 +214,7 @@
     Vue.component('LayoutHead', LayoutHead);
     Vue.component('LayoutFooter', LayoutFooter);
     Vue.component('TeaserBlockLeft', TeaserBlockLeft);
+    Vue.component('TeaserBlockRight', TeaserBlockRight);
     Vue.component('TeaserBlockCenter', TeaserBlockCenter);
 
     export default {
