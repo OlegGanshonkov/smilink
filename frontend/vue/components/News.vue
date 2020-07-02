@@ -38,7 +38,7 @@
                         </div>
                         <div class="mask"></div>
                     </div>
-                    {# if not hided external teasers #}
+                    <!-- if not hided external teasers -->
                     <div v-if="!teasers.hideExternalTeaser" class="cont_colum">
                         <div style="margin-bottom: 15px;">
                             <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-12">
@@ -55,14 +55,14 @@
 
                         <!-- <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center> -->
                     </div>
-                    {# if hided external teasers #}
+                    <!-- if hided external teasers -->
                     <div v-if="teasers.hideExternalTeaser && teasers[2].length" class="cont_colum disable-border">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
                     </div>
                 </div>
-                {# if not hided external teasers #}
+                <!-- if not hided external teasers -->
                 <div v-if="!teasers.hideExternalTeaser"  class="colum colum_right">
                     <div class="cont_colum">
                         <div class="smn_spy" data-name="mirtesen_id_unit_95621">
@@ -75,7 +75,7 @@
                         </div>
                     </div>
                 </div>
-                {# if hided external teasers #}
+                <!-- if hided external teasers -->
                 <div v-if="teasers.hideExternalTeaser && teasers[5].length" class="colum colum_right disable-border">
                     <div class="cont_colum">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
@@ -83,7 +83,7 @@
                         </div>
                     </div>
                 </div>
-                {# if hided external teasers #}
+                <!-- if hided external teasers -->
                 <div class="full_center">
                     <div v-if="teasers.hideExternalTeaser && teasers[6].length" class="cont_colum disable-border">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockBottomCenter">
