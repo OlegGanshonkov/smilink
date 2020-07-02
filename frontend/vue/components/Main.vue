@@ -98,7 +98,10 @@
                     params: vm.$route.query
                 });
 
-                let routeData = vm.$router.resolve({path: 'news/' + newsId});
+                let routeData = vm.$router.resolve({
+                    path: 'news/' + newsId,
+                    query: vm.$route.query,
+                });
                 window.open(routeData.href, '_blank');
             },
         },
