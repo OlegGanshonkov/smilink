@@ -83,18 +83,26 @@ class TeaserController extends BaseApiController
             $searchModel->blockType = $key;
             $searchModel->exclude = $exclude;
 
+            /**
+             * Если в конфиге `teaser_match_to_source` имеется совпаденя по источнику,
+             * то согласно значению (значение -> компания) выбераем нужную компанию. Так же исключаем все внешние тизеры,
+             * за это отвечает $hideExternalTeaser
+             */
             if ($params = json_decode(ParamsHelper::getParam('teaser_match_to_source'))) {
                 if ($utm_source && isset($params->$utm_source)) {
-                    $result[$key] = $result[$key] = isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront($params->$utm_source)) :
-                        $searchModel->searchFront($params->$utm_source);
+                    $result[$key] =
+                        isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront($params->$utm_source)) :
+                            $searchModel->searchFront($params->$utm_source);
                     $hideExternalTeaser = true;
                 } else {
-                    $result[$key] = isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
+                    $result[$key] =
+                        isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
                         $searchModel->searchFront();
                 }
             } else {
-                $result[$key] = isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
-                    $searchModel->searchFront();
+                $result[$key] =
+                    isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
+                        $searchModel->searchFront();
             }
 
             $insertIds = array_merge($insertIds, ArrayHelper::getColumn($result[$key], 'id'));
