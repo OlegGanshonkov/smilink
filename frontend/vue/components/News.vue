@@ -24,7 +24,7 @@
 
                     </div>
                 </div>
-                <div v-if="teasers.hideExternalTeaser" class="colum colum_left disable-border">
+                <div v-if="teasers.hideExternalTeaser && teasers[1].length" class="colum colum_left disable-border">
                     <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
                         <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                     </div>
@@ -56,7 +56,7 @@
                         <!-- <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center> -->
                     </div>
                     {# if hided external teasers #}
-                    <div v-if="teasers.hideExternalTeaser" class="cont_colum disable-border">
+                    <div v-if="teasers.hideExternalTeaser && teasers[2].length" class="cont_colum disable-border">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
@@ -76,7 +76,7 @@
                     </div>
                 </div>
                 {# if hided external teasers #}
-                <div v-if="teasers.hideExternalTeaser" class="colum colum_right disable-border">
+                <div v-if="teasers.hideExternalTeaser && teasers[5].length" class="colum colum_right disable-border">
                     <div class="cont_colum">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
                             <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
@@ -85,7 +85,7 @@
                 </div>
                 {# if hided external teasers #}
                 <div class="full_center">
-                    <div v-if="teasers.hideExternalTeaser" class="cont_colum disable-border">
+                    <div v-if="teasers.hideExternalTeaser && teasers[6].length" class="cont_colum disable-border">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockBottomCenter">
                             <teaser-block-bottom-center v-if="teasers" :teasers="teasers[6]"></teaser-block-bottom-center>
                         </div>
@@ -121,7 +121,7 @@
                             <div id="yandex_rtb_R-A-584591-7"></div>
                         </div>
                     </div>
-                    <div v-if="teasers.hideExternalTeaser" class="cont_colum">
+                    <div v-if="teasers.hideExternalTeaser && teasers[1].length" class="cont_colum">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
                             <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                         </div>
@@ -167,7 +167,7 @@
                         </div>
 
                     </div>
-                    <div v-if="teasers.hideExternalTeaser" class="cont_colum">
+                    <div v-if="teasers.hideExternalTeaser && teasers[2].length" class="cont_colum">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
@@ -181,7 +181,7 @@
                         </div>
                     </div>
 
-                    <div v-if="teasers.hideExternalTeaser" class="cont_colum">
+                    <div v-if="teasers.hideExternalTeaser && teasers[5].length" class="cont_colum">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
                             <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
                         </div>
@@ -193,7 +193,7 @@
                         </div>
                     </div>
 
-                    <div v-if="teasers.hideExternalTeaser" class="cont_colum">
+                    <div v-if="teasers.hideExternalTeaser && teasers[4].length" class="cont_colum">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockBottomRight">
                             <teaser-block-bottom-right v-if="teasers" :teasers="teasers[4]"></teaser-block-bottom-right>
                         </div>
@@ -220,7 +220,7 @@
                         <!-- Composite End -->
                     </div>
 
-                    <div v-if="teasers.hideExternalTeaser" class="cont_colum">
+                    <div v-if="teasers.hideExternalTeaser && teasers[6].length" class="cont_colum">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockBottomCenter">
                             <teaser-block-bottom-center v-if="teasers" :teasers="teasers[6]"></teaser-block-bottom-center>
                         </div>
