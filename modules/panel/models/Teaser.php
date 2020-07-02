@@ -7,6 +7,7 @@ use app\traits\StatsTrait;
 use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\caching\TagDependency;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "teaser".
@@ -43,11 +44,15 @@ class Teaser extends \yii\db\ActiveRecord
     const BLOCK_TYPE_LEFT = 1;
     const BLOCK_TYPE_CENTER = 2;
     const BLOCK_TYPE_IN_TEXT = 3;
-    const BLOCK_TYPE_RIGHT = 4;
+    const BLOCK_TYPE_BOTTOM_RIGHT = 4;
+    const BLOCK_TYPE_TOP_RIGHT = 5;
+    const BLOCK_TYPE_BOTTOM_CENTER = 6;
     const BLOCK_TYPES = [
         self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
-        self::BLOCK_TYPE_RIGHT => 'blockTypeRight',
+        self::BLOCK_TYPE_TOP_RIGHT => 'blockTypeTopRight',
+        self::BLOCK_TYPE_BOTTOM_RIGHT => 'blockTypeBottomRight',
         self::BLOCK_TYPE_CENTER => 'blockTypeCenter',
+        self::BLOCK_TYPE_BOTTOM_CENTER => 'blockTypeBottomCenter',
         self::BLOCK_TYPE_IN_TEXT => 'blockTypeInText',
     ];
 
@@ -105,6 +110,25 @@ class Teaser extends \yii\db\ActiveRecord
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
         ];
+    }
+
+    /**
+     * @return array
+     */
+    public function fields()
+    {
+        return ArrayHelper::merge(
+            parent::fields(),
+            [
+                'image' => function() {
+                    if (file_exists(Yii::getAlias('@webroot') . $this->image)) {
+                        return $this->image;
+                    } else {
+                        return implode('/', ['/images', 'no-photo.png']);
+                    }
+                }
+            ]
+        );
     }
 
     /**

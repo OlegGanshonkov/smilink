@@ -87,6 +87,10 @@
         height: 30px;
     }
 
+    .disable-border .teaser {
+        border: 0px !important;
+    }
+
     @media screen and (min-width: 768px) {
         #teaserBlockCenter {
             margin-right: 0px;

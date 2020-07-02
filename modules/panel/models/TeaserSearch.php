@@ -100,20 +100,33 @@ class TeaserSearch extends Teaser
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
-                    $query->limit(11);
+                    $query->limit(15);
                 } else {
                     $query->limit(4);
                 }
                 break;
-            case self::BLOCK_TYPE_RIGHT:
+            case self::BLOCK_TYPE_TOP_RIGHT:
                 $query->orderBy(['teaser.id' => SORT_ASC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                $query->limit(12);
+                $query->limit(3);
+                break;
+            case self::BLOCK_TYPE_BOTTOM_RIGHT:
+                $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->where(['not in', 'teaser.id', $this->exclude]);
+                $query->limit(7);
                 break;
             case Teaser::BLOCK_TYPE_CENTER:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                $query->limit(3);
+                if ($company) {
+                    $query->limit(15);
+                } else {
+                    $query->limit(3);
+                }
+                break;
+            case Teaser::BLOCK_TYPE_BOTTOM_CENTER:
+                $query->orderBy(['teaser.ctr' => SORT_DESC]);
+                $query->where(['not in', 'teaser.id', $this->exclude]);
                 break;
             case Teaser::BLOCK_TYPE_IN_TEXT:
                 $query->orderBy(['teaser.id' => SORT_ASC]);

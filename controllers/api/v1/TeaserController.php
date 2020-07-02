@@ -4,11 +4,9 @@ namespace app\controllers\api\v1;
 
 use app\components\helpers\ParamsHelper;
 use app\controllers\api\BaseApiController;
-use app\modules\panel\models\News;
 use app\modules\panel\models\Teaser;
 use app\modules\panel\models\TeaserSearch;
 use Yii;
-use yii\data\ActiveDataProvider;
 use yii\helpers\ArrayHelper;
 use app\modules\panel\models\Stats;
 use yii\web\NotFoundHttpException;
@@ -84,7 +82,7 @@ class TeaserController extends BaseApiController
             $searchModel->exclude = $exclude;
 
             /**
-             * Если в конфиге `teaser_match_to_source` имеется совпаденя по источнику,
+             * Если в конфиге `teaser_match_to_source` имеется совпадение по источнику,
              * то согласно значению (значение -> компания) выбераем нужную компанию. Так же исключаем все внешние тизеры,
              * за это отвечает $hideExternalTeaser
              */

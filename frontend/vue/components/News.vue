@@ -4,9 +4,9 @@
 
         <div v-if="$isMobile()">
             <div class="content">
-                <div class="colum colum_left">
+                <div v-if="!teasers.hideExternalTeaser" class="colum colum_left">
                     <div class="cont_colum number_block">
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95618">
+                        <div class="smn_spy" data-name="smi2_id_unit_95618">
                             <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
                     </div>
@@ -15,7 +15,7 @@
                         <!-- <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left> -->
 
                         <div class="colum_cont">
-                            <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
+                            <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
                                 <!-- Composite Start -->
                                 <div id="M584751ScriptRootC906903"></div>
                                 <!-- Composite End -->
@@ -24,7 +24,11 @@
 
                     </div>
                 </div>
-
+                <div v-if="teasers.hideExternalTeaser" class="colum colum_left disable-border">
+                    <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
+                        <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
+                    </div>
+                </div>
                 <div class="colum colum_center">
                     <div class="center_img" @click="showNews(news.id)"
                          :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
@@ -34,63 +38,73 @@
                         </div>
                         <div class="mask"></div>
                     </div>
-
-                    <div class="cont_colum">
+                    {# if not hided external teasers #}
+                    <div v-if="!teasers.hideExternalTeaser" class="cont_colum">
                         <div style="margin-bottom: 15px;">
-                            <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-12">
+                            <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-12">
                                 <!-- Yandex.RTB R-A-584591-12 -->
                                 <div id="yandex_rtb_R-A-584591-12"></div>
                             </div>
                         </div>
 
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC919625">
+                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC919625">
                             <!-- Composite Start -->
                             <div id="M584751ScriptRootC919625"></div>
                             <!-- Composite End -->
                         </div>
 
                         <!-- <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center> -->
-
-
+                    </div>
+                    {# if hided external teasers #}
+                    <div v-if="teasers.hideExternalTeaser" class="cont_colum disable-border">
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
+                            <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+                        </div>
                     </div>
                 </div>
-                <div class="colum colum_right">
-
+                {# if not hided external teasers #}
+                <div v-if="!teasers.hideExternalTeaser"  class="colum colum_right">
                     <div class="cont_colum">
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="mirtesen_id_unit_95621">
+                        <div class="smn_spy" data-name="mirtesen_id_unit_95621">
                             <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
                         </div>
                     </div>
-
                     <div class="cont_colum">
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95619">
+                        <div class="smn_spy" data-name="smi2_id_unit_95619">
                             <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
                     </div>
-
                 </div>
+                {# if hided external teasers #}
+                <div v-if="teasers.hideExternalTeaser" class="colum colum_right disable-border">
+                    <div class="cont_colum">
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
+                            <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
+                        </div>
+                    </div>
+                </div>
+                {# if hided external teasers #}
                 <div class="full_center">
-
+                    <div v-if="teasers.hideExternalTeaser" class="cont_colum disable-border">
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockBottomCenter">
+                            <teaser-block-bottom-center v-if="teasers" :teasers="teasers[6]"></teaser-block-bottom-center>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
         <div v-else>
             <div class="content">
                 <div class="colum colum_left">
-                    <div class="cont_colum number_block">
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95618">
+                    <div v-if="!teasers.hideExternalTeaser" class="cont_colum number_block">
+                        <div class="smn_spy" data-name="smi2_id_unit_95618">
                             <div id="unit_95618"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
                     </div>
-
-                    <div class="cont_colum">
+                    <div v-if="!teasers.hideExternalTeaser" class="cont_colum">
                         <!-- <iframe width="560" height="315" src="https://www.youtube.com/embed/owsfdh4gxyc" frameborder="0" allowfullscreen></iframe> -->
 
-                        <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
-                            <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
-                        </div>
-
-                        <div v-if="!teasers.hideExternalTeaser" class="colum_cont">
+                        <div class="colum_cont">
                             <div class="smn_spy" data-name="smi2_id_unit_95805">
                                 <div id="unit_95805"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                             </div>
@@ -101,11 +115,15 @@
                                 <!-- Composite End -->
                             </div>
                         </div>
-
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy"
+                        <div class="smn_spy"
                              data-name="yandexRtb_id_yandex_rtb_R-A-584591-7">
                             <!-- Yandex.RTB R-A-584591-7 -->
                             <div id="yandex_rtb_R-A-584591-7"></div>
+                        </div>
+                    </div>
+                    <div v-if="teasers.hideExternalTeaser" class="cont_colum">
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
+                            <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                         </div>
                     </div>
                 </div>
@@ -120,19 +138,19 @@
                         <div class="mask"></div>
                     </div>
 
-                    <div class="cont_colum">
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-2">
+                    <div v-if="!teasers.hideExternalTeaser" class="cont_colum">
+                        <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-2">
                             <div style="margin-bottom: 15px;">
                                 <!-- Yandex.RTB R-A-584591-2 -->
                                 <div id="yandex_rtb_R-A-584591-2"></div>
                             </div>
                         </div>
 
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95806">
+                        <div class="smn_spy" data-name="smi2_id_unit_95806">
                             <div id="unit_95806"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
                         </div>
 
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906906">
+                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906906">
                             <!-- Composite Start -->
                             <!-- <div id="M584751ScriptRootC906906"></div> -->
                             <!-- Composite End -->
@@ -142,12 +160,17 @@
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
 
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906911">
+                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906911">
                             <!-- Composite Start -->
                             <div id="M584751ScriptRootC906911"></div>
                             <!-- Composite End -->
                         </div>
 
+                    </div>
+                    <div v-if="teasers.hideExternalTeaser" class="cont_colum">
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
+                            <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
+                        </div>
                     </div>
                 </div>
                 <div class="colum colum_right">
@@ -158,6 +181,12 @@
                         </div>
                     </div>
 
+                    <div v-if="teasers.hideExternalTeaser" class="cont_colum">
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
+                            <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
+                        </div>
+                    </div>
+
                     <div class="cont_colum">
                         <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95619">
                             <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
@@ -165,8 +194,8 @@
                     </div>
 
                     <div v-if="teasers.hideExternalTeaser" class="cont_colum">
-                        <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
-                            <teaser-block-right v-if="teasers" :teasers="teasers[4]"></teaser-block-right>
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockBottomRight">
+                            <teaser-block-bottom-right v-if="teasers" :teasers="teasers[4]"></teaser-block-bottom-right>
                         </div>
                     </div>
 
@@ -190,6 +219,12 @@
                         <!-- <div id="M584751ScriptRootC906908"></div> -->
                         <!-- Composite End -->
                     </div>
+
+                    <div v-if="teasers.hideExternalTeaser" class="cont_colum">
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockBottomCenter">
+                            <teaser-block-bottom-center v-if="teasers" :teasers="teasers[6]"></teaser-block-bottom-center>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -202,8 +237,10 @@
     import Vue from 'vue';
     import axios from 'axios';
     import TeaserBlockLeft from './teasers/TeaserBlockLeft';
-    import TeaserBlockRight from './teasers/TeaserBlockRight';
+    import TeaserBlockBottomRight from './teasers/TeaserBlockBottomRight';
+    import TeaserBlockTopRight from './teasers/TeaserBlockTopRight';
     import TeaserBlockCenter from './teasers/TeaserBlockCenter';
+    import TeaserBlockBottomCenter from './teasers/TeaserBlockBottomCenter';
     import LayoutHead from "./LayoutHead";
     import LayoutFooter from './LayoutFooter';
     import VueMobileDetection from 'vue-mobile-detection';
@@ -214,8 +251,10 @@
     Vue.component('LayoutHead', LayoutHead);
     Vue.component('LayoutFooter', LayoutFooter);
     Vue.component('TeaserBlockLeft', TeaserBlockLeft);
-    Vue.component('TeaserBlockRight', TeaserBlockRight);
+    Vue.component('TeaserBlockBottomRight', TeaserBlockBottomRight);
+    Vue.component('TeaserBlockTopRight', TeaserBlockTopRight);
     Vue.component('TeaserBlockCenter', TeaserBlockCenter);
+    Vue.component('TeaserBlockBottomCenter', TeaserBlockBottomCenter);
 
     export default {
         name: "News",

@@ -80,6 +80,10 @@
         margin-bottom: 0px;
     }
 
+    .disable-border .teaser {
+        border: 0px !important;
+    }
+
     @media screen and (min-width: 768px) {
         .teaser .image {
             padding-right: 10px;
