@@ -91,6 +91,17 @@
         border: 0px !important;
     }
 
+    h2 {
+        font-weight: bold;
+        font-size: 20px;
+        line-height: 23px;
+        -webkit-text-decoration-line: underline;
+        text-decoration-line: underline;
+        text-transform: uppercase;
+        color: #FF0101;
+        margin-bottom: 20px;
+    }
+
     @media screen and (min-width: 768px) {
         #teaserBlockCenter {
             margin-right: 0px;

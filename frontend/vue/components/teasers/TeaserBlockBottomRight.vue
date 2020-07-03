@@ -91,6 +91,17 @@
         }
     }
 
+    h2 {
+        font-weight: bold;
+        font-size: 20px;
+        line-height: 23px;
+        -webkit-text-decoration-line: underline;
+        text-decoration-line: underline;
+        text-transform: uppercase;
+        color: #FF0101;
+        margin-bottom: 20px;
+    }
+
     @media screen and (max-width: 768px) {
         h2 {
             width: 100%;
