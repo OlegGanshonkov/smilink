@@ -8,17 +8,16 @@ $branches = $branch ? explode(';', $branch) : [];
 $command = '';
 if (count($branches) > 0) {
     foreach ($branches as $item) {
-        if (!empty($item)) {
+        if (!empty(trim($item))) {
             $and = ($command == '') ? '' : ' && ';
             if ($item == 'master'){
-                $command .= $and . ' ' . 'sudo -u root /var/www/smilist.ru/deploy';
+                $command .= $and . '' . 'sudo -u root /var/www/smilist.ru/deploy';
             } else {
-                $command .= $and . ' ' . 'sudo -u root /var/www/' . $item . '.smilist.ru/deploy';
+                $command .= $and . '' . 'sudo -u root /var/www/' . $item . '.smilist.ru/deploy';
             }
         }
     }
 }
-
 
 if (!empty($command)) {
     shell_exec($command);
