@@ -157,7 +157,7 @@
                             <!-- Composite End -->
                         </div>
 
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smn24_id_teaserBlockCenter">
+                        <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
                     </div>
