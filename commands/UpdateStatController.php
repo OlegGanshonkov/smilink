@@ -6,6 +6,7 @@ use app\modules\panel\models\News;
 use app\modules\panel\models\Stats;
 use app\modules\panel\models\StatsSearch;
 use app\modules\panel\models\Teaser;
+use SebastianBergmann\CodeCoverage\Report\PHP;
 use yii\caching\TagDependency;
 use yii\console\Controller;
 use yii\db\Expression;
@@ -71,7 +72,7 @@ class UpdateStatController extends Controller
      */
     public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
     {
-        $transaction = Yii::$app->getDb()->beginTransaction();
+        $transaction = Yii::$app->get('statsDb')->beginTransaction();
         try {
             if ($this->actionSetUnique(false, $interval)) {
                 // Для надежности
@@ -287,9 +288,23 @@ class UpdateStatController extends Controller
         return $stat;
     }
 
+    /**
+     * Переносим стату из бд статы, в основную бд
+     */
+    /**
+     * @inheritdoc
+     */
     public function actionSetItemStat()
     {
-        // TODO: Пока только для тизеров сделано, потом для новостей наверное понадобится
+        $this->setItemTeaser();
+        $this->setItemNews();
+    }
+
+    /**
+     * Переносим стату в teaser
+     */
+    public function setItemTeaser()
+    {
         $query = Stats::find();
 
         $query->select([
@@ -303,27 +318,95 @@ class UpdateStatController extends Controller
         $query->where(['category' => Stats::ITEM_CATEGORY_TEASER]);
         $query->groupBy('item');
         $query->orderBy(['view' => SORT_ASC]);
-        $teaserStat = $query->asArray()->all();
+        $stat = $query->asArray()->all();
 
         $transaction = Yii::$app->getDb()->beginTransaction();
-        try {
-            foreach ($teaserStat as $teaser) {
-                Yii::$app->db->createCommand()
-                    ->update(Teaser::tableName(),
-                        [
-                            'click' => ArrayHelper::getValue($teaser, 'click'),
-                            'uniqueClick' => ArrayHelper::getValue($teaser, 'uniqueClick'),
-                            'view' => ArrayHelper::getValue($teaser, 'view'),
-                            'uniqueView' => ArrayHelper::getValue($teaser, 'uniqueView'),
-                            'ctr' => ArrayHelper::getValue($teaser, 'ctr')
-                        ],
-                        ['id' => ArrayHelper::getValue($teaser, 'item')])
-                    ->execute();
+        $params = [];
+        $cols = ['click', 'uniqueClick', 'view', 'uniqueView', 'ctr'];
+        $query = "UPDATE `teaser` ";
+        $query .= "SET ";
+        foreach ($cols as $colKey => $col) {
+            $query .= "`" . $col . "` = ";
+            $query .= "CASE `id` ";
+            $queryCol = '';
+            foreach ($stat as $key => $statItem) {
+                $queryCol .= " WHEN :id" . $key . " THEN :" . $col . $key;
+                $params[':id' . $key] = ArrayHelper::getValue($statItem, 'item');
+                $params[':' . $col . $key] = ArrayHelper::getValue($statItem, $col);
             }
+            $query .= $queryCol;
+            $query .= " ELSE 0 ";
+            $query .= "END";
+            $query .= isset($cols[$colKey + 1]) ? ', ' : '';
+        }
+
+        try {
+            Yii::$app->db->createCommand($query)
+                ->bindValues($params)->execute();
+            echo "ok" . PHP_EOL;
             $transaction->commit();
             TagDependency::invalidate(Yii::$app->cache, Teaser::TAG_TEASER_SEARCH_FRONT_TEST);
             TagDependency::invalidate(Yii::$app->cache, Teaser::TAG_TEASER_SEARCH_FRONT);
         } catch (yii\db\Exception $e) {
+            echo "error" . PHP_EOL;
+            $transaction->rollBack();
+            Yii::error(
+                $e->getMessage(), __METHOD__
+            );
+        }
+    }
+
+    /**
+     * Переносим стату в news
+     */
+    public function setItemNews()
+    {
+        $query = Stats::find();
+
+        $query->select([
+            'item',
+            'click' => new Expression('SUM(click)'),
+            'uniqueClick' => new Expression('SUM(uniqueClick)'),
+            'view' => new Expression('SUM(view)'),
+            'uniqueView' => new Expression('SUM(uniqueView)'),
+            'ctr' => new Expression('SUM(uniqueClick)/SUM(uniqueView)*100'),
+        ]);
+        $query->where(['in', 'category', [
+            Stats::ITEM_CATEGORY_NEWS,
+            Stats::ITEM_CATEGORY_FULL_NEWS]
+        ]);
+        $query->groupBy('item');
+        $query->orderBy(['view' => SORT_ASC]);
+        $stat = $query->asArray()->all();
+
+        $transaction = Yii::$app->getDb()->beginTransaction();
+        $params = [];
+        $cols = ['click', 'uniqueClick', 'view', 'uniqueView', 'ctr'];
+        $query = "UPDATE `news` ";
+        $query .= "SET ";
+        foreach ($cols as $colKey => $col) {
+            $query .= "`" . $col . "` = ";
+            $query .= "CASE `id` ";
+            $queryCol = '';
+            foreach ($stat as $key => $statItem) {
+                $queryCol .= " WHEN :id" . $key . " THEN :" . $col . $key;
+                $params[':id' . $key] = ArrayHelper::getValue($statItem, 'item');
+                $params[':' . $col . $key] = ArrayHelper::getValue($statItem, $col);
+            }
+            $query .= $queryCol;
+            $query .= " ELSE 0 ";
+            $query .= "END";
+            $query .= isset($cols[$colKey + 1]) ? ', ' : '';
+        }
+
+        try {
+            Yii::$app->db->createCommand($query)
+                ->bindValues($params)->execute();
+            echo "ok" . PHP_EOL;
+            $transaction->commit();
+            TagDependency::invalidate(Yii::$app->cache, News::TAG_NEWS_SEARCH_FRONT);
+        } catch (yii\db\Exception $e) {
+            echo "error" . PHP_EOL;
             $transaction->rollBack();
             Yii::error(
                 $e->getMessage(), __METHOD__

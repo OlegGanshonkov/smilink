@@ -28,6 +28,11 @@ use yii\caching\TagDependency;
  * @property integer $company
  * @property integer $created_at
  * @property integer $updated_at
+ * @property int $click клики
+ * @property int $view просмотры
+ * @property int $uniqueClick уникальные клики
+ * @property int $uniqueView уникальные просмотры
+ * @property float $ctr CTR
  *
  * @property NewsCategory $categories
  * @property NewsCompanyRelation $companyRelation
@@ -46,9 +51,9 @@ class News extends ActiveRecord
     const BLOCK_TYPE_LAST = 5;
     const BLOCK_TYPES = [
         self::BLOCK_TYPE_TOP => 'blockTypeTop',
-        self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
         self::BLOCK_TYPE_RIGHT => 'blockTypeRight',
-        self::BLOCK_TYPE_BOTTOM => 'blockTypeBottom'
+        self::BLOCK_TYPE_BOTTOM => 'blockTypeBottom',
+        self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
     ];
 
     const TAG_NEWS_SEARCH_FRONT = 'newsSearchFront';
@@ -175,7 +180,9 @@ class News extends ActiveRecord
                     'content', 'anons', 'listCompany', 'source_url'
                 ],
                 'safe'
-            ]
+            ],
+            [['click', 'view', 'uniqueClick', 'uniqueView'], 'integer'],
+            [['ctr'], 'safe'],
         ];
     }
 
@@ -225,6 +232,11 @@ class News extends ActiveRecord
             'url' => 'URL новости',
             'source_url' => 'URL источника',
             'listCompany' => 'Компании',
+            'click' => 'Клики',
+            'view' => 'Просмотры',
+            'uniqueClick' => 'Уникальные клики',
+            'uniqueView' => 'Уникальные просмотры',
+            'ctr' => 'CTR',
         ];
     }
 

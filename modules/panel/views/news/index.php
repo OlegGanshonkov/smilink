@@ -1,5 +1,6 @@
 <?php
 
+use app\modules\panel\models\News;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\widgets\Pjax;
@@ -40,7 +41,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             [
                                 'attribute' => 'id', 'format' => 'raw',
                                 'value' => function ($model) {
-                                    /** @var \app\modules\panel\models\News $model */
+                                    /** @var News $model */
                                     return $model->id;
                                 },
                                 'options' => [
@@ -51,7 +52,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'attribute' => 'company', 'format' => 'raw',
                                 'filter' => \app\modules\panel\models\NewsCompany::getFilter(),
                                 'value' => function ($model) use ($searchModel) {
-                                    /** @var \app\modules\panel\models\News $model */
+                                    /** @var News $model */
                                     $companyId = $searchModel->company;
                                     if ($companyId){
                                         $company = $model->getCompany($companyId)->one();
@@ -65,7 +66,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             [
                                 'attribute' => 'name', 'format' => 'raw',
                                 'value' => function ($model) {
-                                    /** @var \app\modules\panel\models\News $model */
+                                    /** @var News $model */
                                     return $model->name;
                                 }
                             ],
@@ -73,7 +74,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'attribute' => 'image',
                                 'format' => 'raw',
                                 'value' => function ($model) {
-                                    /** @var \app\modules\panel\models\News */
+                                    /** @var News */
                                     return Html::img(
                                         $model->getThumbUploadUrl('image', 'small_preview'),
                                         [
@@ -86,13 +87,48 @@ $this->params['breadcrumbs'][] = $this->title;
                             [
                                 'attribute' => 'category', 'format' => 'raw',
                                 'value' => function ($model) {
-                                    /** @var \app\modules\panel\models\News $model */
+                                    /** @var News $model */
                                     if (isset($model->categories)) {
                                         return $model->categories->name;
                                     }
                                 }
                             ],
                             'status',
+                            [
+                                'attribute' => 'view',  'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var News $model */
+                                    return $model->view;
+                                },
+                            ],
+                            [
+                                'attribute' => 'uniqueView', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var News $model */
+                                    return $model->uniqueView;
+                                },
+                            ],
+                            [
+                                'attribute' => 'click', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var News $model */
+                                    return $model->click;
+                                },
+                            ],
+                            [
+                                'attribute' => 'uniqueClick', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var News $model */
+                                    return $model->uniqueClick;
+                                },
+                            ],
+                            [
+                                'attribute' => 'ctr', 'format' => 'raw',
+                                'value' => function ($model) {
+                                    /** @var News $model */
+                                    return $model->ctr;
+                                },
+                            ],
                             ['class' => 'yii\grid\ActionColumn',
                                 'template'=>'{update}{delete}',
                                 'buttons'=>[

@@ -71,23 +71,13 @@ class NewsController extends BaseApiController
         /** @var NewsSearch $searchModel */
         $searchModel = new $modelClass();
         $result = [];
-        $insertIds = [];
+        $exclude = [];
         foreach (News::BLOCK_TYPES as $key => $blockType) {
             $searchModel->blockType = $key;
+            $searchModel->exclude = $exclude;
             $result[$key] = $searchModel->searchFront();
-            // $insertIds = array_merge($insertIds, ArrayHelper::getColumn($result[$key], 'id'));
+            $exclude = array_merge($exclude, ArrayHelper::getColumn($result[$key], 'id'));
         }
-
-        /*
-        $searchModel->setInsertIds($insertIds);
-        $searchModel->insertStat(
-            $_SERVER['REMOTE_ADDR'],
-            \Yii::$app->request,
-            (new \DateTime())->getTimestamp(),
-            Stats::ITEM_CATEGORY_NEWS,
-            Stats::ACTION_VIEW
-        );
-        */
 
         return $result;
     }

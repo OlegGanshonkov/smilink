@@ -23,6 +23,12 @@ class NewsSearch extends News
     public $company;
 
     /**
+     * Список id новостей которые уже выбраны для других блоков. Исключаем повторы.
+     * @var array
+     */
+    public $exclude = [];
+
+    /**
      * {@inheritdoc}
      */
     public function rules()
@@ -97,25 +103,27 @@ class NewsSearch extends News
             'category' => $this->category,
         ]);
 
+        $query->andWhere(['not in', 'id', $this->exclude]);
+
         switch ($this->blockType) {
             case News::BLOCK_TYPE_TOP:
-                $query->orderBy(['news.id' => SORT_ASC]);
+                $query->orderBy(['ctr' => SORT_DESC]);
                 $query->limit(3);
                 break;
             case News::BLOCK_TYPE_LEFT:
-                $query->orderBy(['news.id' => SORT_DESC]);
+                $query->orderBy(['id' => SORT_DESC]);
                 $query->limit(6);
                 break;
             case News::BLOCK_TYPE_RIGHT:
-                $query->orderBy(['news.id' => SORT_ASC]);
+                $query->orderBy(['ctr' => SORT_DESC]);
                 $query->limit(7);
                 break;
             case News::BLOCK_TYPE_BOTTOM:
-                $query->orderBy(['news.id' => SORT_ASC]);
+                $query->orderBy(['ctr' => SORT_DESC]);
                 $query->limit(3);
                 break;
             case News::BLOCK_TYPE_LAST:
-                $query->orderBy(['news.id' => SORT_DESC]);
+                $query->orderBy(['id' => SORT_DESC]);
                 $query->limit(8);
                 break;
         }
