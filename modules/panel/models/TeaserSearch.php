@@ -101,7 +101,14 @@ class TeaserSearch extends Teaser
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
-                    $query->limit(15);
+                    if (
+                        isset(Yii::$app->request->queryParams['page']) &&
+                        Yii::$app->request->queryParams['page'] == 'fullNews'
+                    ) {
+                        $query->limit(19);
+                    } else {
+                        $query->limit(9);
+                    }
                 } else {
                     $query->limit(4);
                 }
@@ -109,18 +116,33 @@ class TeaserSearch extends Teaser
             case self::BLOCK_TYPE_TOP_RIGHT:
                 $query->orderBy(['teaser.id' => SORT_ASC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                $query->limit(3);
+                if ($company) {
+                    if (
+                        isset(Yii::$app->request->queryParams['page'])
+                        && Yii::$app->request->queryParams['page'] == 'fullNews'
+                    ) {
+                        $query->limit(20);
+                    } else {
+                        $query->limit(9);
+                    }
+                } else {
+                    $query->limit(3);
+                }
                 break;
             case self::BLOCK_TYPE_BOTTOM_RIGHT:
                 $query->orderBy(['teaser.id' => SORT_ASC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                $query->limit(7);
+                if ($company) {
+                    $query->limit(9);
+                } else {
+                    $query->limit(7);
+                }
                 break;
             case Teaser::BLOCK_TYPE_CENTER:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
-                    $query->limit(15);
+                    $query->limit(9);
                 } else {
                     $query->limit(3);
                 }
@@ -142,7 +164,15 @@ class TeaserSearch extends Teaser
 
         $cache = Yii::$app->cache;
         if ($company) {
-            $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $company;
+            if (
+                isset(Yii::$app->request->queryParams['page'])
+                && Yii::$app->request->queryParams['page'] == 'fullNews'
+            ) {
+                $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $company .
+                    Yii::$app->request->queryParams['page'];
+            } else {
+                $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $company;
+            }
         } else {
             $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType;
         }
