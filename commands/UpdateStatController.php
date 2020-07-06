@@ -71,7 +71,7 @@ class UpdateStatController extends Controller
      */
     public function actionMoveHistory($interval = "- INTERVAL 1 DAY")
     {
-        $transaction = Yii::$app->getDb()->beginTransaction();
+        $transaction = Yii::$app->get('statsDb')->beginTransaction();
         try {
             if ($this->actionSetUnique(false, $interval)) {
                 // Для надежности
@@ -287,6 +287,9 @@ class UpdateStatController extends Controller
         return $stat;
     }
 
+    /**
+     * @inheritdoc
+     */
     public function actionSetItemStat()
     {
         // TODO: Пока только для тизеров сделано, потом для новостей наверное понадобится
