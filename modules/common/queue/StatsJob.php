@@ -67,7 +67,7 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
                     )
                 ) {
                     throw new \Exception(
-                        'Stat has not created!', 500
+                        'Stat has not created! err:'.$this->model->error, 500
                     );
                 }
             } else {
@@ -97,6 +97,6 @@ class StatsJob extends BaseObject implements JobInterface, RetryableJobInterface
      */
     public function canRetry($attempt, $error)
     {
-        return $error instanceof \RuntimeException;
+        return $attempt < 2;
     }
 }

@@ -30,6 +30,11 @@ trait StatsTrait
     public $tmpIp = null;
 
     /**
+     * @var string
+     */
+    public $error;
+
+    /**
      * @param $ip
      * @param $request
      * @param $timestamp
@@ -45,13 +50,14 @@ trait StatsTrait
         $ip,
         $request,
         $timestamp,
-        $category  = 'news',
-        $action    = 'view',
+        $category = 'news',
+        $action = 'view',
         $utmSource = null,
-        $target    = null,
-        $partner   = null,
-        $noQueue   = false
-    ) {
+        $target = null,
+        $partner = null,
+        $noQueue = false
+    )
+    {
         $transaction = Yii::$app->getDb()->beginTransaction();
         try {
             list($item, $category, $userAgent, $md5, $ip, $utmSource, $target, $partner, $view, $click, $created_at) = [
@@ -72,17 +78,30 @@ trait StatsTrait
                 /** Partner */
                 $partner ? ArrayHelper::getValue(explode('_id', $target), 0) : null,
                 /** Клик/Просмотр */
-                $action == Stats::ACTION_VIEW  ? true : false,
+                $action == Stats::ACTION_VIEW ? true : false,
                 $action == Stats::ACTION_CLICK ? true : false,
                 /** Timestamp */
                 $timestamp
             ];
 
-            $ip        = $this->createIP($ip);                     //Получаем или создаем IP
+            $ipId = $this->createIP($ip);                     //Получаем или создаем IP
             $userAgent = $this->createUserAgent($md5, $userAgent); //Получаем или создаем UserAgent
             $utmSource = $this->createUTMSource($utmSource);       //Получаем или создаем UTMSource
-            $target    = $this->createTarget($target);             //Получаем или создаем Target
-            $partner   = $this->createPartner($partner);           //Получаем или создаем Partner
+            $target = $this->createTarget($target);             //Получаем или создаем Target
+            $partner = $this->createPartner($partner);           //Получаем или создаем Partner
+
+            $valuesArr = [
+                'view' => $view,
+                'click' => $click,
+                'item' => $item,
+                'category' => $category,
+                'userAgent' => $userAgent,
+                'ip' => $ipId,
+                'utmSource' => $utmSource,
+                'target' => $target,
+                'partner' => $partner,
+                'created_at' => $created_at,
+            ];
 
             if ($this->getInsertIds()) {
                 $columns = [
@@ -92,16 +111,13 @@ trait StatsTrait
                 $data = [];
                 foreach ($this->getInsertIds() as $insertId) {
                     $data[] = [
-                        $view, $click, $insertId, $category, $userAgent, $ip, $utmSource, $target, $partner, $created_at
+                        $view, $click, $insertId, $category, $userAgent, $ipId, $utmSource, $target, $partner, $created_at
                     ];
                 }
                 $stat = Yii::$app->statsDb->createCommand()->batchInsert(Stats::tableName(), $columns, $data);
             } else {
                 $stat = Yii::$app->statsDb->createCommand()->insert(
-                    Stats::tableName(), compact(
-                        'view', 'click', 'item', 'category', 'userAgent', 'ip', 'utmSource',
-                        'target', 'partner', 'created_at'
-                    )
+                    Stats::tableName(), $valuesArr
                 );
             }
             if (!$stat->execute()) {
@@ -114,6 +130,7 @@ trait StatsTrait
                     true;
             }
         } catch (\Exception $exception) {
+            $this->error = $exception->getMessage();
             LogHelper::setError(
                 $exception
             );
@@ -161,7 +178,8 @@ trait StatsTrait
      */
     public function createIP($ip)
     {
-        if ($ipModel = StatsIP::find()->byIP(inet_pton($ip))->one()) {
+        $ptonIp = @inet_pton($ip);
+        if ($ptonIp && $ipModel = StatsIP::find()->byIP($ptonIp)->one()) {
             return $ipModel->id;
         } else {
             if ($ipModel = new StatsIP(compact('ip'))) {
@@ -268,11 +286,12 @@ trait StatsTrait
         $request,
         $timestamp,
         $category = 'news',
-        $action   = 'view',
+        $action = 'view',
         $utmSource = null,
         $partner = null,
-        $target  = null
-    ) {
+        $target = null
+    )
+    {
         return $this->insertStat(
             $ip, $request, $timestamp, $category, $action, $utmSource, $target, $partner
         );
