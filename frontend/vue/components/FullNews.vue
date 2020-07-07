@@ -580,6 +580,10 @@
 
 <style scoped>
 
+    .teaser-left, .teaser-right {
+        transition: .05s
+    }
+
     .content {
         -ms-flex-wrap: wrap;
         flex-wrap: wrap;
