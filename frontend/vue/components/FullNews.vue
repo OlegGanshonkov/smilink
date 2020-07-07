@@ -2,7 +2,7 @@
     <div>
         <layout-head></layout-head>
 
-        <div v-if="$isMobile()">
+        <div class="mobile" v-if="$isMobile()">
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum">
@@ -82,7 +82,7 @@
                 </div>
             </div>
         </div>
-        <div v-else>
+        <div class="desktop" v-else>
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum">
@@ -552,8 +552,17 @@
                     '                                    t.parentNode.insertBefore(s, t);\n' +
                     '                                })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex8.after(scriptYandex8Source);
-
             }
+            $(document).scroll(function() {
+                if ($(this).scrollTop() > 135) {
+                    $('.desktop #teaserBlockLeft').css('position',  'relative');
+                    $('.desktop #teaserBlockRight').css('position', 'relative');
+                    if ($(".desktop #content_container").height() > $(this).scrollTop() - 240) {
+                        $('.desktop #teaserBlockLeft').css('top',   $(this).scrollTop() - 120);
+                        $('.desktop #teaserBlockRight').css('top',  $(this).scrollTop() - 120);
+                    }
+                }
+            });
         }
     }
 </script>

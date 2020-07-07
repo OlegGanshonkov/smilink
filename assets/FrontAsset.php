@@ -22,8 +22,13 @@ class FrontAsset extends AssetBundle
     public $css = [
         'css/bootstrap.min.css'
     ];
+
     public $js = [
-        'js/app.js'
+        'js/app.js',
+    ];
+
+    public $depends = [
+        'yii\web\YiiAsset',
     ];
 
     public $publishOptions = [

@@ -101,14 +101,7 @@ class TeaserSearch extends Teaser
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
-                    if (
-                        isset(Yii::$app->request->queryParams['page']) &&
-                        Yii::$app->request->queryParams['page'] == 'fullNews'
-                    ) {
-                        $query->limit(19);
-                    } else {
-                        $query->limit(9);
-                    }
+                    $query->limit(9);
                 } else {
                     $query->limit(4);
                 }
@@ -117,14 +110,7 @@ class TeaserSearch extends Teaser
                 $query->orderBy(['teaser.id' => SORT_ASC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
-                    if (
-                        isset(Yii::$app->request->queryParams['page'])
-                        && Yii::$app->request->queryParams['page'] == 'fullNews'
-                    ) {
-                        $query->limit(20);
-                    } else {
-                        $query->limit(9);
-                    }
+                    $query->limit(10);
                 } else {
                     $query->limit(3);
                 }
