@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="header">
         <div v-if="$isMobile()">
             <div class="smn_spy" data-name="adfox_id_adfox_159186982042324838">
                 <div id="adfox_159186982042324838"></div>

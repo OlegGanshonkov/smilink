@@ -2,7 +2,7 @@
     <div>
         <layout-head></layout-head>
 
-        <div class="mobile" v-if="$isMobile()">
+        <div v-if="$isMobile()">
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum">
@@ -82,7 +82,7 @@
                 </div>
             </div>
         </div>
-        <div class="desktop" v-else>
+        <div v-else>
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum">
@@ -94,7 +94,7 @@
                         <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smn24_id_teaserBlockLeft">
                             <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                         </div>
-                        <div v-else class="smn_spy" data-name="smn24_id_teaserBlockLeft">
+                        <div v-else class="smn_spy teaser-left" data-name="smn24_id_teaserBlockLeft">
                             <teaser-block-left v-if="teasers" :teasers="teasers[5]"></teaser-block-left>
                         </div>
 
@@ -191,7 +191,7 @@
                     <!--<div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
                         <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
                     </div>-->
-                    <div class="smn_spy" data-name="smn24_id_teaserBlockBottomRight">
+                    <div class="smn_spy teaser-right" data-name="smn24_id_teaserBlockBottomRight">
                         <teaser-block-bottom-right v-if="teasers" :teasers="teasers[1]"></teaser-block-bottom-right>
                     </div>
                 </div>
@@ -294,18 +294,18 @@
         mounted() {
             let vm = this;
 
-            if (typeof vm.$route.query['utm_source'] === 'string') {
-                $(document).scroll(function() {
-                    if ($(this).scrollTop() > 135) {
-                        $('.desktop #teaserBlockLeft').css('position',  'relative');
-                        $('.desktop #teaserBlockRight').css('position', 'relative');
-                        if ($(".desktop #content_container").height() > $(this).scrollTop() - 240) {
-                            $('.desktop #teaserBlockLeft').css('top',   $(this).scrollTop() - 120);
-                            $('.desktop #teaserBlockRight').css('top',  $(this).scrollTop() - 120);
-                        }
+            $(document).scroll(function() {
+                if ($(this).scrollTop() > $(".header").height()) {
+                    $('.teaser-left').css('position',  'relative');
+                    $('.teaser-right').css('position', 'relative');
+                    if (
+                        $("#content_container").height() > $(this).scrollTop() - $(".header").height()
+                    ) {
+                        $('.teaser-left').css('top',   $(this).scrollTop() - $(".header").height());
+                        $('.teaser-right').css('top',  $(this).scrollTop() - $(".header").height());
                     }
-                });
-            }
+                }
+            });
 
             vm.$store.commit('setNewsId', {newsId: vm.newsId});
             vm.$store.commit('setParamsQuery', {paramsQuery: vm.$route.query});
