@@ -581,7 +581,7 @@
 <style scoped>
 
     .teaser-left, .teaser-right {
-        transition: .05s
+        transition: .5s
     }
 
     .content {
