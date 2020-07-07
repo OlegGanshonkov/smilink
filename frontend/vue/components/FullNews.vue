@@ -281,10 +281,31 @@
                     teaserStr += '</a></div>';
                 }
                 return teaserStr;
+            },
+            hasQueryParams(param) {
+                location.search.substr(1)
+                    .split("&")
+                    .some(function(item) {
+                        return item.split("=")[0] == param
+                    })
+                return false;
             }
         },
         mounted() {
             let vm = this;
+
+            if (typeof vm.$route.query['utm_source'] === 'string') {
+                $(document).scroll(function() {
+                    if ($(this).scrollTop() > 135) {
+                        $('.desktop #teaserBlockLeft').css('position',  'relative');
+                        $('.desktop #teaserBlockRight').css('position', 'relative');
+                        if ($(".desktop #content_container").height() > $(this).scrollTop() - 240) {
+                            $('.desktop #teaserBlockLeft').css('top',   $(this).scrollTop() - 120);
+                            $('.desktop #teaserBlockRight').css('top',  $(this).scrollTop() - 120);
+                        }
+                    }
+                });
+            }
 
             vm.$store.commit('setNewsId', {newsId: vm.newsId});
             vm.$store.commit('setParamsQuery', {paramsQuery: vm.$route.query});
@@ -294,7 +315,7 @@
             request.then(function (response) {
                 vm.news = response.data;
 
-                let requestTeasers = axios.get('/api/v1/' + 'teaser?page=fullNews', {params: vm.$route.query});
+                let requestTeasers = axios.get('/api/v1/' + 'teaser', {params: vm.$route.query});
                 requestTeasers.then(function (response) {
                     vm.teasers = response.data;
                     vm.replaceTeaserInText();
@@ -553,16 +574,6 @@
                     '                                })(this, this.document, "yandexContextAsyncCallbacks");';
                 scriptYandex8.after(scriptYandex8Source);
             }
-            $(document).scroll(function() {
-                if ($(this).scrollTop() > 135) {
-                    $('.desktop #teaserBlockLeft').css('position',  'relative');
-                    $('.desktop #teaserBlockRight').css('position', 'relative');
-                    if ($(".desktop #content_container").height() > $(this).scrollTop() - 240) {
-                        $('.desktop #teaserBlockLeft').css('top',   $(this).scrollTop() - 120);
-                        $('.desktop #teaserBlockRight').css('top',  $(this).scrollTop() - 120);
-                    }
-                }
-            });
         }
     }
 </script>
