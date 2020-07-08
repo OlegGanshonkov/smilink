@@ -107,7 +107,7 @@ class TeaserSearch extends Teaser
                 }
                 break;
             case self::BLOCK_TYPE_TOP_RIGHT:
-                $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
                     $query->limit(10);
@@ -116,7 +116,7 @@ class TeaserSearch extends Teaser
                 }
                 break;
             case self::BLOCK_TYPE_BOTTOM_RIGHT:
-                $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
                     $query->limit(9);
@@ -138,7 +138,7 @@ class TeaserSearch extends Teaser
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 break;
             case Teaser::BLOCK_TYPE_IN_TEXT:
-                $query->orderBy(['teaser.id' => SORT_ASC]);
+                $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 $query->limit(5);
                 break;
