@@ -144,7 +144,7 @@ class UpdateStatController extends Controller
      * @param string $interval
      * @return bool
      */
-    public function actionSetUnique($limit = 10000, $interval = '')
+    public function actionSetUnique($limit = 400000, $interval = '')
     {
         $start = microtime(true);
 
@@ -249,7 +249,7 @@ class UpdateStatController extends Controller
 
         $stat->groupBy(
             'item, ip, userAgent, utmSource, target'
-        );
+        )->having(['uniqueView' => false]);
 
         if ($limit) {
             $stat->limit($limit);
