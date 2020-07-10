@@ -89,6 +89,7 @@ trait StatsTrait
             $utmSource = $this->createUTMSource($utmSource);       //Получаем или создаем UTMSource
             $target = $this->createTarget($target);             //Получаем или создаем Target
             $partner = $this->createPartner($partner);           //Получаем или создаем Partner
+            $dateYmd = date('Ymd', $created_at);
 
             $valuesArr = [
                 'view' => $view,
@@ -101,17 +102,18 @@ trait StatsTrait
                 'target' => $target,
                 'partner' => $partner,
                 'created_at' => $created_at,
+                'dateYmd' => $dateYmd,
             ];
 
             if ($this->getInsertIds()) {
                 $columns = [
                     'view', 'click', 'item', 'category', 'userAgent', 'ip', 'utmSource', 'target',
-                    'partner', 'created_at'
+                    'partner', 'created_at', 'dateYmd'
                 ];
                 $data = [];
                 foreach ($this->getInsertIds() as $insertId) {
                     $data[] = [
-                        $view, $click, $insertId, $category, $userAgent, $ipId, $utmSource, $target, $partner, $created_at
+                        $view, $click, $insertId, $category, $userAgent, $ipId, $utmSource, $target, $partner, $created_at, $dateYmd
                     ];
                 }
                 $stat = Yii::$app->statsDb->createCommand()->batchInsert(Stats::tableName(), $columns, $data);

@@ -23,6 +23,7 @@ use yii\helpers\ArrayHelper;
  * @property integer $target Target (Метка/Цель)
  * @property integer $partner Partner (Партнер)
  * @property integer $created_at
+ * @property integer $dateYmd
  *
  * @property Model $recordItem
  * @property StatsUserAgent $userAgentItem
@@ -145,7 +146,8 @@ class Stats extends StatsActiveRecord
             ],
             [
                 'created_at', 'safe', 'on' => self::SCENARIO_HISTORY
-            ]
+            ],
+            [['dateYmd'], 'integer']
         ];
     }
 
@@ -161,11 +163,11 @@ class Stats extends StatsActiveRecord
             'uniqueView' => 'Уник. показы',
             'click' => 'Клики',
             'uniqueClick' => 'Уник. клики',
-            'utmSource'  => 'UTM источник',
-            'target'  => 'Метка',
-            'partner'   => 'Партнёр',
-            'date'   => 'Дата',
-            'ctr'   => 'CTR'
+            'utmSource' => 'UTM источник',
+            'target' => 'Метка',
+            'partner' => 'Партнёр',
+            'date' => 'Дата',
+            'ctr' => 'CTR'
         ];
     }
 
@@ -177,7 +179,8 @@ class Stats extends StatsActiveRecord
         $scenarios = parent::scenarios();
 
         $scenarios[self::SCENARIO_HISTORY] = [
-            'history', 'click', 'uniqueClick', 'view', 'uniqueView', 'category', 'utmSource', 'target', 'ctr', 'partner'
+            'history', 'click', 'uniqueClick', 'view', 'uniqueView', 'category', 'utmSource', 'target', 'ctr', 'partner',
+            'dateYmd', 'ip', 'userAgent'
         ];
 
         return $scenarios;
