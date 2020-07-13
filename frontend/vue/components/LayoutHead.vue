@@ -99,7 +99,6 @@
                 ],
                 exchange: null,
                 currentDate: null,
-                hideExternalTeaser: false
             }
         },
         methods: {
@@ -107,12 +106,16 @@
                 return decodeURIComponent((str + '').replace(/\+/g, '%20'));
             },
         },
+        computed: {
+            hideExternalTeaser: function () {
+                return this.$store.state.hideExternalTeaser;
+            }
+        },
         mounted() {
             let vm = this;
             vm.exchange = JSON.parse(vm.urlDecode(vm.$root.exchange));
             vm.currentDate = vm.urlDecode(vm.$root.currentDate);
 
-            vm.hideExternalTeaser = vm.$store.hideExternalTeaser;
 
             let scriptAdfox_1591 = document.getElementById('adfox_159186982042324838');
             let scriptAdfox_1591Source = document.createElement('script');
