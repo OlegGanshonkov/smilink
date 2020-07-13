@@ -40,13 +40,6 @@
                     </div>
                     <!-- if not hided external teasers -->
                     <div v-if="!teasers.hideExternalTeaser" class="cont_colum">
-                        <div style="margin-bottom: 15px;">
-                            <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-12">
-                                <!-- Yandex.RTB R-A-584591-12 -->
-                                <div id="yandex_rtb_R-A-584591-12"></div>
-                            </div>
-                        </div>
-
                         <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC919625">
                             <!-- Composite Start -->
                             <div id="M584751ScriptRootC919625"></div>
@@ -147,13 +140,6 @@
                     </div>
 
                     <div v-if="!teasers.hideExternalTeaser" class="cont_colum">
-                        <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-2">
-                            <div style="margin-bottom: 15px;">
-                                <!-- Yandex.RTB R-A-584591-2 -->
-                                <div id="yandex_rtb_R-A-584591-2"></div>
-                            </div>
-                        </div>
-
                         <div class="smn_spy" data-name="smi2_id_unit_95806">
                             <div id="unit_95806"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
                         </div>
@@ -213,11 +199,6 @@
                     </div>
                 </div>
                 <div class="full_center">
-                    <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-5">
-                        <!-- Yandex.RTB R-A-584591-5 -->
-                        <div id="yandex_rtb_R-A-584591-5"></div>
-                    </div>
-
                     <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95807">
                         <div id="unit_95807"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
                     </div>

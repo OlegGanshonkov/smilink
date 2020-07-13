@@ -31,13 +31,6 @@
                     </div>
 
                     <div class="cont_colum">
-                        <div style="margin-bottom: 15px;">
-                            <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-12">
-                                <!-- Yandex.RTB R-A-584591-12 -->
-                                <div id="yandex_rtb_R-A-584591-12"></div>
-                            </div>
-                        </div>
-
                         <div class="colum_cont">
                             <ul id="content_container" class="ul_center_colum">
                                 <li>
@@ -108,11 +101,6 @@
                                 <!-- Composite End -->
                             </div>
                         </div>
-
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-7">
-                            <!-- Yandex.RTB R-A-584591-7 -->
-                            <div id="yandex_rtb_R-A-584591-7"></div>
-                        </div>
                     </div>
                 </div>
 
@@ -135,13 +123,6 @@
                     </div>
 
                     <div class="cont_colum">
-                        <div style="margin-bottom: 15px;">
-                            <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-2">
-                                <!-- Yandex.RTB R-A-584591-2 -->
-                                <div id="yandex_rtb_R-A-584591-2"></div>
-                            </div>
-                        </div>
-
                         <div class="colum_cont">
                             <ul id="content_container" class="ul_center_colum">
                                 <li>
@@ -180,11 +161,6 @@
                         <div class="smn_spy" data-name="smi2_id_unit_95619">
                             <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
-                    </div>
-
-                    <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-6">
-                        <!-- Yandex.RTB R-A-584591-6 -->
-                        <div id="yandex_rtb_R-A-584591-6"></div>
                     </div>
                 </div>
                 <div v-else class="colum colum_right">

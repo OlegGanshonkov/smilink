@@ -4,10 +4,6 @@
             <div v-if="!hideExternalTeaser" class="smn_spy" data-name="adfox_id_adfox_159186982042324838">
                 <div id="adfox_159186982042324838"></div>
             </div>
-            <div v-if="!hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-11">
-                <!-- Yandex.RTB R-A-584591-11 -->
-                <div id="yandex_rtb_R-A-584591-11"></div>
-            </div>
             <div class="content_top">
                 <div class="head">
                     <div id="logo">

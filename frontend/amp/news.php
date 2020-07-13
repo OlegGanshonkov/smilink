@@ -52,10 +52,6 @@ if ($curl = curl_init()) {
         </div>
 
         <div class="cont_colum">
-            <div style="margin-bottom: 15px;">
-                <!-- Yandex.RTB R-A-584591-12 -->
-                <div id="yandex_rtb_R-A-584591-12"></div>
-            </div>
             <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockCenter">
                 <?= $this->render('_teaserCenter', ['teasers' => $teasers->{2}]); ?>
             </div>
