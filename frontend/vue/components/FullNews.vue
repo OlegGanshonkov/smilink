@@ -319,6 +319,7 @@
                 requestTeasers.then(function (response) {
                     vm.teasers = response.data;
                     vm.replaceTeaserInText();
+                    vm.$store.commit('setHideExternalTeaser', vm.teasers.hideExternalTeaser);
                 });
             })
 

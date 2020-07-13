@@ -1,10 +1,10 @@
 <template>
     <div class="header">
         <div v-if="$isMobile()">
-            <div class="smn_spy" data-name="adfox_id_adfox_159186982042324838">
+            <div v-if="!hideExternalTeaser" class="smn_spy" data-name="adfox_id_adfox_159186982042324838">
                 <div id="adfox_159186982042324838"></div>
             </div>
-            <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-11">
+            <div v-if="!hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-11">
                 <!-- Yandex.RTB R-A-584591-11 -->
                 <div id="yandex_rtb_R-A-584591-11"></div>
             </div>
@@ -31,10 +31,10 @@
             </div>
         </div>
         <div v-else>
-            <div class="smn_spy" data-name="adfox_id_adfox_159186982042324838">
+            <div v-if="!hideExternalTeaser" class="smn_spy" data-name="adfox_id_adfox_159186982042324838">
                 <div id="adfox_159186982042324838"></div>
             </div>
-            <div class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-1">
+            <div v-if="!hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-1">
                 <!-- yandex_rtb_R-A-584591-1 -->
                 <div id="yandex_rtb_R-A-584591-1"></div>
             </div>
@@ -98,7 +98,8 @@
                     }
                 ],
                 exchange: null,
-                currentDate: null
+                currentDate: null,
+                hideExternalTeaser: false
             }
         },
         methods: {
@@ -111,6 +112,7 @@
             vm.exchange = JSON.parse(vm.urlDecode(vm.$root.exchange));
             vm.currentDate = vm.urlDecode(vm.$root.currentDate);
 
+            vm.hideExternalTeaser = vm.$store.hideExternalTeaser;
 
             let scriptAdfox_1591 = document.getElementById('adfox_159186982042324838');
             let scriptAdfox_1591Source = document.createElement('script');

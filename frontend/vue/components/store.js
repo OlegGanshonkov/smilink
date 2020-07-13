@@ -14,6 +14,7 @@ export default new Vuex.Store({
         iframeHasFocusAcquired: false,
         iframeEvent: null,
         iframeAllShadow: [],
+        hideExternalTeaser: false,
     },
     mutations: {
         setNewsId(state, value) {
@@ -30,6 +31,9 @@ export default new Vuex.Store({
         },
         setFirstBlur(state, value) {
             state.iframeFirstBlur = !!value;
+        },
+        setHideExternalTeaser(state, value) {
+            state.hideExternalTeaser = value;
         },
         setHasFocusAcquired(state, value) {
             state.iframeHasFocusAcquired = !!value;

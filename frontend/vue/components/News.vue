@@ -308,6 +308,7 @@
             });
             requestTeasers.then(function (response) {
                 vm.teasers = response.data;
+                vm.$store.commit('setHideExternalTeaser', vm.teasers.hideExternalTeaser);
             });
 
             // Подгрузка сторонних ресурсов
