@@ -70,6 +70,11 @@ class StatController extends Controller
         $utm_source = ArrayHelper::getValue($post, 'params.utm_source');
         $target = ArrayHelper::getValue($post, 'target');
         $newsType = ArrayHelper::getValue($post, 'newsType');
+        if ($newsType == 4) {
+            $newsType = Stats::ITEM_CATEGORY_NEWS_CLICK_OUT;
+        } elseif ($newsType == 5) {
+            $newsType = Stats::ITEM_CATEGORY_FULL_NEWS_CLICK_OUT;
+        }
 
         $model = News::findOne($id);
         if ($model === null) {
@@ -80,7 +85,7 @@ class StatController extends Controller
             $_SERVER['REMOTE_ADDR'],
             \Yii::$app->request,
             (new \DateTime())->getTimestamp(),
-            $newsType == 1 ? Stats::ITEM_CATEGORY_NEWS : Stats::ITEM_CATEGORY_FULL_NEWS,
+            $newsType,
             Stats::ACTION_CLICK,
             $utm_source,
             $target,

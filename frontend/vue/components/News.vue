@@ -296,7 +296,7 @@
 
             vm.$store.commit('setNewsId', {newsId: vm.newsId});
             vm.$store.commit('setParamsQuery', {paramsQuery: vm.$route.query});
-            vm.$store.commit('setNewsType', {newsType: 1});
+            vm.$store.commit('setNewsType', {newsType: 4});
 
             let request = axios.get('/api/v1/' + 'news/' + vm.newsId, {params: vm.$route.query});
             request.then(function (response) {

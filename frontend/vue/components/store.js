@@ -7,7 +7,7 @@ export default new Vuex.Store({
     state: {
         newsId: null,
         paramsQuery: null,
-        newsType: 1, // 1 - news, 2 - full
+        newsType: 4, // 1 - news, 2 - full, 4 - news_out, 5 - full_news_out
         // spy
         iframeIsOverIFrame: false,
         iframeFirstBlur: false,

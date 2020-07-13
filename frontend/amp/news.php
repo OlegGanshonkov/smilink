@@ -121,7 +121,7 @@ if ($curl = curl_init()) {
                 "id": "<?= $newsId; ?>",
                 "params": <?= json_encode(Yii::$app->request->queryParams); ?>,
                 "target": "${blockName}",
-                "newsType": "1"
+                "newsType": "4"
             },
             "transport": {
                 "beacon": true,

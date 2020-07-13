@@ -40,6 +40,8 @@ class Stats extends StatsActiveRecord
     const ITEM_CATEGORY_NEWS = 'news';
     const ITEM_CATEGORY_FULL_NEWS = 'full_news';
     const ITEM_CATEGORY_TEASER = 'teaser';
+    const ITEM_CATEGORY_NEWS_CLICK_OUT = 'news_out';
+    const ITEM_CATEGORY_FULL_NEWS_CLICK_OUT = 'full_news_out';
 
     /**
      * Действие
@@ -120,6 +122,8 @@ class Stats extends StatsActiveRecord
                     self::ITEM_CATEGORY_NEWS,
                     self::ITEM_CATEGORY_FULL_NEWS,
                     self::ITEM_CATEGORY_TEASER,
+                    self::ITEM_CATEGORY_NEWS_CLICK_OUT,
+                    self::ITEM_CATEGORY_FULL_NEWS_CLICK_OUT,
                 ],
             ],
             [
@@ -208,6 +212,8 @@ class Stats extends StatsActiveRecord
             self::ITEM_CATEGORY_FULL_NEWS => 'Новости (FULL NEWS)',
             self::ITEM_CATEGORY_NEWS => 'Новости (NEWS)',
             self::ITEM_CATEGORY_TEASER => 'Тизеры',
+            self::ITEM_CATEGORY_NEWS_CLICK_OUT => 'Клик по внешним блокам с (NEWS)',
+            self::ITEM_CATEGORY_FULL_NEWS_CLICK_OUT => 'Клик по внешним блокам с (FULL NEWS)',
         ];
         if ($name) {
             return $category[$name];
@@ -229,6 +235,8 @@ class Stats extends StatsActiveRecord
             self::ITEM_CATEGORY_FULL_NEWS => 'info',
             self::ITEM_CATEGORY_NEWS => 'success',
             self::ITEM_CATEGORY_TEASER => 'danger',
+            self::ITEM_CATEGORY_FULL_NEWS_CLICK_OUT => 'info',
+            self::ITEM_CATEGORY_NEWS_CLICK_OUT => 'success',
         ];
         return $category[$name];
     }
