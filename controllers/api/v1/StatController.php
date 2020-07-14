@@ -70,10 +70,12 @@ class StatController extends Controller
         $utm_source = ArrayHelper::getValue($post, 'params.utm_source');
         $target = ArrayHelper::getValue($post, 'target');
         $newsType = ArrayHelper::getValue($post, 'newsType');
-        if ($newsType == 4) {
+        if ($newsType == 4 || $newsType == 1) {
             $newsType = Stats::ITEM_CATEGORY_NEWS_CLICK_OUT;
-        } elseif ($newsType == 5) {
+        } elseif ($newsType == 5 || $newsType == 2) {
             $newsType = Stats::ITEM_CATEGORY_FULL_NEWS_CLICK_OUT;
+        } else {
+            $newsType = Stats::ITEM_CATEGORY_NEWS_CLICK_OUT;
         }
 
         $model = News::findOne($id);
