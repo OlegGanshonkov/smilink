@@ -30,10 +30,6 @@
             <div v-if="!hideExternalTeaser" class="smn_spy" data-name="adfox_id_adfox_159186982042324838">
                 <div id="adfox_159186982042324838"></div>
             </div>
-            <div v-if="!hideExternalTeaser" class="smn_spy" data-name="yandexRtb_id_yandex_rtb_R-A-584591-1">
-                <!-- yandex_rtb_R-A-584591-1 -->
-                <div id="yandex_rtb_R-A-584591-1"></div>
-            </div>
             <div class="content_top">
                 <div class="head">
                     <div id="logo">
@@ -125,50 +121,6 @@
                 '    }\n' +
                 '}); ';
             scriptAdfox_1591.after(scriptAdfox_1591Source);
-
-            if (vm.$isMobile()) {
-                let scriptYandex11 = document.getElementById('yandex_rtb_R-A-584591-11');
-                let scriptYandex11Source = document.createElement('script');
-                scriptYandex11Source.innerHTML = '(function(w, d, n, s, t) {\n' +
-                    '                w[n] = w[n] || [];\n' +
-                    '                w[n].push(function() {\n' +
-                    '                    Ya.Context.AdvManager.render({\n' +
-                    '                        blockId: "R-A-584591-11",\n' +
-                    '                        renderTo: "yandex_rtb_R-A-584591-11",\n' +
-                    '                        async: true\n' +
-                    '                    });\n' +
-                    '                });\n' +
-                    '                t = d.getElementsByTagName("script")[0];\n' +
-                    '                s = d.createElement("script");\n' +
-                    '                s.type = "text/javascript";\n' +
-                    '                s.src = "//an.yandex.ru/system/context.js";\n' +
-                    '                s.async = true;\n' +
-                    '                t.parentNode.insertBefore(s, t);\n' +
-                    '            })(this, this.document, "yandexContextAsyncCallbacks");';
-                scriptYandex11.after(scriptYandex11Source);
-
-
-            } else {
-                let scriptYandex1 = document.getElementById('yandex_rtb_R-A-584591-1');
-                let scriptYandex1Source = document.createElement('script');
-                scriptYandex1Source.innerHTML = '(function(w, d, n, s, t) {\n' +
-                    '                    w[n] = w[n] || [];\n' +
-                    '                    w[n].push(function() {\n' +
-                    '                        Ya.Context.AdvManager.render({\n' +
-                    '                            blockId: "R-A-584591-1",\n' +
-                    '                            renderTo: "yandex_rtb_R-A-584591-1",\n' +
-                    '                            async: true\n' +
-                    '                        });\n' +
-                    '                    });\n' +
-                    '                    t = d.getElementsByTagName("script")[0];\n' +
-                    '                    s = d.createElement("script");\n' +
-                    '                    s.type = "text/javascript";\n' +
-                    '                    s.src = "//an.yandex.ru/system/context.js";\n' +
-                    '                    s.async = true;\n' +
-                    '                    t.parentNode.insertBefore(s, t);\n' +
-                    '                })(this, this.document, "yandexContextAsyncCallbacks");';
-                scriptYandex1.after(scriptYandex1Source);
-            }
         }
     }
 </script>
