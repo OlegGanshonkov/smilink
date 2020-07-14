@@ -149,12 +149,11 @@
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
 
-                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906911">
+                        <div class="smn_spy" data-name="smi2_id_unit_96083">
                             <!-- Composite Start -->
-                            <div id="M584751ScriptRootC906911"></div>
+                            <div id="unit_96083"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
                             <!-- Composite End -->
                         </div>
-
                     </div>
                     <div v-else class="cont_colum">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
@@ -357,11 +356,14 @@
                     scriptSecond.after(scriptSecondSource);
                 }
 
-                let script5 = document.getElementById('M584751ScriptRootC906911');
-                let script5Source = document.createElement('script');
-                script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906911.js');
-                script5Source.async = true;
-                script5.after(script5Source);
+                var smi2_96083_source = document.createElement('script');
+                smi2_96083_source.type = 'text/javascript';
+                smi2_96083_source.async = true;
+                smi2_96083_source.src = '//smi2.ru/data/js/96083.js';
+                smi2_96083_source.charset = 'utf-8';
+                var smi2_95806 = document.getElementsByTagName('script')[0];
+                smi2_95806.parentNode.insertBefore(smi2_96083_source, smi2_95806);
+
 
                 let script6 = document.getElementById('M584751ScriptRootC906908');
                 let script6Source = document.createElement('script');
