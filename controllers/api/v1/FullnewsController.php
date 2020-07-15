@@ -8,6 +8,7 @@ use app\modules\panel\models\NewsSearch;
 use app\modules\panel\models\Stats;
 use app\modules\panel\models\Teaser;
 use yii\helpers\ArrayHelper;
+use yii\rest\IndexAction;
 use yii\rest\ViewAction;
 use yii\web\NotFoundHttpException;
 
@@ -44,6 +45,17 @@ class FullnewsController extends BaseApiController
                 },
                 'modelClass' => News::class
             ],
+            'amp-view' => [
+                'class' => ViewAction::class,
+                'findModel' => function ($id) {
+                    return array_merge(
+                        $this->findAmpModel($id)->toArray(), [
+                            'countsTeaser' => Teaser::find()->count()
+                        ]
+                    );
+                },
+                'modelClass' => News::class
+            ],
         ];
     }
 
@@ -54,6 +66,7 @@ class FullnewsController extends BaseApiController
     {
         return [
             'view' => ['get'],
+            'amp-view' => ['get'],
             'stat' => ['post'],
         ];
     }
@@ -119,12 +132,51 @@ class FullnewsController extends BaseApiController
     {
         $code = '<div style="padding: 10px 0px;"><div id="M584751ScriptRootC918257"></div></div>';
         preg_match_all("#<p>(.*)</p>#", $model->content, $matches);
-        if ($matches){
+        if ($matches) {
             $p = count(ArrayHelper::getValue($matches, '0'));
             $num = round($p / 2);
             $newP = ArrayHelper::getValue($matches[0], $num - 1);
             $model->content = str_replace($newP, $newP . $code, $model->content);
         }
+    }
+
+    /**
+     * @param $id
+     * @return News
+     * @throws NotFoundHttpException
+     */
+    public function findAmpModel($id)
+    {
+        /** @var News $model */
+        $model = $this->modelClass::findOne($id);
+        if ($model === null) {
+            throw new NotFoundHttpException();
+        }
+        $utm_source = \Yii::$app->request->get('utm_source');
+        $target = \Yii::$app->request->get('target');
+
+        $model->setCode('
+            <amp-ad type="smi2"
+                width="auto"
+                height="330"
+                layout="fixed-height"
+                data-blockid="95796">
+            </amp-ad>');
+        $model->addCodeInText();
+
+        $model->insertStat(
+            $_SERVER['REMOTE_ADDR'],
+            \Yii::$app->request,
+            (new \DateTime())->getTimestamp(),
+            Stats::ITEM_CATEGORY_FULL_NEWS,
+            Stats::ACTION_VIEW,
+            $utm_source,
+            $target,
+            $target //for partner
+        );
+
+
+        return $model;
     }
 
 }

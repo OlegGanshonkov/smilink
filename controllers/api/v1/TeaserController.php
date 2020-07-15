@@ -35,6 +35,13 @@ class TeaserController extends BaseApiController
                     return $this->searchTeasers();
                 }
             ],
+            'amp' => [
+                'class' => 'yii\rest\IndexAction',
+                'modelClass' => $this->modelClass,
+                'prepareDataProvider' => function () {
+                    return $this->searchAmpTeasers();
+                }
+            ],
         ];
     }
 
@@ -45,6 +52,7 @@ class TeaserController extends BaseApiController
     {
         return [
             'index' => ['get'],
+            'amp' => ['get'],
             'stat' => ['post'],
         ];
     }
@@ -96,7 +104,7 @@ class TeaserController extends BaseApiController
                 } else {
                     $result[$key] =
                         isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
-                        $searchModel->searchFront();
+                            $searchModel->searchFront();
                 }
             } else {
                 $result[$key] =
@@ -123,6 +131,10 @@ class TeaserController extends BaseApiController
         return $result;
     }
 
+    /**
+     * @return mixed
+     * @throws NotFoundHttpException
+     */
     public function actionStat()
     {
         $post = json_decode(file_get_contents('php://input'), true);
@@ -142,5 +154,17 @@ class TeaserController extends BaseApiController
             Stats::ACTION_CLICK,
             $utm_source
         );
+    }
+
+
+    /**
+     * @return array
+     */
+    protected function searchAmpTeasers()
+    {
+        /** @var TeaserSearch $searchModel */
+        $searchModel = new $this->modelClass();
+        $offset = \Yii::$app->request->get('offset');
+        return $searchModel->searchFront(false, $offset);
     }
 }

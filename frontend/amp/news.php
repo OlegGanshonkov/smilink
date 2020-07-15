@@ -16,28 +16,46 @@ if ($curl = curl_init()) {
     $news = $news ? json_decode($news) : null;
 }
 if ($curl = curl_init()) {
-    $curlUrl = Url::base(true) . '/api/v1/' . 'teaser';
+    $curlUrl = Url::base(true) . '/api/v1/' . 'teaser/amp';
     curl_setopt($curl, CURLOPT_URL, $curlUrl);
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
     $teasers = curl_exec($curl);
     $teasers = $teasers ? json_decode($teasers) : null;
+
+    $ampBlockUp = array_slice($teasers,0,2);
+    $blockLeft = array_slice($teasers, 2);
 }
 ?>
 
 <div class="content">
     <div class="colum colum_left">
         <div class="cont_colum">
-            <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockLeft">
-                <?= $this->render('_teaserLeft', ['teasers' => $teasers->{1}]); ?>
+            <div class="colum_cont">
+                <div class="smn_spy" data-vars-block-name="smi2_id_95796">
+                    <amp-ad type="smi2"
+                            width="auto"
+                            height="330"
+                            layout="fixed-height"
+                            data-blockid="95796">
+                    </amp-ad>
+                </div>
             </div>
 
             <div class="colum_cont">
-                <!-- EXT Code -->
+                <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockLeft">
+                    <?= $this->render('_teaserLeft', ['teasers' => $blockLeft]); ?>
+                </div>
             </div>
         </div>
     </div>
 
+
     <div class="colum colum_center">
+        <div>
+            <div class="smn_spy" data-vars-block-name="smn24_id_teaserAmpBlockUp">
+                <?= $this->render('_teaserAmpBlockUp', ['teasers' => $ampBlockUp]); ?>
+            </div>
+        </div>
         <div class="center_img"
              on="tap:AMP.navigateTo(url='/amp/fullnews/<?= $news->id; ?>', target='_blank')"
              tabindex="0" role="button"
@@ -53,7 +71,7 @@ if ($curl = curl_init()) {
 
         <div class="cont_colum">
             <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockCenter">
-                <?= $this->render('_teaserCenter', ['teasers' => $teasers->{2}]); ?>
+
             </div>
 
         </div>

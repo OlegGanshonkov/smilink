@@ -52,6 +52,7 @@ class Teaser extends \yii\db\ActiveRecord
     const BLOCK_TYPE_BOTTOM_RIGHT = 4;
     const BLOCK_TYPE_TOP_RIGHT = 5;
     const BLOCK_TYPE_BOTTOM_CENTER = 6;
+    const BLOCK_TYPE_AMP = 7;
     const BLOCK_TYPES = [
         self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
         self::BLOCK_TYPE_CENTER => 'blockTypeCenter',
@@ -59,6 +60,7 @@ class Teaser extends \yii\db\ActiveRecord
         self::BLOCK_TYPE_BOTTOM_RIGHT => 'blockTypeBottomRight',
         self::BLOCK_TYPE_BOTTOM_CENTER => 'blockTypeBottomCenter',
         self::BLOCK_TYPE_IN_TEXT => 'blockTypeInText',
+        self::BLOCK_TYPE_AMP => 'blockTypeAmp',
     ];
 
     const TAG_TEASER_SEARCH_FRONT = 'teaserSearchFront';

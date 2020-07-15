@@ -8,9 +8,15 @@ return [
     'rules' => [
         ['class' => 'yii\rest\UrlRule',
             'controller' => [
-                'api/v1/teaser',
                 'api/v1/categories',
             ]
+        ],
+        [
+            'class' => 'yii\rest\UrlRule',
+            'controller' => ['api/v1/teaser',],
+            'extraPatterns' => [
+                'GET /amp' => 'amp',
+            ],
         ],
         [
             'class' => 'yii\rest\UrlRule',
@@ -24,6 +30,7 @@ return [
             'controller' => ['api/v1/fullnews',],
             'extraPatterns' => [
                 'POST /stat' => 'stat',
+                'GET,HEAD amp-view/<id>' => 'amp-view',
             ],
         ],
         '/api/v1/stat/<action>'     => 'api/v1/stat/<action>',

@@ -4,6 +4,7 @@ namespace app\modules\panel\models;
 
 use app\modules\panel\behaviors\SiteMap;
 use app\modules\common\queue\CompanyRelationJob;
+use app\traits\ContentTrait;
 use app\traits\StatsTrait;
 use Imagine\Image\ManipulatorInterface;
 use yii\behaviors\TimestampBehavior;
@@ -39,7 +40,7 @@ use yii\caching\TagDependency;
  */
 class News extends ActiveRecord
 {
-    use StatsTrait;
+    use StatsTrait, ContentTrait;
 
     const STATUS_INACTIVE = 0;
     const STATUS_ACTIVE = 10;

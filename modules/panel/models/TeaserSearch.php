@@ -144,6 +144,10 @@ class TeaserSearch extends Teaser
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 $query->limit(5);
                 break;
+            case Teaser::BLOCK_TYPE_AMP:
+                $query->orderBy(['teaser.ctr' => SORT_DESC]);
+                $query->limit(3)->offset($offset);
+                break;
         }
 
         if ($company) {
@@ -162,7 +166,8 @@ class TeaserSearch extends Teaser
                 $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $company . $offset;
             }
         } else {
-            $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType;
+            $key = $offset ? Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $offset :
+                Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType;
         }
 
         return $cache->getOrSet($key, function () use ($query) {

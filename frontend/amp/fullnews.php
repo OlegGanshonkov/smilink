@@ -8,7 +8,7 @@ use yii\helpers\Url;
 
 if ($curl = curl_init()) {
     $agent = Yii::$app->request->userAgent;
-    $curlUrl = Url::base(true) . '/api/v1/' . 'fullnews/' . $newsId;
+    $curlUrl = Url::base(true) . '/api/v1/' . 'fullnews/amp-view/' . $newsId;
     curl_setopt($curl, CURLOPT_URL, $curlUrl);
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($curl, CURLOPT_USERAGENT, $agent);
@@ -16,21 +16,20 @@ if ($curl = curl_init()) {
     $news = $news ? json_decode($news) : null;
 }
 if ($curl = curl_init()) {
-    $curlUrl = Url::base(true) . '/api/v1/' . 'teaser';
+    $curlUrl = Url::base(true) . '/api/v1/' . 'teaser/amp';
     curl_setopt($curl, CURLOPT_URL, $curlUrl);
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
     $teasers = curl_exec($curl);
     $teasers = $teasers ? json_decode($teasers) : null;
+
+    $ampBlockUp = array_slice($teasers, 0, 2);
+    $blockLeft = array_slice($teasers, 2);
 }
 ?>
 
 <div class="content">
     <div class="colum colum_left">
         <div class="cont_colum">
-            <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockLeft">
-                <?= $this->render('_teaserLeft', ['teasers' => $teasers->{1}]); ?>
-            </div>
-
             <div class="colum_cont">
                 <div class="smn_spy" data-vars-block-name="smi2_id_95796">
                     <amp-ad type="smi2"
@@ -41,10 +40,21 @@ if ($curl = curl_init()) {
                     </amp-ad>
                 </div>
             </div>
+
+            <div class="colum_cont">
+                <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockLeft">
+                    <?= $this->render('_teaserLeft', ['teasers' => $blockLeft]); ?>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="colum colum_center">
+        <div>
+            <div class="smn_spy" data-vars-block-name="smn24_id_teaserAmpBlockUp">
+                <?= $this->render('_teaserAmpBlockUp', ['teasers' => $ampBlockUp]); ?>
+            </div>
+        </div>
         <div class="center_img"
              style="background-image:url(<?= $news->fullImage; ?>)">
             <div class="text_img">
@@ -66,9 +76,11 @@ if ($curl = curl_init()) {
                 </ul>
                 <div>&nbsp;</div>
             </div>
+            <?php /*
             <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockCenter">
                 <?= $this->render('_teaserCenter', ['teasers' => $teasers->{2}]); ?>
             </div>
+            */ ?>
 
             <!-- EXT Code -->
         </div>
@@ -112,6 +124,7 @@ if ($curl = curl_init()) {
                 "image": false
             }
         }
+
 
 
 
