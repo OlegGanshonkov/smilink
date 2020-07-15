@@ -14,6 +14,7 @@ if ($curl = curl_init()) {
     curl_setopt($curl, CURLOPT_USERAGENT, $agent);
     $news = curl_exec($curl);
     $news = $news ? json_decode($news) : null;
+    $countsTeaser = $news ? $news->countsTeaser : 0;
 }
 if ($curl = curl_init()) {
     $curlUrl = Url::base(true) . '/api/v1/' . 'teaser/amp';
@@ -22,8 +23,34 @@ if ($curl = curl_init()) {
     $teasers = curl_exec($curl);
     $teasers = $teasers ? json_decode($teasers) : null;
 
-    $ampBlockUp = array_slice($teasers,0,2);
+    $ampBlockUp = array_slice($teasers, 0, 2);
     $blockLeft = array_slice($teasers, 2);
+
+    // infinity
+    $page = 0;
+    $offset = 0;
+    $arr = [
+        [
+            "image" => Url::base(true) . $teasers[0]->image,
+            "title" => "Page " . $page,
+            "url" => Url::base(true) . "/amp/news/$newsId"
+        ],
+    ];
+    for ($i = 0; $i <= 10; $i++) {
+        if ($offset > $countsTeaser) {
+            $offset = -5;
+        }
+        $page++;
+        $offset += 5;
+        $arr[] =
+            [
+                "image" => Url::base(true) . $teasers[0]->image,
+                "title" => "Page " . $page,
+                "url" => Url::base(true) . "/amp/news/" . $newsId . "?page=" . $page . "&countsTeaser=" . $countsTeaser .
+                    "&offset=" . $offset
+            ];
+    }
+    $json = json_encode($arr);
 }
 ?>
 
@@ -44,6 +71,9 @@ if ($curl = curl_init()) {
             <div class="colum_cont">
                 <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockLeft">
                     <?= $this->render('_teaserLeft', ['teasers' => $blockLeft]); ?>
+                    <amp-next-page>
+                        <script type="application/json"><?= $json; ?></script>
+                    </amp-next-page>
                 </div>
             </div>
         </div>
@@ -87,7 +117,9 @@ if ($curl = curl_init()) {
     <div class="full_center">
 
     </div>
+
 </div>
+
 
 <!-- Переход на полную новость -->
 <amp-analytics>
@@ -114,6 +146,13 @@ if ($curl = curl_init()) {
                 "image": false
             }
         }
+
+
+
+
+
+
+
     </script>
 </amp-analytics>
 
@@ -144,5 +183,12 @@ if ($curl = curl_init()) {
                 "image": false
             }
         }
+
+
+
+
+
+
+
     </script>
 </amp-analytics>

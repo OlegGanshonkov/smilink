@@ -165,6 +165,7 @@ class TeaserController extends BaseApiController
         /** @var TeaserSearch $searchModel */
         $searchModel = new $this->modelClass();
         $offset = \Yii::$app->request->get('offset');
+        $searchModel->blockType = Teaser::BLOCK_TYPE_AMP;
         return $searchModel->searchFront(false, $offset);
     }
 }

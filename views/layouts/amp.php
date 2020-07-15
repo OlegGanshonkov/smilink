@@ -35,6 +35,7 @@ $canonical = isset($this->context->newsId) ?
     <?= $this->render('ampBoilerplate'); ?>
     <?= $this->render('ampStyles'); ?>
     <script async custom-element="amp-analytics" src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"></script>
+    <script async custom-element="amp-next-page" src="https://cdn.ampproject.org/v0/amp-next-page-1.0.js"></script>
     <?php
     /*
     <meta
