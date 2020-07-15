@@ -90,9 +90,10 @@ class TeaserSearch extends Teaser
 
     /**
      * @param bool $company
+     * @param int $offset
      * @return mixed
      */
-    public function searchFront($company = false)
+    public function searchFront($company = false, $offset = 0)
     {
         $query = Teaser::find();
 
@@ -101,7 +102,7 @@ class TeaserSearch extends Teaser
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
-                    $query->limit(9);
+                    $query->limit(9)->offset($offset);
                 } else {
                     $query->limit(4);
                 }
@@ -110,7 +111,7 @@ class TeaserSearch extends Teaser
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
-                    $query->limit(10);
+                    $query->limit(10)->offset($offset);
                 } else {
                     $query->limit(3);
                 }
@@ -119,7 +120,7 @@ class TeaserSearch extends Teaser
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
-                    $query->limit(9);
+                    $query->limit(9)->offset($offset);
                 } else {
                     $query->limit(7);
                 }
@@ -128,13 +129,14 @@ class TeaserSearch extends Teaser
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 if ($company) {
-                    $query->limit(9);
+                    $query->limit(9)->offset($offset);
                 } else {
                     $query->limit(3);
                 }
                 break;
             case Teaser::BLOCK_TYPE_BOTTOM_CENTER:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
+                $query->limit(20)->offset($offset);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
                 break;
             case Teaser::BLOCK_TYPE_IN_TEXT:
@@ -155,9 +157,9 @@ class TeaserSearch extends Teaser
                 && Yii::$app->request->queryParams['page'] == 'fullNews'
             ) {
                 $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $company .
-                    Yii::$app->request->queryParams['page'];
+                    Yii::$app->request->queryParams['page'] . $offset;
             } else {
-                $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $company;
+                $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $company . $offset;
             }
         } else {
             $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType;

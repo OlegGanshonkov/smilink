@@ -242,6 +242,7 @@
             return {
                 news: [],
                 teasers: [],
+                offset: 0,
             }
         },
         methods: {
@@ -271,14 +272,28 @@
             let request = axios.get('/api/v1/' + 'news/' + vm.newsId, {params: vm.$route.query});
             request.then(function (response) {
                 vm.news = response.data;
-            });
 
-            let requestTeasers = axios.get('/api/v1/' + 'teaser' + '?excludeBlock=3', {
-                params: vm.$route.query
-            });
-            requestTeasers.then(function (response) {
-                vm.teasers = response.data;
-                vm.$store.commit('setHideExternalTeaser', vm.teasers.hideExternalTeaser);
+                if (localStorage.getItem('newsView' + vm.news.id)) {
+                    localStorage.setItem(
+                        'newsView' + vm.news.id, Number(localStorage.getItem('newsView' + vm.news.id)) + 1
+                    );
+                } else {
+                    localStorage.setItem('newsView' + vm.news.id, 1)
+                }
+                if (Number(localStorage.getItem('newsView' + vm.news.id)) * 1 > vm.news.countsTeaser) {
+                    vm.offset = 0;
+                    localStorage.setItem('newsView' + vm.news.id, 0)
+                } else {
+                    vm.offset = Number(localStorage.getItem('newsView' + vm.news.id)) * 1;
+                }
+
+                let requestTeasers = axios.get('/api/v1/' + 'teaser' + '?excludeBlock=3&offset=' + vm.offset, {
+                    params: vm.$route.query
+                });
+                requestTeasers.then(function (response) {
+                    vm.teasers = response.data;
+                    vm.$store.commit('setHideExternalTeaser', vm.teasers.hideExternalTeaser);
+                });
             });
 
             // Подгрузка сторонних ресурсов

@@ -64,6 +64,7 @@ class TeaserController extends BaseApiController
         $excludeBlock = \Yii::$app->request->get('excludeBlock');
         $excludeBlock = $excludeBlock ? explode(',', $excludeBlock) : null;
         $utm_source = \Yii::$app->request->get('utm_source');
+        $offset = \Yii::$app->request->get('offset');
 
         // Тестовый тизер в первой позиции
         $testTeaser = $searchModel->searchFrontTest();
@@ -90,7 +91,7 @@ class TeaserController extends BaseApiController
                 if ($utm_source && isset($params->$utm_source)) {
                     $result[$key] =
                         isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront($params->$utm_source)) :
-                            $searchModel->searchFront($params->$utm_source);
+                            $searchModel->searchFront($params->$utm_source, $offset);
                     $hideExternalTeaser = true;
                 } else {
                     $result[$key] =

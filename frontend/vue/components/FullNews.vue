@@ -209,6 +209,7 @@
             return {
                 news: [],
                 teasers: [],
+                offset: 0,
             }
         },
         methods: {
@@ -270,7 +271,21 @@
             request.then(function (response) {
                 vm.news = response.data;
 
-                let requestTeasers = axios.get('/api/v1/' + 'teaser', {params: vm.$route.query});
+                if (localStorage.getItem('fullNewsView' + vm.news.id)) {
+                    localStorage.setItem(
+                        'fullNewsView' + vm.news.id, Number(localStorage.getItem('fullNewsView' + vm.news.id)) + 1
+                    );
+                } else {
+                    localStorage.setItem('fullNewsView' + vm.news.id, 1)
+                }
+                if (Number(localStorage.getItem('fullNewsView' + vm.news.id)) * 1 > vm.news.countsTeaser) {
+                    vm.offset = 0;
+                    localStorage.setItem('fullNewsView' + vm.news.id, 0)
+                } else {
+                    vm.offset = Number(localStorage.getItem('fullNewsView' + vm.news.id)) * 1;
+                }
+
+                let requestTeasers = axios.get('/api/v1/' + 'teaser?offset=' + vm.offset, {params: vm.$route.query});
                 requestTeasers.then(function (response) {
                     vm.teasers = response.data;
                     vm.replaceTeaserInText();

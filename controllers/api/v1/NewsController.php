@@ -6,6 +6,7 @@ use app\controllers\api\BaseApiController;
 use app\modules\panel\models\News;
 use app\modules\panel\models\NewsSearch;
 use app\modules\panel\models\Stats;
+use app\modules\panel\models\Teaser;
 use yii\helpers\ArrayHelper;
 use yii\rest\ViewAction;
 use yii\rest\IndexAction;
@@ -43,7 +44,11 @@ class NewsController extends BaseApiController
             'view' => [
                 'class' => ViewAction::class,
                 'findModel' => function ($id) {
-                    return $this->findModel($id);
+                    return array_merge(
+                        $this->findModel($id)->toArray(), [
+                            'countsTeaser' => Teaser::find()->count()
+                        ]
+                    );
                 },
                 'modelClass' => News::class
             ],
