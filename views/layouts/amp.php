@@ -69,7 +69,13 @@ $canonical = isset($this->context->newsId) ?
 </amp-analytics>
 
 <?php $this->beginBody() ?>
-<?= $content ?>
+<div>
+    <div id="page-2">
+        <?= $this->render('@app/views/layouts/ampHead'); ?>
+        <?= $content ?>
+        <?= $this->render('@app/views/layouts/ampFooter'); ?>
+    </div>
+</div>
 <?php $this->endBody() ?>
 </body>
 </html>
