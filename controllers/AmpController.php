@@ -39,10 +39,10 @@ class AmpController extends Controller
 
     public function actionNews($newsId)
     {
+        $this->layout = 'ampEmpty';
         $page = Yii::$app->request->get('page');
         if ($page !== null){
-            $this->layout = 'ampEmpty';
-            return $this->render('infinity');
+            //return $this->render('infinity');
         }
         $this->newsId=$newsId;
         return $this->render('news',compact('newsId'));

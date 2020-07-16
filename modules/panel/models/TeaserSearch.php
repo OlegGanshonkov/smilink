@@ -147,6 +147,7 @@ class TeaserSearch extends Teaser
             case Teaser::BLOCK_TYPE_AMP:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->limit(5)->offset($offset);
+                return $query->all();
                 break;
         }
 

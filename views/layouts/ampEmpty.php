@@ -47,12 +47,7 @@ $canonical = isset($this->context->newsId) ?
 </head>
 <body>
 <?php $this->beginBody() ?>
-
-<div>
-    <div id="page-2">
-        <?= $content ?>
-    </div>
-</div>
+<?= $content ?>
 <?php $this->endBody() ?>
 
 </body>

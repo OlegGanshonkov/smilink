@@ -47,17 +47,6 @@ $canonical = isset($this->context->newsId) ?
     ?>
 </head>
 <body>
-<?php $this->beginBody() ?>
-
-<div>
-    <div id="page-2">
-        <?= $this->render('ampHead'); ?>
-        <?= $content ?>
-        <?= $this->render('ampFooter'); ?>
-    </div>
-</div>
-<?php $this->endBody() ?>
-
 <amp-analytics type="metrika">
     <script type="application/json">
         {
@@ -79,6 +68,9 @@ $canonical = isset($this->context->newsId) ?
     </script>
 </amp-analytics>
 
+<?php $this->beginBody() ?>
+<?= $content ?>
+<?php $this->endBody() ?>
 </body>
 </html>
 <?php $this->endPage() ?>

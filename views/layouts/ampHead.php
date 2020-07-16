@@ -11,7 +11,7 @@ use app\helpers\ExchangeHelper;
 $exchange = ExchangeHelper::exchangeRates();
 $currentDate = \Yii::$app->formatter->asDate(time(), 'php:d M Y');
 ?>
-<div>
+<div class="headWrap">
     <div class="content_top">
         <div class="head">
             <div id="logo">
