@@ -63,6 +63,7 @@
         },
         methods: {
             showNews(newsId) {
+                let vm = this;
                 let routeData = this.$router.resolve({
                     path: '/news/' + newsId,
                     query: vm.$route.query,
