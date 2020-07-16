@@ -247,6 +247,10 @@
                 return false;
             }
         },
+        created() {
+
+
+        },
         mounted() {
             let vm = this;
 
@@ -291,6 +295,17 @@
                     vm.replaceTeaserInText();
                     vm.$store.commit('setHideExternalTeaser', vm.teasers.hideExternalTeaser);
                 });
+
+                // Внешний блок в тексте
+                if (vm.news.hasExtCode === true){
+                    let script95814 = document.getElementById('content_container');
+                    let script95814Source = document.createElement('script');
+                    script95814Source.setAttribute('src', '//smi2.ru/data/js/95814.js');
+                    script95814Source.async = true;
+                    script95814Source.type = 'text/javascript';
+                    script95814Source.charset = 'utf-8';
+                    script95814.after(script95814Source);
+                }
             })
 
             // Подгрузка сторонних ресурсов
@@ -322,11 +337,6 @@
             s3.parentNode.insertBefore(sc3, s3);
 
 
-            let script906908 = document.getElementById('content_container');
-            let script906908Source = document.createElement('script');
-            script906908Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.918257.js');
-            script906908Source.async = true;
-            script906908.after(script906908Source);
 
             if (vm.$isMobile()) {
                 let script919625 = document.getElementById('M584751ScriptRootC919625');

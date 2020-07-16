@@ -2,6 +2,7 @@
 
 namespace app\controllers\api\v1;
 
+use app\components\helpers\ParamsHelper;
 use app\controllers\api\BaseApiController;
 use app\modules\panel\models\News;
 use app\modules\panel\models\NewsSearch;
@@ -78,14 +79,26 @@ class FullnewsController extends BaseApiController
      */
     public function findModel($id)
     {
+        /** @var News $model */
         $model = $this->modelClass::findOne($id);
         if ($model === null) {
             throw new NotFoundHttpException();
         }
         $utm_source = \Yii::$app->request->get('utm_source');
         $target = \Yii::$app->request->get('target');
+        $utm_source = \Yii::$app->request->get('utm_source');
 
-        $this->addExtCode($model);
+        $utm_flag = false;
+        if ($params = json_decode(ParamsHelper::getParam('teaser_match_to_source'))) {
+            if ($utm_source && isset($params->$utm_source)) {
+                $utm_flag = true;
+            }
+        }
+
+        if ($utm_flag === false) {
+            $this->addExtCode($model);
+            $model->hasExtCode = true;
+        }
 
         $model->insertStat(
             $_SERVER['REMOTE_ADDR'],
@@ -130,7 +143,9 @@ class FullnewsController extends BaseApiController
      */
     public function addExtCode($model)
     {
-        $code = '<div style="padding: 10px 0px;"><div id="M584751ScriptRootC918257"></div></div>';
+        $code = '<div style="padding: 10px 0px;">
+                <div id="unit_95814"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
+            </div>';
         preg_match_all("#<p>(.*)</p>#", $model->content, $matches);
         if ($matches) {
             $p = count(ArrayHelper::getValue($matches, '0'));

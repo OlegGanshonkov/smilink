@@ -65,6 +65,11 @@ class News extends ActiveRecord
     protected $listCompany;
 
     /**
+     * @var bool
+     */
+    public $hasExtCode = false;
+
+    /**
      * @inheritdoc
      */
     public static function tableName()
@@ -342,6 +347,10 @@ class News extends ActiveRecord
                 /** @var News */
                 return Yii::$app->formatter->asDatetime($model->created_at, 'php:d M Y H:i');
             },
+            'hasExtCode' => function ($model) {
+                /** @var News */
+                return $model->hasExtCode;
+            }
         ];
     }
 
