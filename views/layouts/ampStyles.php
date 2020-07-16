@@ -2013,6 +2013,14 @@
         height: 0px;
         border: 0px;
     }
+    .amp-next-page-links {
+        display: none;
+        height: 0px;
+    }
+    .amp-next-page-link {
+        display: none;
+        height: 0px;
+    }
 
     /* custom */
     .ul_menu a:hover {

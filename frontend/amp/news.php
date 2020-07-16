@@ -34,12 +34,17 @@ if ($curl = curl_init()) {
     $page = 0;
     $offset = 0;
     $arr = [];
+    $arr[] = [
+        "title" => "Page " . $page,
+        "image" => Url::base(true) . $teasers[0]->image,
+        "url" => Url::base(true) . "/amp/news/" . $newsId
+    ];
     for ($i = 0; $i <= 50; $i++) {
         if ($offset > $countsTeaser) {
-            $offset = -5;
+            $offset = -10;
         }
         $page++;
-        $offset += 5;
+        $offset += 10;
         $arr[] =
             [
                 "title" => "Page " . $page,
@@ -56,7 +61,7 @@ if ($curl = curl_init()) {
     <div id="page-2" >
         <?= $this->render('@app/views/layouts/ampHead'); ?>
 
-        <div class="content" style="padding-bottom: 0px;" next-page-hide>
+        <div class="content" style="padding-bottom: 0px;">
             <div class="colum colum_left">
                 <div class="cont_colum" style="margin-bottom: 0px;">
                     <div class="colum_cont">
@@ -104,20 +109,74 @@ if ($curl = curl_init()) {
 
                 </div>
             </div>
+            <! Переход на полную новость >
+            <amp-analytics>
+                <script type="application/json">
+                    {
+                        "requests": {
+                            "event": "//<?= Yii::$app->request->hostName; ?>/api/v1/fullnews/stat"
+                        },
+                        "triggers": {
+                            "anchorClicks": {
+                                "on": "click",
+                                "selector": "#goToFull",
+                                "request": "event"
+                            }
+                        },
+                        "extraUrlParams": {
+                            "id": "<?= $newsId; ?>",
+                            "params": <?= json_encode(Yii::$app->request->queryParams); ?>
+                        },
+                        "transport": {
+                            "beacon": true,
+                            "xhrpost": false,
+                            "useBody": true,
+                            "image": false
+                        }
+                    }
+                </script>
+            </amp-analytics>
+            <! Click on block >
+            <amp-analytics>
+                <script type="application/json">
+                    {
+                        "requests": {
+                            "event": "//<?= Yii::$app->request->hostName; ?>/api/v1/stat/target"
+                        },
+                        "triggers": {
+                            "anchorClicks": {
+                                "on": "click",
+                                "selector": ".smn_spy",
+                                "request": "event"
+                            }
+                        },
+                        "extraUrlParams": {
+                            "id": "<?= $newsId; ?>",
+                            "params": <?= json_encode(Yii::$app->request->queryParams); ?>,
+                            "target": "${blockName}",
+                            "newsType": "4"
+                        },
+                        "transport": {
+                            "beacon": true,
+                            "xhrpost": false,
+                            "useBody": true,
+                            "image": false
+                        }
+                    }
+                </script>
+            </amp-analytics>
         </div>
-    </div>
 
+    </div>
 </div>
 
 <?php if ($currentOffset !== null): ?>
-<?= $this->render('infinity', compact('teasers')); ?>
+    <?= $this->render('infinity', compact('teasers')); ?>
 <?php endif; ?>
 
 <amp-next-page max-pages="101">
     <script type="application/json"><?= $json; ?></script>
     <div footer>
         <?= $this->render('@app/views/layouts/ampFooter'); ?>
-    </div>
-    <div recommendation-box class="my-custom-recommendation-box">
     </div>
 </amp-next-page>

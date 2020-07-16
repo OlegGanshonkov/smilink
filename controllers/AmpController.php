@@ -40,21 +40,13 @@ class AmpController extends Controller
     public function actionNews($newsId)
     {
         $this->layout = 'ampEmpty';
-        $page = Yii::$app->request->get('page');
-        if ($page !== null){
-            //return $this->render('infinity');
-        }
         $this->newsId=$newsId;
         return $this->render('news',compact('newsId'));
     }
 
     public function actionFullnews($newsId)
     {
-        $offset = Yii::$app->request->get('offset');
-        if ($offset !== null){
-            $this->layout = 'ampEmpty';
-            return $this->render('infinity');
-        }
+        $this->layout = 'ampEmpty';
         $this->newsId=$newsId;
         return $this->render('fullnews',compact('newsId'));
     }
