@@ -73,14 +73,6 @@ if ($curl = curl_init()) {
                         </div>
                     </div>
 
-                    <div class="colum_cont">
-                        <div class="smn_spy" data-vars-block-name="smn24_id_teaserBlockLeft">
-                            <?= $this->render('_teaserLeft', ['teasers' => $blockLeft]); ?>
-                            <amp-next-page>
-                                <script type="application/json"><?= $json; ?></script>
-                            </amp-next-page>
-                        </div>
-                    </div>
                 </div>
             </div>
 
