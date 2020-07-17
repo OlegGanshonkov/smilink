@@ -138,6 +138,8 @@ class FullnewsController extends BaseApiController
         );
     }
 
+
+
     /**
      * @param $model
      */
@@ -151,7 +153,7 @@ class FullnewsController extends BaseApiController
             $p = count(ArrayHelper::getValue($matches, '0'));
             $num = round($p / 2);
             $newP = ArrayHelper::getValue($matches[0], $num - 1);
-            $model->content = str_replace($newP, $newP . $code, $model->content);
+            $model->content = $model->str_replace_once($newP, $newP . $code, $model->content);
         }
     }
 
