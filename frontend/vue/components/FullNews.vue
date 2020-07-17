@@ -92,7 +92,7 @@
                             <teaser-block-left v-if="teasers" :teasers="teasers[5]"></teaser-block-left>
                         </div>
 
-                        <div v-if="!teasers.hideExternalTeaser" class="colum_cont">
+                        <div v-if="!teasers.hideExternalTeaser" class="colum_cont teaser-left">
                             <h2 class="teaserBlockLeft">Последние новости</h2>
                             <div class="smn_spy" data-name="smi2_id_unit_95805">
                                 <div id="unit_95805"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
@@ -148,7 +148,7 @@
                     </div>
                 </div>
                 <div v-if="!teasers.hideExternalTeaser" class="colum colum_right">
-                    <div class="cont_colum">
+                    <div class="cont_colum teaser-right">
                         <div class="smn_spy" data-name="smi2_id_unit_95619">
                             <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
