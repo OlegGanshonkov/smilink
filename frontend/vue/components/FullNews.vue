@@ -93,6 +93,7 @@
                         </div>
 
                         <div v-if="!teasers.hideExternalTeaser" class="colum_cont">
+                            <h2 class="teaserBlockLeft">Последние новости</h2>
                             <div class="smn_spy" data-name="smi2_id_unit_95805">
                                 <div id="unit_95805"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
                             </div>
