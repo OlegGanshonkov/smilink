@@ -26,7 +26,7 @@
                 </div>
                 <div v-if="teasers.hideExternalTeaser" class="colum colum_left disable-border">
                     <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
-                        <teaser-block-left v-if="teasers[5].length" :teasers="teasers[5]"></teaser-block-left>
+                        <teaser-block-left v-if="teasers[5] && teasers[5].length" :teasers="teasers[5]"></teaser-block-left>
                     </div>
                 </div>
                 <div class="colum colum_center">
@@ -49,14 +49,16 @@
                         <!-- <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center> -->
                     </div>
                     <!-- if hided external teasers -->
-                    <div v-if="!teasers.hideExternalTeaser && teasers[2].length" class="cont_colum disable-border">
+                    <!--
+                    <div v-if="!teasers.hideExternalTeaser && teasers[2] && teasers[2].length" class="cont_colum disable-border">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
                     </div>
-                    <div v-else class="cont_colum disable-border">
+                    -->
+                    <div v-if="teasers.hideExternalTeaser" class="cont_colum disable-border">
                         <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
-                            <teaser-block-center v-if="teasers[4].length" :teasers="teasers[4]"></teaser-block-center>
+                            <teaser-block-center v-if="teasers[4] && teasers[4].length" :teasers="teasers[4]"></teaser-block-center>
                         </div>
                     </div>
                 </div>
@@ -103,9 +105,11 @@
                         <div v-if="teasers.hideExternalTeaser" class="smn_spy" data-name="smn24_id_teaserBlockLeft">
                             <teaser-block-left v-if="teasers[5].length" :teasers="teasers[5]"></teaser-block-left>
                         </div>
+                        <!--
                         <div v-else class="smn_spy" data-name="smn24_id_teaserBlockLeft">
                             <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                         </div>
+                        -->
                     </div>
                     <div v-if="!teasers.hideExternalTeaser" class="cont_colum">
                         <!-- <iframe width="560" height="315" src="https://www.youtube.com/embed/owsfdh4gxyc" frameborder="0" allowfullscreen></iframe> -->
@@ -145,9 +149,11 @@
                             <!-- Composite End -->
                         </div>
 
+                        <!--
                         <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
+                        -->
 
                         <div class="smn_spy" data-name="smi2_id_unit_96083">
                             <!-- Composite Start -->
@@ -336,7 +342,9 @@
                 let script919625Source = document.createElement('script');
                 script919625Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.919625.js');
                 script919625Source.async = true;
-                script919625.after(script919625Source);
+                if(script919625){
+                    script919625.after(script919625Source);
+                }
 
             } else {
                 var smi2_95805_source = document.createElement('script');

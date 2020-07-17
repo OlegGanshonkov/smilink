@@ -6,10 +6,12 @@
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum">
+                        <!--
                         <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smn24_id_teaserBlockLeft">
                             <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                         </div>
-                        <div v-else class="smn_spy disable-border" data-name="smn24_id_teaserBlockLeft">
+                        -->
+                        <div v-if="teasers.hideExternalTeaser" class="smn_spy disable-border" data-name="smn24_id_teaserBlockLeft">
                             <teaser-block-left v-if="teasers[5].length" :teasers="teasers[5]"></teaser-block-left>
                         </div>
                         <div v-if="!teasers.hideExternalTeaser" class="colum_cont">
@@ -48,10 +50,12 @@
                             <div id="M584751ScriptRootC919625"></div>
                             <!-- Composite End -->
                         </div>
+                        <!--
                         <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smn24_id_teaserBlockCenter">
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
-                        <div v-else class="smn_spy disable-border" data-name="smn24_id_teaserBlockCenter">
+                        -->
+                        <div v-if="teasers.hideExternalTeaser" class="smn_spy disable-border" data-name="smn24_id_teaserBlockCenter">
                             <teaser-block-center v-if="teasers[4].length" :teasers="teasers[4]"></teaser-block-center>
                         </div>
                     </div>
@@ -79,10 +83,12 @@
             <div class="content">
                 <div class="colum colum_left">
                     <div class="cont_colum">
+                        <!--
                         <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smn24_id_teaserBlockLeft">
                             <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                         </div>
-                        <div v-else class="smn_spy teaser-left" data-name="smn24_id_teaserBlockLeft">
+                        -->
+                        <div v-if="teasers.hideExternalTeaser" class="smn_spy teaser-left" data-name="smn24_id_teaserBlockLeft">
                             <teaser-block-left v-if="teasers" :teasers="teasers[5]"></teaser-block-left>
                         </div>
 
@@ -135,7 +141,7 @@
                             <!-- Composite End -->
                         </div>
 
-                        <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
+                        <div v-if="teasers.hideExternalTeaser" class="smn_spy" data-name="smn24_id_teaserBlockCenter">
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
                     </div>
@@ -216,12 +222,13 @@
             urlDecode(str) {
                 return decodeURIComponent((str + '').replace(/\+/g, '%20'));
             },
-            replaceTeaserInText() {
+            replaceTeaserInText(clear = false) {
                 let vm = this;
                 let teasersInText = vm.news.content.match(/\[teaser\]/g);
                 if (teasersInText !== null && teasersInText.length > 0) {
                     for (let i = 0; i < teasersInText.length; i++) {
-                        vm.news.content = vm.news.content.replace("[teaser]", vm.createTeaserInText(i));
+                        let ell = clear ? "" : vm.createTeaserInText(i);
+                        vm.news.content = vm.news.content.replace("[teaser]", ell);
                     }
                 }
             },
@@ -292,8 +299,12 @@
                 let requestTeasers = axios.get('/api/v1/' + 'teaser?offset=' + vm.offset, {params: vm.$route.query});
                 requestTeasers.then(function (response) {
                     vm.teasers = response.data;
-                    vm.replaceTeaserInText();
                     vm.$store.commit('setHideExternalTeaser', vm.teasers.hideExternalTeaser);
+                    if (vm.teasers.hideExternalTeaser){
+                        vm.replaceTeaserInText();
+                    } else {
+                        vm.replaceTeaserInText(true);
+                    }
                 });
 
                 // Внешний блок в тексте
