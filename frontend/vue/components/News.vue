@@ -11,15 +11,15 @@
                         </div>
                     </div>
 
-                    <div class="cont_colum">
+                    <div class="cont_colum" style="display: none;">
                         <!-- <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left> -->
 
                         <div class="colum_cont">
+                            <!--
                             <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
-                                <!-- Composite Start -->
                                 <div id="M584751ScriptRootC906903"></div>
-                                <!-- Composite End -->
                             </div>
+                            -->
                         </div>
 
                     </div>
@@ -64,11 +64,13 @@
                 </div>
                 <!-- if not hided external teasers -->
                 <div v-if="!teasers.hideExternalTeaser"  class="colum colum_right">
+                    <!--
                     <div class="cont_colum">
                         <div class="smn_spy" data-name="mirtesen_id_unit_95621">
                             <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
                         </div>
                     </div>
+                    -->
                     <div class="cont_colum">
                         <div class="smn_spy" data-name="smi2_id_unit_95619">
                             <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
@@ -118,12 +120,11 @@
                             <div class="smn_spy" data-name="smi2_id_unit_95805">
                                 <div id="unit_95805"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                             </div>
-                            <div class="smn_spy" style="display: none;"
-                                 data-name="lentainform_id_M584751ScriptRootC906903">
-                                <!-- Composite Start -->
-                                <!-- <div id="M584751ScriptRootC906903"></div> -->
-                                <!-- Composite End -->
+                            <!--
+                            <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
+                                <div id="M584751ScriptRootC906903"></div>
                             </div>
+                            -->
                         </div>
                     </div>
                 </div>
@@ -319,15 +320,6 @@
             var s = document.getElementsByTagName('script')[0];
             s.parentNode.insertBefore(sc, s);
 
-            var sc2 = document.createElement('script');
-            sc2.type = 'text/javascript';
-            sc2.async = true;
-            sc2.src = '//news.mirtesen.ru/data/js/95621.js';
-            sc2.charset = 'utf-8';
-            var s2 = document.getElementsByTagName('script')[0];
-            s2.parentNode.insertBefore(sc2, s2);
-
-
             var sc3 = document.createElement('script');
             sc3.type = 'text/javascript';
             sc3.async = true;
@@ -347,6 +339,14 @@
                 }
 
             } else {
+                var sc2 = document.createElement('script');
+                sc2.type = 'text/javascript';
+                sc2.async = true;
+                sc2.src = '//news.mirtesen.ru/data/js/95621.js';
+                sc2.charset = 'utf-8';
+                var s2 = document.getElementsByTagName('script')[0];
+                s2.parentNode.insertBefore(sc2, s2);
+
                 var smi2_95805_source = document.createElement('script');
                 smi2_95805_source.type = 'text/javascript';
                 smi2_95805_source.async = true;

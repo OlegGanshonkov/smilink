@@ -5,22 +5,23 @@
         <div v-if="$isMobile()">
             <div class="content">
                 <div class="colum colum_left">
-                    <div class="cont_colum">
-                        <!--
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smn24_id_teaserBlockLeft">
-                            <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
-                        </div>
-                        -->
-                        <div v-if="teasers.hideExternalTeaser" class="smn_spy disable-border" data-name="smn24_id_teaserBlockLeft">
+                    <!--
+                    <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smn24_id_teaserBlockLeft">
+                        <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
+                    </div>
+                    -->
+                    <div v-if="teasers.hideExternalTeaser" class="smn_spy disable-border"
+                         data-name="smn24_id_teaserBlockLeft">
+                        <div class="cont_colum">
                             <teaser-block-left v-if="teasers[5].length" :teasers="teasers[5]"></teaser-block-left>
                         </div>
-                        <div v-if="!teasers.hideExternalTeaser" class="colum_cont">
-                            <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
-                                <!-- Composite Start -->
-                                <div id="M584751ScriptRootC906903"></div>
-                                <!-- Composite End -->
-                            </div>
+                    </div>
+                    <div v-if="!teasers.hideExternalTeaser" class="colum_cont">
+                        <!--
+                        <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
+                            <div id="M584751ScriptRootC906903"></div>
                         </div>
+                        -->
                     </div>
                 </div>
                 <div class="colum colum_center">
@@ -45,7 +46,8 @@
                             </ul>
                             <div>&nbsp;</div>
                         </div>
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC919625">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy"
+                             data-name="lentainform_id_M584751ScriptRootC919625">
                             <!-- Composite Start -->
                             <div id="M584751ScriptRootC919625"></div>
                             <!-- Composite End -->
@@ -55,7 +57,8 @@
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
                         -->
-                        <div v-if="teasers.hideExternalTeaser" class="smn_spy disable-border" data-name="smn24_id_teaserBlockCenter">
+                        <div v-if="teasers.hideExternalTeaser" class="smn_spy disable-border"
+                             data-name="smn24_id_teaserBlockCenter">
                             <teaser-block-center v-if="teasers[4].length" :teasers="teasers[4]"></teaser-block-center>
                         </div>
                     </div>
@@ -68,13 +71,16 @@
                     </div>
                     <div v-else class="cont_colum">
                         <div class="smn_spy disable-border" data-name="smn24_id_teaserBlockRight">
-                            <teaser-block-top-right v-if="teasers[5].length" :teasers="teasers[5]"></teaser-block-top-right>
+                            <teaser-block-top-right v-if="teasers[5].length"
+                                                    :teasers="teasers[5]"></teaser-block-top-right>
                         </div>
                     </div>
                 </div>
                 <div class="full_center">
-                    <div v-if="teasers.hideExternalTeaser" class="smn_spy disable-border" data-name="smn24_id_teaserBlockBottomCenter">
-                        <teaser-block-bottom-center v-if="teasers[6].length" :teasers="teasers[6]"></teaser-block-bottom-center>
+                    <div v-if="teasers.hideExternalTeaser" class="smn_spy disable-border"
+                         data-name="smn24_id_teaserBlockBottomCenter">
+                        <teaser-block-bottom-center v-if="teasers[6].length"
+                                                    :teasers="teasers[6]"></teaser-block-bottom-center>
                     </div>
                 </div>
             </div>
@@ -88,20 +94,21 @@
                             <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                         </div>
                         -->
-                        <div v-if="teasers.hideExternalTeaser" class="smn_spy teaser-left" data-name="smn24_id_teaserBlockLeft">
+                        <div v-if="teasers.hideExternalTeaser" class="smn_spy teaser-left"
+                             data-name="smn24_id_teaserBlockLeft">
                             <teaser-block-left v-if="teasers" :teasers="teasers[5]"></teaser-block-left>
                         </div>
 
                         <div v-if="!teasers.hideExternalTeaser" class="colum_cont teaser-left">
                             <h2 class="teaserBlockLeft">Последние новости</h2>
                             <div class="smn_spy" data-name="smi2_id_unit_95805">
-                                <div id="unit_95805"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
+                                <div id="unit_95805"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                             </div>
-                            <div class="smn_spy" style="display:none;" data-name="lentainform_id_M584751ScriptRootC906903">
-                                <!-- Composite Start -->
-                                <!--<div id="M584751ScriptRootC906903"></div>-->
-                                <!-- Composite End -->
+                            <!--
+                            <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
+                                <div id="M584751ScriptRootC906903"></div>
                             </div>
+                            -->
                         </div>
                     </div>
                 </div>
@@ -133,10 +140,11 @@
                         </div>
 
                         <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="smi2_id_unit_95806">
-                            <div id="unit_95806"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
+                            <div id="unit_95806"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                         </div>
 
-                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906906">
+                        <div v-if="!teasers.hideExternalTeaser" class="smn_spy"
+                             data-name="lentainform_id_M584751ScriptRootC906906">
                             <!-- Composite Start -->
                             <!-- <div id="M584751ScriptRootC906906"></div> -->
                             <!-- Composite End -->
@@ -164,7 +172,7 @@
                 </div>
                 <div v-if="!teasers.hideExternalTeaser" class="full_center">
                     <div class="smn_spy" data-name="smi2_id_unit_95807">
-                        <div id="unit_95807"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
+                        <div id="unit_95807"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                     </div>
 
                     <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906908">
@@ -175,7 +183,8 @@
                 </div>
                 <div v-else class="full_center">
                     <div class="smn_spy" data-name="smn24_id_teaserBlockBottomCenter">
-                        <teaser-block-bottom-center v-if="teasers[6].length" :teasers="teasers[6]"></teaser-block-bottom-center>
+                        <teaser-block-bottom-center v-if="teasers[6].length"
+                                                    :teasers="teasers[6]"></teaser-block-bottom-center>
                     </div>
                 </div>
             </div>
@@ -249,7 +258,7 @@
             hasQueryParams(param) {
                 location.search.substr(1)
                     .split("&")
-                    .some(function(item) {
+                    .some(function (item) {
                         return item.split("=")[0] == param
                     })
                 return false;
@@ -262,15 +271,15 @@
         mounted() {
             let vm = this;
 
-            $(document).scroll(function() {
+            $(document).scroll(function () {
                 if ($(this).scrollTop() > $(".header").height()) {
-                    $('.teaser-left').css('position',  'relative');
+                    $('.teaser-left').css('position', 'relative');
                     $('.teaser-right').css('position', 'relative');
                     if (
                         $("#content_container").height() > $(this).scrollTop() - $(".header").height()
                     ) {
-                        $('.teaser-left').css('top',   $(this).scrollTop() - $(".header").height());
-                        $('.teaser-right').css('top',  $(this).scrollTop() - $(".header").height());
+                        $('.teaser-left').css('top', $(this).scrollTop() - $(".header").height());
+                        $('.teaser-right').css('top', $(this).scrollTop() - $(".header").height());
                     }
                 }
             });
@@ -301,7 +310,7 @@
                 requestTeasers.then(function (response) {
                     vm.teasers = response.data;
                     vm.$store.commit('setHideExternalTeaser', vm.teasers.hideExternalTeaser);
-                    if (vm.teasers.hideExternalTeaser){
+                    if (vm.teasers.hideExternalTeaser) {
                         vm.replaceTeaserInText();
                     } else {
                         vm.replaceTeaserInText(true);
@@ -309,7 +318,7 @@
                 });
 
                 // Внешний блок в тексте
-                if (vm.news.hasExtCode === true){
+                if (vm.news.hasExtCode === true) {
                     let script95814 = document.getElementById('content_container');
                     let script95814Source = document.createElement('script');
                     script95814Source.setAttribute('src', '//smi2.ru/data/js/95814.js');
@@ -325,7 +334,7 @@
             let scriptFirstSource = document.createElement('script');
             scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906903.js');
             scriptFirstSource.async = true;
-            if (scriptFirst){
+            if (scriptFirst) {
                 scriptFirst.after(scriptFirstSource);
             }
 
@@ -347,7 +356,6 @@
             sc3.charset = 'utf-8';
             var s3 = document.getElementsByTagName('script')[0];
             s3.parentNode.insertBefore(sc3, s3);
-
 
 
             if (vm.$isMobile()) {
@@ -394,7 +402,7 @@
                 let scriptSecondSource = document.createElement('script');
                 scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906906.js');
                 scriptSecondSource.async = true;
-                if (scriptSecond){
+                if (scriptSecond) {
                     scriptSecond.after(scriptSecondSource);
                 }
 
