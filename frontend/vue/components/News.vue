@@ -156,6 +156,8 @@
                         <div class="cont_colum">
                             <div class="smn_spy" data-name="smi2_id_unit_95619">
                                 <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                                <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                                <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                             </div>
                         </div>
                     </div>
@@ -223,8 +225,8 @@
                     </div>
                     <div class="colum colum_right">
                         <div class="cont_colum">
-                            <div class="smn_spy" data-name="mirtesen_id_unit_95621">
-                                <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
+                            <div class="smn_spy" data-name="smi2_id_unit_96145">
+                                <div id="unit_96145"><a href="http://smi2.ru/" >Новости СМИ2</a></div>
                             </div>
                         </div>
                         <div class="cont_colum">
@@ -360,8 +362,24 @@
             var s3 = document.getElementsByTagName('script')[0];
             s3.parentNode.insertBefore(sc3, s3);
 
-
             if (vm.$isMobile()) {
+                // Этот блятский блок три раза на мобиле повторяется
+                var sc3 = document.createElement('script');
+                sc3.type = 'text/javascript';
+                sc3.async = true;
+                sc3.src = '//smi2.ru/data/js/95619.js';
+                sc3.charset = 'utf-8';
+                var s3 = document.getElementsByTagName('script')[0];
+                s3.parentNode.insertBefore(sc3, s3);
+
+                var sc3 = document.createElement('script');
+                sc3.type = 'text/javascript';
+                sc3.async = true;
+                sc3.src = '//smi2.ru/data/js/95619.js';
+                sc3.charset = 'utf-8';
+                var s3 = document.getElementsByTagName('script')[0];
+                s3.parentNode.insertBefore(sc3, s3);
+
                 /*
                 let script919625 = document.getElementById('M584751ScriptRootC919625');
                 let script919625Source = document.createElement('script');
@@ -373,13 +391,13 @@
                  */
 
             } else {
-                var sc2 = document.createElement('script');
-                sc2.type = 'text/javascript';
-                sc2.async = true;
-                sc2.src = '//news.mirtesen.ru/data/js/95621.js';
-                sc2.charset = 'utf-8';
-                var s2 = document.getElementsByTagName('script')[0];
-                s2.parentNode.insertBefore(sc2, s2);
+                var sc_96145_source = document.createElement('script');
+                sc_96145_source.type = 'text/javascript';
+                sc_96145_source.async = true;
+                sc_96145_source.src = '//smi2.ru/data/js/96145.js';
+                sc_96145_source.charset = 'utf-8';
+                var s2_96145 = document.getElementsByTagName('script')[0];
+                s2_96145.parentNode.insertBefore(sc_96145_source, s2_96145);
 
                 var smi2_95805_source = document.createElement('script');
                 smi2_95805_source.type = 'text/javascript';

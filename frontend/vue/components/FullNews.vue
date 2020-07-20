@@ -174,6 +174,8 @@
                         <div class="cont_colum">
                             <div class="smn_spy" data-name="smi2_id_unit_95619">
                                 <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                                <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
+                                <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
                             </div>
                         </div>
                     </div>
@@ -429,8 +431,24 @@
             var s3 = document.getElementsByTagName('script')[0];
             s3.parentNode.insertBefore(sc3, s3);
 
-
             if (vm.$isMobile()) {
+                // Этот блятский блок три раза на мобиле повторяется
+                var sc3 = document.createElement('script');
+                sc3.type = 'text/javascript';
+                sc3.async = true;
+                sc3.src = '//smi2.ru/data/js/95619.js';
+                sc3.charset = 'utf-8';
+                var s3 = document.getElementsByTagName('script')[0];
+                s3.parentNode.insertBefore(sc3, s3);
+
+                var sc3 = document.createElement('script');
+                sc3.type = 'text/javascript';
+                sc3.async = true;
+                sc3.src = '//smi2.ru/data/js/95619.js';
+                sc3.charset = 'utf-8';
+                var s3 = document.getElementsByTagName('script')[0];
+                s3.parentNode.insertBefore(sc3, s3);
+
                 /*
                 let script919625 = document.getElementById('M584751ScriptRootC919625');
                 let script919625Source = document.createElement('script');
