@@ -158,9 +158,11 @@
                                 </ul>
                                 <div>&nbsp;</div>
                             </div>
+                            <!--
                             <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC919625">
                                 <div id="M584751ScriptRootC919625"></div>
                             </div>
+                            -->
                             <!--
                             <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
                                 <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>

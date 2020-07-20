@@ -128,13 +128,15 @@
                             <div class="mask"></div>
                         </div>
                         <!-- if not hided external teasers -->
+                        <!--
                         <div class="cont_colum">
                             <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC919625">
                                 <div id="M584751ScriptRootC919625"></div>
                             </div>
 
-                            <!-- <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center> -->
+                            <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
+                        -->
                         <!--
                         <div v-if="teasers[2] && teasers[2].length" class="cont_colum disable-border">
                             <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
