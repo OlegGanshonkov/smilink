@@ -431,11 +431,13 @@
 
 
             if (vm.$isMobile()) {
+                /*
                 let script919625 = document.getElementById('M584751ScriptRootC919625');
                 let script919625Source = document.createElement('script');
                 script919625Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.919625.js');
                 script919625Source.async = true;
                 script919625.after(script919625Source);
+                */
 
             } else {
                 var smi2_95805_source = document.createElement('script');
