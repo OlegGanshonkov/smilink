@@ -7,11 +7,9 @@
             <div v-if="$isMobile()">
                 <div class="content">
                     <div class="colum colum_left">
-                        <div class="smn_spy disable-border"
-                             data-name="smn24_id_teaserBlockLeft">
-                            <div class="cont_colum">
-                                <teaser-block-left v-if="teasers[5].length" :teasers="teasers[5]"></teaser-block-left>
-                            </div>
+                        <div class="cont_colum">
+                            <teaser-block-left disableBorder="true" v-if="teasers[5].length" :teasers="teasers[5]">
+                            </teaser-block-left>
                         </div>
                     </div>
                     <div class="colum colum_center">
@@ -36,25 +34,19 @@
                                 </ul>
                                 <div>&nbsp;</div>
                             </div>
-                            <div class="smn_spy disable-border" data-name="smn24_id_teaserBlockCenter">
-                                <teaser-block-center v-if="teasers[4].length"
-                                                     :teasers="teasers[4]"></teaser-block-center>
-                            </div>
+                            <teaser-block-center disableBorder="true" v-if="teasers[4].length" :teasers="teasers[4]">
+                            </teaser-block-center>
                         </div>
                     </div>
                     <div class="colum colum_right">
                         <div class="cont_colum">
-                            <div class="smn_spy disable-border" data-name="smn24_id_teaserBlockRight">
-                                <teaser-block-top-right v-if="teasers[5].length"
-                                                        :teasers="teasers[5]"></teaser-block-top-right>
-                            </div>
+                            <teaser-block-top-right disableBorder="true" v-if="teasers[5].length" :teasers="teasers[5]">
+                            </teaser-block-top-right>
                         </div>
                     </div>
                     <div class="full_center">
-                        <div class="smn_spy disable-border" data-name="smn24_id_teaserBlockBottomCenter">
-                            <teaser-block-bottom-center v-if="teasers[6].length" :teasers="teasers[6]">
-                            </teaser-block-bottom-center>
-                        </div>
+                        <teaser-block-bottom-center disableBorder="true" v-if="teasers[6].length" :teasers="teasers[6]">
+                        </teaser-block-bottom-center>
                     </div>
                 </div>
             </div>
@@ -62,11 +54,8 @@
             <div v-else>
                 <div class="content">
                     <div class="colum colum_left">
-                        <div class="cont_colum">
-                            <div class="smn_spy teaser-left"
-                                 data-name="smn24_id_teaserBlockLeft">
-                                <teaser-block-left v-if="teasers" :teasers="teasers[5]"></teaser-block-left>
-                            </div>
+                        <div class="cont_colum teaser-left">
+                            <teaser-block-left v-if="teasers" :teasers="teasers[5]"></teaser-block-left>
                         </div>
                     </div>
 
@@ -95,24 +84,18 @@
                                 </ul>
                                 <div>&nbsp;</div>
                             </div>
-                            <div class="smn_spy" data-name="smn24_id_teaserBlockCenter">
-                                <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
-                            </div>
+                            <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
                     </div>
-                    <div class="colum colum_right">
+                    <div class="colum colum_right teaser-right">
                         <!--<div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
                             <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
                         </div>-->
-                        <div class="smn_spy teaser-right" data-name="smn24_id_teaserBlockBottomRight">
-                            <teaser-block-bottom-right v-if="teasers" :teasers="teasers[1]"></teaser-block-bottom-right>
-                        </div>
+                        <teaser-block-bottom-right v-if="teasers" :teasers="teasers[1]"></teaser-block-bottom-right>
                     </div>
                     <div class="full_center">
-                        <div class="smn_spy" data-name="smn24_id_teaserBlockBottomCenter">
-                            <teaser-block-bottom-center v-if="teasers[6].length" :teasers="teasers[6]">
-                            </teaser-block-bottom-center>
-                        </div>
+                        <teaser-block-bottom-center v-if="teasers[6].length" :teasers="teasers[6]">
+                        </teaser-block-bottom-center>
                     </div>
                 </div>
             </div>
@@ -172,11 +155,9 @@
                     </div>
                     <div class="colum colum_right">
                         <div class="cont_colum">
-                            <div class="smn_spy" data-name="smi2_id_unit_95619">
-                                <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                                <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                                <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                            </div>
+                            <smi295619></smi295619>
+                            <smi295619></smi295619>
+                            <smi295619></smi295619>
                         </div>
                     </div>
                     <div class="full_center">
@@ -195,9 +176,7 @@
                             -->
                             <div class="colum_cont teaser-left">
                                 <h2 class="teaserBlockLeft">Последние новости</h2>
-                                <div class="smn_spy" data-name="smi2_id_unit_95805">
-                                    <div id="unit_95805"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                                </div>
+                                <smi295805></smi295805>
                                 <!--
                                 <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
                                     <div id="M584751ScriptRootC906903"></div>
@@ -232,10 +211,7 @@
                                 </ul>
                                 <div>&nbsp;</div>
                             </div>
-
-                            <div class="smn_spy" data-name="smi2_id_unit_95806">
-                                <div id="unit_95806"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                            </div>
+                            <smi295806></smi295806>
                             <!--
                             <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906906">
                                  <div id="M584751ScriptRootC906906"></div>
@@ -245,15 +221,11 @@
                     </div>
                     <div class="colum colum_right">
                         <div class="cont_colum teaser-right">
-                            <div class="smn_spy" data-name="smi2_id_unit_95619">
-                                <div id="unit_95619"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                            </div>
+                            <smi295619></smi295619>
                         </div>
                     </div>
                     <div class="full_center">
-                        <div class="smn_spy" data-name="smi2_id_unit_95807">
-                            <div id="unit_95807"><a href="http://smi2.ru/">Новости СМИ2</a></div>
-                        </div>
+                        <smi295807></smi295807>
                         <!--
                         <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906908">
                              <div id="M584751ScriptRootC906908"></div>
@@ -281,6 +253,10 @@
     import VueMobileDetection from 'vue-mobile-detection';
     import {spy} from './mixins/spy';
     import {config} from './mixins/config';
+    import Smi295619 from './external/Smi295619';
+    import Smi295805 from './external/Smi295805';
+    import Smi295806 from './external/Smi295806';
+    import Smi295807 from './external/Smi295807';
 
     Vue.use(VueMobileDetection);
     Vue.component('LayoutHead', LayoutHead);
@@ -290,6 +266,10 @@
     Vue.component('TeaserBlockBottomRight', TeaserBlockBottomRight);
     Vue.component('TeaserBlockTopRight', TeaserBlockTopRight);
     Vue.component('TeaserBlockBottomCenter', TeaserBlockBottomCenter);
+    Vue.component('Smi295619', Smi295619);
+    Vue.component('Smi295805', Smi295805);
+    Vue.component('Smi295806', Smi295806);
+    Vue.component('Smi295807', Smi295807);
 
     export default {
         name: "FullNews",
@@ -404,6 +384,7 @@
             })
 
             // Подгрузка сторонних ресурсов
+            /*
             let scriptFirst = document.getElementById('M584751ScriptRootC906903');
             let scriptFirstSource = document.createElement('script');
             scriptFirstSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906903.js');
@@ -412,8 +393,6 @@
                 scriptFirst.after(scriptFirstSource);
             }
 
-            /*
-            <div id="unit_95621"><a href="http://mirtesen.ru/">Новости МирТесен</a></div>
             var sc2 = document.createElement('script');
             sc2.type = 'text/javascript';
             sc2.async = true;
@@ -421,93 +400,38 @@
             sc2.charset = 'utf-8';
             var s2 = document.getElementsByTagName('script')[0];
             s2.parentNode.insertBefore(sc2, s2);
-            */
 
-            var sc3 = document.createElement('script');
-            sc3.type = 'text/javascript';
-            sc3.async = true;
-            sc3.src = '//smi2.ru/data/js/95619.js';
-            sc3.charset = 'utf-8';
-            var s3 = document.getElementsByTagName('script')[0];
-            s3.parentNode.insertBefore(sc3, s3);
+            let script919625 = document.getElementById('M584751ScriptRootC919625');
+            let script919625Source = document.createElement('script');
+            script919625Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.919625.js');
+            script919625Source.async = true;
+            script919625.after(script919625Source);
 
-            if (vm.$isMobile()) {
-                // Этот блятский блок три раза на мобиле повторяется
-                var sc3 = document.createElement('script');
-                sc3.type = 'text/javascript';
-                sc3.async = true;
-                sc3.src = '//smi2.ru/data/js/95619.js';
-                sc3.charset = 'utf-8';
-                var s3 = document.getElementsByTagName('script')[0];
-                s3.parentNode.insertBefore(sc3, s3);
-
-                var sc3 = document.createElement('script');
-                sc3.type = 'text/javascript';
-                sc3.async = true;
-                sc3.src = '//smi2.ru/data/js/95619.js';
-                sc3.charset = 'utf-8';
-                var s3 = document.getElementsByTagName('script')[0];
-                s3.parentNode.insertBefore(sc3, s3);
-
-                /*
-                let script919625 = document.getElementById('M584751ScriptRootC919625');
-                let script919625Source = document.createElement('script');
-                script919625Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.919625.js');
-                script919625Source.async = true;
-                script919625.after(script919625Source);
-                */
-
-            } else {
-                var smi2_95805_source = document.createElement('script');
-                smi2_95805_source.type = 'text/javascript';
-                smi2_95805_source.async = true;
-                smi2_95805_source.src = '//smi2.ru/data/js/95805.js';
-                smi2_95805_source.charset = 'utf-8';
-                var smi2_95805 = document.getElementsByTagName('script')[0];
-                smi2_95805.parentNode.insertBefore(smi2_95805_source, smi2_95805);
-
-                var smi2_95806_source = document.createElement('script');
-                smi2_95806_source.type = 'text/javascript';
-                smi2_95806_source.async = true;
-                smi2_95806_source.src = '//smi2.ru/data/js/95806.js';
-                smi2_95806_source.charset = 'utf-8';
-                var smi2_95806 = document.getElementsByTagName('script')[0];
-                smi2_95806.parentNode.insertBefore(smi2_95806_source, smi2_95806);
-
-                var smi2_05807_source = document.createElement('script');
-                smi2_05807_source.type = 'text/javascript';
-                smi2_05807_source.async = true;
-                smi2_05807_source.src = '//smi2.ru/data/js/95807.js';
-                smi2_05807_source.charset = 'utf-8';
-                var smi2_05807 = document.getElementsByTagName('script')[0];
-                smi2_05807.parentNode.insertBefore(smi2_05807_source, smi2_05807);
-
-                let script5 = document.getElementById('M584751ScriptRootC906908');
-                let script5Source = document.createElement('script');
-                script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
-                script5Source.async = true;
-                if (script5) {
-                    script5.after(script5Source);
-                }
-
-                let scriptSecond = document.getElementById('M584751ScriptRootC906906');
-                let scriptSecondSource = document.createElement('script');
-                scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906906.js');
-                scriptSecondSource.async = true;
-                if (scriptSecond) {
-                    scriptSecond.after(scriptSecondSource);
-                }
-
-                /*
-                let yandexRtb01Id = document.getElementById('yandex_rtb_R-A-582462-3');
-                let yandexRtb01 = vm.urlDecode(vm.$root.yandexRtb01);
-                if (yandexRtb01) {
-                    let yandexRtb01Source = document.createElement('script');
-                    yandexRtb01Source.innerHTML = yandexRtb01;
-                    yandexRtb01Id.after(yandexRtb01Source);
-                }
-                 */
+            let yandexRtb01Id = document.getElementById('yandex_rtb_R-A-582462-3');
+            let yandexRtb01 = vm.urlDecode(vm.$root.yandexRtb01);
+            if (yandexRtb01) {
+                let yandexRtb01Source = document.createElement('script');
+                yandexRtb01Source.innerHTML = yandexRtb01;
+                yandexRtb01Id.after(yandexRtb01Source);
             }
+
+            let script5 = document.getElementById('M584751ScriptRootC906908');
+            let script5Source = document.createElement('script');
+            script5Source.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906908.js');
+            script5Source.async = true;
+            if (script5) {
+                script5.after(script5Source);
+            }
+
+            let scriptSecond = document.getElementById('M584751ScriptRootC906906');
+            let scriptSecondSource = document.createElement('script');
+            scriptSecondSource.setAttribute('src', 'https://jsc.lentainform.com/s/m/smn24.com.906906.js');
+            scriptSecondSource.async = true;
+            if (scriptSecond) {
+                scriptSecond.after(scriptSecondSource);
+            }
+
+            */
         }
     }
 </script>

@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div :class="disableBorder ? 'smn_spy disable-border': 'smn_spy'" data-name="smn24_id_teaserBlockBottomCenter">
         <h2>Новости партнеров</h2>
         <div id="teaserBlockBottomCenter" class="row">
             <div class="teaser col-md-3" v-for="(item, index) in teasers">
@@ -21,7 +21,8 @@
     export default {
         name: "TeaserBlockCenter",
         props: {
-            teasers: Array
+            teasers: Array,
+            disableBorder: false
         },
         data() {
             return {

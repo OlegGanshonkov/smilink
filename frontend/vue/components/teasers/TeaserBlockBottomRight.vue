@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="smn_spy" data-name="smn24_id_teaserBlockBottomRight">
         <h2>Новости партнеров</h2>
         <div id="teaserBlockRight">
             <div class="teaser" v-for="(item, index) in teasers">
