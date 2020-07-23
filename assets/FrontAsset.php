@@ -28,7 +28,7 @@ class FrontAsset extends AssetBundle
     ];
 
     public $depends = [
-        'yii\web\YiiAsset',
+        //'yii\web\YiiAsset',
     ];
 
     public $publishOptions = [

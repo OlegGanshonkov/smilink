@@ -54,8 +54,11 @@
             <div v-else>
                 <div class="content">
                     <div class="colum colum_left">
-                        <div class="cont_colum teaser-left">
-                            <teaser-block-left v-if="teasers" :teasers="teasers[5]"></teaser-block-left>
+                        <div :class="positionLeftFixed ? 'column_left_in position_fixed': 'column_left_in'"
+                             :style="{ top: leftTop + 'px' }">
+                            <div class="cont_colum">
+                                <teaser-block-left v-if="teasers" :teasers="teasers[5]"></teaser-block-left>
+                            </div>
                         </div>
                     </div>
 
@@ -87,13 +90,18 @@
                             <teaser-block-center v-if="teasers" :teasers="teasers[2]"></teaser-block-center>
                         </div>
                     </div>
-                    <div class="colum colum_right teaser-right">
-                        <!--<div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
-                            <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
-                        </div>-->
-                        <teaser-block-bottom-right v-if="teasers" :teasers="teasers[1]"></teaser-block-bottom-right>
+                    <div class="colum colum_right">
+                        <div :class="positionRightFixed ? 'column_right_in position_fixed': 'column_right_in'"
+                             :style="{ top: rightTop + 'px' }">
+
+                            <!--<div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
+                                <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
+                            </div>-->
+                            <teaser-block-bottom-right v-if="teasers" :teasers="teasers[1]"></teaser-block-bottom-right>
+                        </div>
                     </div>
                     <div class="full_center">
+                        <div style="height:40px;">&nbsp;</div>
                         <teaser-block-bottom-center v-if="teasers[6].length" :teasers="teasers[6]">
                         </teaser-block-bottom-center>
                     </div>
@@ -168,20 +176,23 @@
             <div v-else>
                 <div class="content">
                     <div class="colum colum_left">
-                        <div class="cont_colum">
-                            <!--
-                            <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
-                                <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
-                            </div>
-                            -->
-                            <div class="colum_cont teaser-left">
-                                <h2 class="teaserBlockLeft">Последние новости</h2>
-                                <smi295805></smi295805>
+                        <div :class="positionLeftFixed ? 'column_left_in position_fixed': 'column_left_in'"
+                             :style="{ top: leftTop + 'px' }">
+                            <div class="cont_colum">
                                 <!--
-                                <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
-                                    <div id="M584751ScriptRootC906903"></div>
+                                <div class="smn_spy" data-name="smn24_id_teaserBlockLeft">
+                                    <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                                 </div>
                                 -->
+                                <div class="colum_cont ">
+                                    <h2 class="teaserBlockLeft">Последние новости</h2>
+                                    <smi295805></smi295805>
+                                    <!--
+                                    <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906903">
+                                        <div id="M584751ScriptRootC906903"></div>
+                                    </div>
+                                    -->
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -220,8 +231,11 @@
                         </div>
                     </div>
                     <div class="colum colum_right">
-                        <div class="cont_colum teaser-right">
-                            <smi295619></smi295619>
+                        <div :class="positionRightFixed ? 'column_right_in position_fixed': 'column_right_in'"
+                             :style="{ top: rightTop + 'px' }">
+                            <div class="cont_colum">
+                                <smi295619></smi295619>
+                            </div>
                         </div>
                     </div>
                     <div class="full_center">
@@ -280,6 +294,12 @@
                 news: [],
                 teasers: [],
                 offset: 0,
+                positionRightFixed: false,
+                positionLeftFixed: false,
+                rightTop: 0,
+                rightTopInit: 0,
+                leftTop: 0,
+                leftTopInit: 0,
             }
         },
         methods: {
@@ -316,27 +336,53 @@
                         return item.split("=")[0] == param
                     })
                 return false;
+            },
+            handleScroll(event) {
+                const vm = this;
+
+                let fullTop = document.querySelector('.full_center').offsetTop;
+                let leftHeight = document.querySelector('.column_left_in').offsetHeight;
+                let rightHeight = document.querySelector('.column_right_in').offsetHeight;
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+                // right
+                if (scrollTop + 20 > vm.rightTopInit) {
+                    if ((scrollTop + rightHeight) < fullTop) {
+                        vm.positionRightFixed = true;
+                        vm.rightTop = 20;
+                    } else {
+                        vm.positionRightFixed = false;
+                        vm.rightTop = fullTop - rightHeight - vm.rightTopInit - 20;
+                    }
+                } else {
+                    vm.positionRightFixed = false;
+                    vm.rightTop = 0;
+                }
+                // left
+                if (scrollTop + 20 > vm.leftTopInit) {
+                    if ((scrollTop + leftHeight) < fullTop) {
+                        vm.positionLeftFixed = true;
+                        vm.leftTop = 20;
+                    } else {
+                        vm.positionLeftFixed = false;
+                        vm.leftTop = fullTop - leftHeight - vm.leftTopInit - 20;
+                    }
+                } else {
+                    vm.positionLeftFixed = false;
+                    vm.leftTop = 0;
+                }
             }
-        },
-        created() {
-
-
         },
         mounted() {
             let vm = this;
 
-            $(document).scroll(function () {
-                if ($(this).scrollTop() > $(".header").height()) {
-                    $('.teaser-left').css('position', 'relative');
-                    $('.teaser-right').css('position', 'relative');
-                    if (
-                        $("#content_container").height() > $(this).scrollTop() - $(".header").height()
-                    ) {
-                        $('.teaser-left').css('top', $(this).scrollTop() - $(".header").height());
-                        $('.teaser-right').css('top', $(this).scrollTop() - $(".header").height());
-                    }
+            if (!vm.$isMobile()) {
+                if (window.innerWidth > 1050) {
+                    vm.rightTopInit = document.querySelector('.column_right_in').offsetTop;
+                    vm.leftTopInit = document.querySelector('.column_left_in').offsetTop;
+                    window.addEventListener('scroll', this.handleScroll);
                 }
-            });
+            }
 
             vm.$store.commit('setNewsId', {newsId: vm.newsId});
             vm.$store.commit('setParamsQuery', {paramsQuery: vm.$route.query});
@@ -355,7 +401,7 @@
                 }
                 if (Number(localStorage.getItem('fullNewsView' + vm.news.id)) * 1 > vm.news.countsTeaser) {
                     vm.offset = 0;
-                    localStorage.setItem('fullNewsView' + vm.news.id, 0)
+                    localStorage.setItem('fullNewsView' + vm.news.id, 0);
                 } else {
                     vm.offset = Number(localStorage.getItem('fullNewsView' + vm.news.id)) * 1;
                 }
@@ -437,10 +483,6 @@
 </script>
 
 <style scoped>
-
-    .teaser-left, .teaser-right {
-        transition: .5s
-    }
 
     .content {
         -ms-flex-wrap: wrap;

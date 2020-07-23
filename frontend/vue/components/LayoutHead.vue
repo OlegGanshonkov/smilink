@@ -377,15 +377,33 @@
         color: #4B4B4B;
     }
 
+    .column_right_in, .column_left_in {
+        position: relative;
+    }
+
+    .position_fixed {
+        position: fixed;
+    }
+
     .colum_left {
+        width: 254px;
+    }
+    .colum_left .column_left_in {
         width: 254px;
     }
 
     .colum_right {
         width: 284px;
     }
+    .colum_right .column_right_in {
+        width: 284px;
+    }
 
     #page-2 .colum_right {
+        width: 400px;
+    }
+
+    #page-2 .colum_right .column_right_in{
         width: 400px;
     }
 
@@ -1033,8 +1051,15 @@
         .colum_right {
             width: 240px;
         }
+        .colum_right .column_right_in{
+            width: 240px;
+        }
 
         .colum_left {
+            width: 250px;
+        }
+
+        .colum_left .column_left_in {
             width: 250px;
         }
 
@@ -1062,6 +1087,9 @@
         }
 
         .colum_right {
+            width: 100%;
+        }
+        .colum_right .column_right_in{
             width: 100%;
         }
 
@@ -1100,6 +1128,9 @@
         }
 
         #page-2 .colum_right {
+            width: 100%;
+        }
+        #page-2 .colum_right .column_right_in{
             width: 100%;
         }
 
@@ -1154,6 +1185,9 @@
         #page-4 .colum_right {
             width: 100%;
         }
+        #page-4 .colum_right .column_right_in{
+            width: 100%;
+        }
 
         #page-4 .colum_cont .ul_right_colum {
             display: -webkit-box;
@@ -1197,11 +1231,19 @@
             order: 2;
         }
 
+        .colum_right .column_right_in{
+            width: 100%;
+        }
+
         .colum_left {
             width: 100%;
             -webkit-box-ordinal-group: 2;
             -ms-flex-order: 1;
             order: 1;
+        }
+
+        .colum_left .column_left_in {
+            width: 100%;
         }
 
         .colum_center {
