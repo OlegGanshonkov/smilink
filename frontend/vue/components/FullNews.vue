@@ -2,7 +2,7 @@
     <div>
         <layout-head></layout-head>
 
-        <div v-if="teasers.hideExternalTeaser">
+        <div v-if="externalTeaserReady && teasers.hideExternalTeaser">
             <!-- -----------------MOBILE--------------------- -->
             <div v-if="$isMobile()">
                 <div class="content">
@@ -300,6 +300,8 @@
                 rightTopInit: 0,
                 leftTop: 0,
                 leftTopInit: 0,
+                externalTeaserReady: false,
+                teaserInTextViewed: []
             }
         },
         methods: {
@@ -315,13 +317,16 @@
                         vm.news.content = vm.news.content.replace("[teaser]", ell);
                     }
                 }
+                vm.$nextTick(function () {
+                    vm.teaserInTextInview();
+                });
             },
             createTeaserInText(key) {
                 let vm = this;
                 let teaser = vm.teasers[3][key];
                 let teaserStr = '';
                 if (typeof teaser != "undefined") {
-                    teaserStr = '<div class="teaserInText">';
+                    teaserStr = '<div class="teaserInText" data-id="' + teaser.id + '">';
                     teaserStr += '<a href="' + teaser.url + '" target="_blank">';
                     teaserStr += '<div class="image"><img src="' + teaser.image + '"/></div>';
                     teaserStr += '<p>' + teaser.name + '</p>';
@@ -371,7 +376,52 @@
                     vm.positionLeftFixed = false;
                     vm.leftTop = 0;
                 }
+            },
+            /**
+             * Отправляем в стату инфу о просмотре тизеров по ids
+             */
+            statTeasers() {
+                const vm = this;
+
+                if (vm.$store.state.teasersInView.length > 0) {
+                    axios.post('/api/v1/' + 'fullnews/stat-teasers', {
+                        id: vm.newsId,
+                        ids: vm.$store.state.teasersInView,
+                        params: vm.$route.query
+                    });
+                    vm.$store.commit('clearTeasersInView');
+                }
+            },
+            /**
+             * Отправляем в стату инфу о просмотре тизеров по ids
+             */
+            teaserInTextInview() {
+                const vm = this;
+
+                let teasersInTextArr = document.querySelectorAll('.teaserInText');
+                _.forEach(teasersInTextArr, function (el, key) {
+                    let isset = vm.teaserInTextViewed.indexOf(el.getAttribute('data-id'));
+
+                    if (isset === -1 && vm.isVisible(el)) {
+                        axios.post('/api/v1/' + 'fullnews/stat-teasers', {
+                            id: vm.newsId,
+                            ids: [el.getAttribute('data-id')],
+                            params: vm.$route.query
+                        });
+                        vm.teaserInTextViewed.push(el.getAttribute('data-id'));
+                    }
+                });
+            },
+            isVisible(el) {
+                let elTop = el.offsetTop;
+
+                return (elTop > (window.pageYOffset) && elTop < (window.pageYOffset + window.innerHeight));
             }
+        },
+        created() {
+            let vm = this;
+            vm.externalTeaserReady = vm.$route.query.utm_source && vm.$route.query.utm_source === 'smi2';
+            vm.$store.commit('setExternalTeaserReady', vm.externalTeaserReady);
         },
         mounted() {
             let vm = this;
@@ -380,9 +430,12 @@
                 if (window.innerWidth > 1050) {
                     vm.rightTopInit = document.querySelector('.column_right_in').offsetTop;
                     vm.leftTopInit = document.querySelector('.column_left_in').offsetTop;
-                    window.addEventListener('scroll', this.handleScroll);
+                    window.addEventListener('scroll', vm.handleScroll);
                 }
             }
+
+            window.addEventListener('scroll', vm.teaserInTextInview);
+            window.setInterval(vm.statTeasers, 4000);
 
             vm.$store.commit('setNewsId', {newsId: vm.newsId});
             vm.$store.commit('setParamsQuery', {paramsQuery: vm.$route.query});
@@ -410,8 +463,10 @@
                 requestTeasers.then(function (response) {
                     vm.teasers = response.data;
                     vm.$store.commit('setHideExternalTeaser', vm.teasers.hideExternalTeaser);
+
                     if (vm.teasers.hideExternalTeaser) {
                         vm.replaceTeaserInText();
+
                     } else {
                         vm.replaceTeaserInText(true);
                     }

@@ -2,7 +2,7 @@
     <div :class="disableBorder ? 'smn_spy disable-border': 'smn_spy'" data-name="smn24_id_teaserBlockLeft">
         <h2>Последние новости</h2>
         <div id="teaserBlockLeft">
-            <div class="teaser" v-for="(item, index) in teasers">
+            <div v-inview:once="inView" :data-id="item.id" class="teaser" v-for="(item, index) in teasers">
                 <a @click="showTeaser(item.id)" :href="item.url" target="_blank">
                     <div class="image col-md-4 col-xs-4"><img :src="item.image"/></div>
                     <p class="col-md-8 col-xs-8">{{ item.name }}</p>
@@ -16,6 +16,9 @@
 <script>
     import Vue from 'vue';
     import axios from 'axios';
+    import Inview from 'vueinview';
+
+    Vue.use(Inview);
 
     export default {
         name: "TeaserBlockLeft",
@@ -28,6 +31,13 @@
             }
         },
         methods: {
+            inView($v){
+                const vm = this;
+
+                $v.enter = (el) => {
+                    vm.$store.commit('setTeasersInView', {value: el.getAttribute('data-id')});
+                }
+            },
             showTeaser(teaserId) {
                 let vm = this;
 

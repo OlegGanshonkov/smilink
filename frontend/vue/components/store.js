@@ -15,6 +15,8 @@ export default new Vuex.Store({
         iframeEvent: null,
         iframeAllShadow: [],
         hideExternalTeaser: false,
+        externalTeaserReady: false,
+        teasersInView: [],
     },
     mutations: {
         setNewsId(state, value) {
@@ -35,6 +37,9 @@ export default new Vuex.Store({
         setHideExternalTeaser(state, value) {
             state.hideExternalTeaser = value;
         },
+        setExternalTeaserReady(state, value) {
+            state.externalTeaserReady = !!value;
+        },
         setHasFocusAcquired(state, value) {
             state.iframeHasFocusAcquired = !!value;
         },
@@ -44,6 +49,14 @@ export default new Vuex.Store({
         setIframeAllShadow(state, element) {
             state.iframeAllShadow.push(element.element);
         },
+        setTeasersInView(state, value) {
+            let arr = state.teasersInView;
+            arr.push(value.value);
+            state.teasersInView = arr;
+        },
+        clearTeasersInView(state){
+            state.teasersInView = [];
+        }
     },
 
 })

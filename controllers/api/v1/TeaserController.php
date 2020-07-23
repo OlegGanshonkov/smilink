@@ -118,16 +118,6 @@ class TeaserController extends BaseApiController
 
         $result['hideExternalTeaser'] = $hideExternalTeaser;
 
-        $searchModel->setInsertIds($insertIds);
-        $searchModel->insertStat(
-            $_SERVER['REMOTE_ADDR'],
-            \Yii::$app->request,
-            (new \DateTime())->getTimestamp(),
-            Stats::ITEM_CATEGORY_TEASER,
-            Stats::ACTION_VIEW,
-            $utm_source
-        );
-
         return $result;
     }
 

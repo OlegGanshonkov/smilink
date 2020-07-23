@@ -12,13 +12,17 @@
         props: {},
         methods: {},
         mounted() {
+            let vm = this;
             let sc = document.createElement('script');
             sc.type = 'text/javascript';
             sc.async = true;
             sc.src = '//smi2.ru/data/js/95618.js';
             sc.charset = 'utf-8';
             let s = document.getElementsByTagName('script')[0];
-            s.parentNode.insertBefore(sc, s);
+            let el = document.querySelector('#unit_95618');
+            if (el !== null && vm.$store.state.externalTeaserReady === false) {
+                s.parentNode.insertBefore(sc, s);
+            }
         }
     }
 </script>

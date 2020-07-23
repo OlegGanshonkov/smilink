@@ -12,13 +12,18 @@
         props: {},
         methods: {},
         mounted() {
+            let vm = this;
             let sc_96145_source = document.createElement('script');
             sc_96145_source.type = 'text/javascript';
             sc_96145_source.async = true;
             sc_96145_source.src = '//smi2.ru/data/js/96145.js';
             sc_96145_source.charset = 'utf-8';
             let s2_96145 = document.getElementsByTagName('script')[0];
-            s2_96145.parentNode.insertBefore(sc_96145_source, s2_96145);
+            let el = document.querySelector('#unit_96145');
+
+            if (el !== null && vm.$store.state.externalTeaserReady === false) {
+                s2_96145.parentNode.insertBefore(sc_96145_source, s2_96145);
+            }
         }
     }
 </script>

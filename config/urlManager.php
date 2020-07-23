@@ -30,6 +30,7 @@ return [
             'controller' => ['api/v1/fullnews',],
             'extraPatterns' => [
                 'POST /stat' => 'stat',
+                'POST /stat-teasers' => 'stat-teasers',
                 'GET,HEAD amp-view/<id>' => 'amp-view',
             ],
         ],
