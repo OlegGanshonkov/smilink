@@ -23,6 +23,7 @@ return [
             'controller' => ['api/v1/news',],
             'extraPatterns' => [
                 'POST /stat' => 'stat',
+                'POST /stat-teasers' => 'stat-teasers',
             ],
         ],
         [

@@ -134,4 +134,33 @@ class NewsController extends BaseApiController
         );
     }
 
+    /**
+     * Сохраняем в стату инфу о просмотре тизеров по ids
+     * @return mixed
+     * @throws NotFoundHttpException
+     */
+    public function actionStatTeasers()
+    {
+        $post = json_decode(file_get_contents('php://input'), true);
+        $id = ArrayHelper::getValue($post, 'id');
+        $insertIds = ArrayHelper::getValue($post, 'ids');
+        $utm_source = ArrayHelper::getValue($post, 'params.utm_source');
+
+        /** @var News $model */
+        $model = $this->modelClass::findOne($id);
+        if ($model === null) {
+            throw new NotFoundHttpException();
+        }
+
+        $model->setInsertIds($insertIds);
+        return $model->insertStat(
+            $_SERVER['REMOTE_ADDR'],
+            \Yii::$app->request,
+            (new \DateTime())->getTimestamp(),
+            Stats::ITEM_CATEGORY_TEASER,
+            Stats::ACTION_VIEW,
+            $utm_source
+        );
+    }
+
 }

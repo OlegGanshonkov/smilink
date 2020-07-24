@@ -2,7 +2,7 @@
     <div>
         <layout-head></layout-head>
 
-        <div v-if="teasers.hideExternalTeaser">
+        <div v-if="externalTeaserReady && teasers.hideExternalTeaser">
             <!-- -----------------MOBILE--------------------- -->
             <div v-if="$isMobile()">
                 <div class="content">
@@ -266,6 +266,7 @@
                 news: [],
                 teasers: [],
                 offset: 0,
+                externalTeaserReady: false,
             }
         },
         methods: {
@@ -283,7 +284,26 @@
                 });
                 window.open(routeData.href, '_blank');
             },
+            /**
+             * Отправляем в стату инфу о просмотре тизеров по ids
+             */
+            statTeasers() {
+                const vm = this;
 
+                if (vm.$store.state.teasersInView.length > 0) {
+                    axios.post('/api/v1/' + 'news/stat-teasers', {
+                        id: vm.newsId,
+                        ids: vm.$store.state.teasersInView,
+                        params: vm.$route.query
+                    });
+                    vm.$store.commit('clearTeasersInView');
+                }
+            },
+        },
+        created() {
+            let vm = this;
+            vm.externalTeaserReady = vm.$route.query.utm_source && vm.$route.query.utm_source === 'smi2';
+            vm.$store.commit('setExternalTeaserReady', vm.externalTeaserReady);
         },
         mounted() {
             let vm = this;
@@ -291,6 +311,8 @@
             vm.$store.commit('setNewsId', {newsId: vm.newsId});
             vm.$store.commit('setParamsQuery', {paramsQuery: vm.$route.query});
             vm.$store.commit('setNewsType', {newsType: 4});
+
+            window.setInterval(vm.statTeasers, 4000);
 
             let request = axios.get('/api/v1/' + 'news/' + vm.newsId, {params: vm.$route.query});
             request.then(function (response) {
