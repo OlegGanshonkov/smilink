@@ -189,7 +189,7 @@ class TeaserSearch extends Teaser
     {
         $query = Teaser::find();
         $query->where(['<', 'teaser.view', 1000]);
-        $query->orderBy(['teaser.view' => SORT_ASC]);
+        $query->orderBy(['teaser.id' => SORT_ASC]);
 
         $cache = Yii::$app->cache;
         $key = Teaser::TAG_TEASER_SEARCH_FRONT_TEST;
