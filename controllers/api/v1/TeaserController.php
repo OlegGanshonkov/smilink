@@ -100,7 +100,7 @@ class TeaserController extends BaseApiController
 
             if ($utm_source && isset(News::HIDE_EXT[$utm_source])) {
                 $result[$key] =
-                    isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront(true)) :
+                    isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront(true, $offset)) :
                         $searchModel->searchFront(true, $offset);
                 $hideExternalTeaser = true;
             } else {
