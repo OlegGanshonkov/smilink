@@ -7,7 +7,7 @@
             <div v-if="$isMobile()">
                 <div class="content">
                     <div class="colum colum_left cont_colum disable-border">
-                        <teaser-block-left v-if="teasers[5] && teasers[5].length" :teasers="teasers[5]">
+                        <teaser-block-left v-if="teasers[1] && teasers[1].length" :teasers="teasers[1]">
                         </teaser-block-left>
                     </div>
                     <div class="colum colum_center">
@@ -28,7 +28,7 @@
                     </div>
                     <div class="colum colum_right disable-border">
                         <div class="cont_colum">
-                            <teaser-block-top-right v-if="teasers" :teasers="teasers[1]"></teaser-block-top-right>
+                            <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
                         </div>
                     </div>
                     <div class="full_center">
@@ -44,7 +44,7 @@
                 <div class="content">
                     <div class="colum colum_left">
                         <div class="cont_colum">
-                            <teaser-block-left v-if="teasers[5].length" :teasers="teasers[5]"></teaser-block-left>
+                            <teaser-block-left v-if="teasers[1].length" :teasers="teasers[1]"></teaser-block-left>
                         </div>
                     </div>
 
@@ -69,7 +69,7 @@
                             </div>
                         </div> -->
                         <div v-if="teasers[1].length" class="cont_colum">
-                            <teaser-block-bottom-right v-if="teasers" :teasers="teasers[1]"></teaser-block-bottom-right>
+                            <teaser-block-bottom-right v-if="teasers" :teasers="teasers[5]"></teaser-block-bottom-right>
                         </div>
                     </div>
                     <div class="full_center">

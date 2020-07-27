@@ -4,6 +4,7 @@
         <div id="teaserBlockLeft">
             <div v-inview:once="inView" :data-id="item.id" class="teaser" v-for="(item, index) in teasers">
                 <a @click="showTeaser(item.id)" :href="item.url" target="_blank">
+                    <div v-if="showCtr">{{item.ctr}}</div>
                     <div class="image col-md-4 col-xs-4"><img :src="item.image"/></div>
                     <p class="col-md-8 col-xs-8">{{ item.name }}</p>
                 </a>
@@ -24,14 +25,15 @@
         name: "TeaserBlockLeft",
         props: {
             teasers: Array,
-            disableBorder: false
+            disableBorder: false,
         },
         data() {
             return {
+                showCtr: false
             }
         },
         methods: {
-            inView($v){
+            inView($v) {
                 const vm = this;
 
                 $v.enter = (el) => {
@@ -50,6 +52,9 @@
             },
         },
         mounted() {
+            const vm = this;
+
+            vm.showCtr = vm.$route.query.showCtr && vm.$route.query.showCtr === 'show';
         }
     }
 </script>
@@ -108,8 +113,9 @@
             text-decoration: none;
             border-bottom: 1px solid red;
         }
+
         .teaser {
-            border:2px dashed #FF4742;
+            border: 2px dashed #FF4742;
             margin-bottom: 10px;
         }
 
@@ -118,16 +124,18 @@
             flex-wrap: inherit;
         }
 
-        .teaser .image  {
+        .teaser .image {
             height: 75px;
             width: 100px;
             overflow: hidden;
             padding: 0px;
         }
+
         .teaser p {
             flex: 1 0;
             padding-top: 5px;
         }
+
         .teaser .image img {
         }
     }
