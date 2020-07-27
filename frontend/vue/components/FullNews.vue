@@ -8,7 +8,7 @@
                 <div class="content">
                     <div class="colum colum_left">
                         <div class="cont_colum">
-                            <teaser-block-left disableBorder="true" v-if="teasers[5].length" :teasers="teasers[5]">
+                            <teaser-block-left disableBorder="true" v-if="teasers[1].length" :teasers="teasers[1]">
                             </teaser-block-left>
                         </div>
                     </div>
@@ -59,7 +59,7 @@
                         <div :class="positionLeftFixed ? 'column_left_in position_fixed': 'column_left_in'"
                              :style="{ top: leftTop + 'px' }">
                             <div class="cont_colum">
-                                <teaser-block-left v-if="teasers" :teasers="teasers[5]"></teaser-block-left>
+                                <teaser-block-left v-if="teasers" :teasers="teasers[1]"></teaser-block-left>
                             </div>
                         </div>
                     </div>
@@ -99,7 +99,7 @@
                             <!--<div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
                                 <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
                             </div>-->
-                            <teaser-block-bottom-right v-if="teasers" :teasers="teasers[1]"></teaser-block-bottom-right>
+                            <teaser-block-bottom-right v-if="teasers" :teasers="teasers[5]"></teaser-block-bottom-right>
                         </div>
                     </div>
                     <div class="full_center">
