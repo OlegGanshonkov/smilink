@@ -17,6 +17,7 @@ export default new Vuex.Store({
         hideExternalTeaser: false,
         externalTeaserReady: false,
         teasersInView: [],
+        hideExt: ['smi2', 'mirtesen'],
     },
     mutations: {
         setNewsId(state, value) {

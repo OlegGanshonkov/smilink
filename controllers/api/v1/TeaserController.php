@@ -10,6 +10,7 @@ use Yii;
 use yii\helpers\ArrayHelper;
 use app\modules\panel\models\Stats;
 use yii\web\NotFoundHttpException;
+use app\modules\panel\models\News;
 
 /**
  * Class TeaserController
@@ -90,22 +91,11 @@ class TeaserController extends BaseApiController
             $searchModel->blockType = $key;
             $searchModel->exclude = $exclude;
 
-            /**
-             * Если в конфиге `teaser_match_to_source` имеется совпадение по источнику,
-             * то согласно значению (значение -> компания) выбераем нужную компанию. Так же исключаем все внешние тизеры,
-             * за это отвечает $hideExternalTeaser
-             */
-            if ($params = json_decode(ParamsHelper::getParam('teaser_match_to_source'))) {
-                if ($utm_source && isset($params->$utm_source)) {
-                    $result[$key] =
-                        isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront($params->$utm_source)) :
-                            $searchModel->searchFront($params->$utm_source, $offset);
-                    $hideExternalTeaser = true;
-                } else {
-                    $result[$key] =
-                        isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
-                            $searchModel->searchFront();
-                }
+            if ($utm_source && isset(News::HIDE_EXT[$utm_source])) {
+                $result[$key] =
+                    isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront(true)) :
+                        $searchModel->searchFront(true, $offset);
+                $hideExternalTeaser = true;
             } else {
                 $result[$key] =
                     isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :

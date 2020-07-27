@@ -93,7 +93,7 @@ class TeaserSearch extends Teaser
      * @param int $offset
      * @return mixed
      */
-    public function searchFront($company = false, $offset = 0)
+    public function searchFront($hideExt = false, $offset = 0)
     {
         $query = Teaser::find();
 
@@ -101,7 +101,7 @@ class TeaserSearch extends Teaser
             case Teaser::BLOCK_TYPE_LEFT:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                if ($company) {
+                if ($hideExt) {
                     $query->limit(9)->offset($offset);
                 } else {
                     $query->limit(4);
@@ -110,7 +110,7 @@ class TeaserSearch extends Teaser
             case self::BLOCK_TYPE_TOP_RIGHT:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                if ($company) {
+                if ($hideExt) {
                     $query->limit(10)->offset($offset);
                 } else {
                     $query->limit(3);
@@ -119,7 +119,7 @@ class TeaserSearch extends Teaser
             case self::BLOCK_TYPE_BOTTOM_RIGHT:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                if ($company) {
+                if ($hideExt) {
                     $query->limit(9)->offset($offset);
                 } else {
                     $query->limit(7);
@@ -128,7 +128,7 @@ class TeaserSearch extends Teaser
             case Teaser::BLOCK_TYPE_CENTER:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                if ($company) {
+                if ($hideExt) {
                     $query->limit(9)->offset($offset);
                 } else {
                     $query->limit(3);
@@ -151,20 +151,16 @@ class TeaserSearch extends Teaser
                 break;
         }
 
-        if ($company) {
-            $query->andWhere(['in', 'company', $company]);
-        }
-
         $cache = Yii::$app->cache;
-        if ($company) {
+        if ($hideExt) {
             if (
                 isset(Yii::$app->request->queryParams['page'])
                 && Yii::$app->request->queryParams['page'] == 'fullNews'
             ) {
-                $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $company .
+                $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType .
                     Yii::$app->request->queryParams['page'] . $offset;
             } else {
-                $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $company . $offset;
+                $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $offset;
             }
         } else {
             $key = $offset ? Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $offset :

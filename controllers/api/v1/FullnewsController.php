@@ -89,10 +89,8 @@ class FullnewsController extends BaseApiController
         $utm_source = \Yii::$app->request->get('utm_source');
 
         $utm_flag = false;
-        if ($params = json_decode(ParamsHelper::getParam('teaser_match_to_source'))) {
-            if ($utm_source && isset($params->$utm_source)) {
-                $utm_flag = true;
-            }
+        if ($utm_source && isset(News::HIDE_EXT[$utm_source])) {
+            $utm_flag = true;
         }
 
         if ($utm_flag === false) {

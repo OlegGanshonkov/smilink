@@ -59,6 +59,8 @@ class News extends ActiveRecord
 
     const TAG_NEWS_SEARCH_FRONT = 'newsSearchFront';
 
+    const HIDE_EXT = ['smi2' => 'smi2', 'mirtesen' => 'mirtesen'];
+
     /**
      * @var string виртуальное поле id компаний
      */

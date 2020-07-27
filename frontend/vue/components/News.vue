@@ -302,7 +302,7 @@
         },
         created() {
             let vm = this;
-            vm.externalTeaserReady = vm.$route.query.utm_source && vm.$route.query.utm_source === 'smi2';
+            vm.externalTeaserReady = vm.$route.query.utm_source && vm.$store.state.hideExt.indexOf(vm.$route.query.utm_source) !== -1;
             vm.$store.commit('setExternalTeaserReady', vm.externalTeaserReady);
         },
         mounted() {
