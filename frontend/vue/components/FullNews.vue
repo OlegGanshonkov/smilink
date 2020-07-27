@@ -13,6 +13,8 @@
                         </div>
                     </div>
                     <div class="colum colum_center">
+                        <teaser-block-top disableBorder="true" v-if="teasers[8] && teasers[8].length" :teasers="teasers[8]">
+                        </teaser-block-top>
                         <div class="center_img"
                              :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
                             <div class="text_img">
@@ -262,6 +264,7 @@
     import TeaserBlockBottomRight from './teasers/TeaserBlockBottomRight';
     import TeaserBlockTopRight from './teasers/TeaserBlockTopRight';
     import TeaserBlockBottomCenter from './teasers/TeaserBlockBottomCenter';
+    import TeaserBlockTop from './teasers/TeaserBlockTop';
     import LayoutHead from "./LayoutHead";
     import LayoutFooter from './LayoutFooter';
     import VueMobileDetection from 'vue-mobile-detection';
@@ -280,6 +283,7 @@
     Vue.component('TeaserBlockBottomRight', TeaserBlockBottomRight);
     Vue.component('TeaserBlockTopRight', TeaserBlockTopRight);
     Vue.component('TeaserBlockBottomCenter', TeaserBlockBottomCenter);
+    Vue.component('TeaserBlockTop', TeaserBlockTop);
     Vue.component('Smi295619', Smi295619);
     Vue.component('Smi295805', Smi295805);
     Vue.component('Smi295806', Smi295806);
@@ -459,7 +463,8 @@
                     vm.offset = Number(localStorage.getItem('fullNewsView' + vm.news.id)) * 1;
                 }
 
-                let requestTeasers = axios.get('/api/v1/' + 'teaser?offset=' + vm.offset, {params: vm.$route.query});
+                let params = _.merge(vm.$route.query, {isMobile: vm.$isMobile()});
+                let requestTeasers = axios.get('/api/v1/' + 'teaser?offset=' + vm.offset, {params: params});
                 requestTeasers.then(function (response) {
                     vm.teasers = response.data;
                     vm.$store.commit('setHideExternalTeaser', vm.teasers.hideExternalTeaser);

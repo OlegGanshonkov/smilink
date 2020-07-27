@@ -74,6 +74,7 @@ class TeaserController extends BaseApiController
         $excludeBlock = $excludeBlock ? explode(',', $excludeBlock) : null;
         $utm_source = \Yii::$app->request->get('utm_source');
         $offset = \Yii::$app->request->get('offset');
+        $isMobile = \Yii::$app->request->get('isMobile');
 
         // Тестовый тизер в первой позиции
         $testTeaser = $searchModel->searchFrontTest();
@@ -81,6 +82,12 @@ class TeaserController extends BaseApiController
             $exclude = array_merge($exclude, [$testTeaser->id]);
             $result[Teaser::BLOCK_TYPE_LEFT] = [$testTeaser];
             $searchModel->hasTest = true;
+        }
+
+        if($isMobile){
+            $searchModel->blockType = Teaser::BLOCK_TYPE_TOP_MOBILE;
+            $searchModel->exclude = $exclude;
+            $result[Teaser::BLOCK_TYPE_TOP_MOBILE] = $searchModel->searchFront();
         }
 
         foreach (Teaser::BLOCK_TYPES as $key => $blockType) {
@@ -102,7 +109,6 @@ class TeaserController extends BaseApiController
                         $searchModel->searchFront();
             }
 
-            $insertIds = array_merge($insertIds, ArrayHelper::getColumn($result[$key], 'id'));
             $exclude = array_merge($exclude, ArrayHelper::getColumn($result[$key], 'id'));
         }
 

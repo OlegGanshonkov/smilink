@@ -6,11 +6,13 @@
             <!-- -----------------MOBILE--------------------- -->
             <div v-if="$isMobile()">
                 <div class="content">
-                    <div class="colum colum_left disable-border">
+                    <div class="colum colum_left cont_colum disable-border">
                         <teaser-block-left v-if="teasers[5] && teasers[5].length" :teasers="teasers[5]">
                         </teaser-block-left>
                     </div>
                     <div class="colum colum_center">
+                        <teaser-block-top disableBorder="true" v-if="teasers[8] && teasers[8].length" :teasers="teasers[8]">
+                        </teaser-block-top>
                         <div class="center_img" @click="showNews(news.id)"
                              :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
                             <div class="text_img">
@@ -228,6 +230,7 @@
     import TeaserBlockTopRight from './teasers/TeaserBlockTopRight';
     import TeaserBlockCenter from './teasers/TeaserBlockCenter';
     import TeaserBlockBottomCenter from './teasers/TeaserBlockBottomCenter';
+    import TeaserBlockTop from './teasers/TeaserBlockTop';
     import LayoutHead from "./LayoutHead";
     import LayoutFooter from './LayoutFooter';
     import VueMobileDetection from 'vue-mobile-detection';
@@ -249,6 +252,7 @@
     Vue.component('TeaserBlockTopRight', TeaserBlockTopRight);
     Vue.component('TeaserBlockCenter', TeaserBlockCenter);
     Vue.component('TeaserBlockBottomCenter', TeaserBlockBottomCenter);
+    Vue.component('TeaserBlockTop', TeaserBlockTop);
     Vue.component('Smi295618', Smi295618);
     Vue.component('Smi295619', Smi295619);
     Vue.component('Smi295805', Smi295805);
@@ -332,8 +336,9 @@
                     vm.offset = Number(localStorage.getItem('newsView' + vm.news.id)) * 1;
                 }
 
+                let params = _.merge(vm.$route.query, {isMobile: vm.$isMobile()});
                 let requestTeasers = axios.get('/api/v1/' + 'teaser' + '?excludeBlock=3&offset=' + vm.offset, {
-                    params: vm.$route.query
+                    params: params
                 });
                 requestTeasers.then(function (response) {
                     vm.teasers = response.data;

@@ -89,7 +89,7 @@ class TeaserSearch extends Teaser
     }
 
     /**
-     * @param bool $company
+     * @param bool $hideExt
      * @param int $offset
      * @return mixed
      */
@@ -98,6 +98,15 @@ class TeaserSearch extends Teaser
         $query = Teaser::find();
 
         switch ($this->blockType) {
+            case Teaser::BLOCK_TYPE_TOP_MOBILE:
+                $query->orderBy(['teaser.ctr' => SORT_DESC]);
+                $query->where(['not in', 'teaser.id', $this->exclude]);
+                if ($hideExt) {
+                    $query->limit(2)->offset($offset);
+                } else {
+                    $query->limit(2);
+                }
+                break;
             case Teaser::BLOCK_TYPE_LEFT:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
