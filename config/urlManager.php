@@ -22,6 +22,7 @@ return [
             'class' => 'yii\rest\UrlRule',
             'controller' => ['api/v1/news',],
             'extraPatterns' => [
+                'GET /search' => 'search',
                 'POST /stat' => 'stat',
                 'POST /stat-teasers' => 'stat-teasers',
             ],
@@ -46,6 +47,7 @@ return [
 
         // Frontend routes
         '/'                  => 'site/index',
+        '/search'                  => 'site/index',
         '/<customAction:(news|fullnews|category)>/<id:\d+>'     => 'site/index',
         // Google Accelerated Mobile Pages
         '/amp'               => 'amp/index',

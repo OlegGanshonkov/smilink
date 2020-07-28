@@ -336,6 +336,15 @@ class News extends ActiveRecord
                 return $model->getThumbUploadUrl('image', 'thumb_big');
             },
             'content' => function ($model) {
+                $searchValue = Yii::$app->request->get('search');
+                if ($searchValue) {
+                    $pos = mb_strpos($model->content, $searchValue);
+                    $newTopVal = ($pos - 200) < 0 ? 0 : $pos - 200;
+                    $topContent = mb_substr($model->content, $newTopVal, $pos);
+                    $bottomContent = mb_substr($model->content, $pos, 200);
+                    $newContent = '..' . $topContent . $bottomContent . '..';
+                    return $newContent;
+                }
                 return $model->content;
             },
             'source' => function ($model) {

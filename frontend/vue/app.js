@@ -8,6 +8,7 @@ import News from './components/News.vue';
 import FullNews from './components/FullNews.vue';
 import Category from './components/Category.vue';
 import store from './components/store';
+import Search from "./components/Search";
 
 Vue.use(VueRouter);
 
@@ -29,6 +30,11 @@ const routes = [
     {
         path: '/category/:categoryId',
         component: Category,
+        props: true
+    },
+    {
+        path: '/search/',
+        component: Search,
         props: true
     },
 ];

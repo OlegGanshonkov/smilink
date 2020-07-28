@@ -2,6 +2,7 @@
 
 namespace app\controllers\api\v1;
 
+use Yii;
 use app\controllers\api\BaseApiController;
 use app\modules\panel\models\News;
 use app\modules\panel\models\NewsSearch;
@@ -52,6 +53,13 @@ class NewsController extends BaseApiController
                 },
                 'modelClass' => News::class
             ],
+            'search' => [
+                'class' => IndexAction::class,
+                'modelClass' => $this->modelClass,
+                'prepareDataProvider' => function () {
+                    return $this->prepareDataSearch();
+                }
+            ],
         ];
     }
 
@@ -62,6 +70,7 @@ class NewsController extends BaseApiController
     {
         return [
             'index' => ['get'],
+            'search' => ['get'],
             'view' => ['get'],
             'stat' => ['post'],
         ];
@@ -85,6 +94,23 @@ class NewsController extends BaseApiController
         }
 
         return $result;
+    }
+
+    /**
+     * @return array
+     */
+    protected function prepareDataSearch()
+    {
+        $modelClass = $this->modelClass;
+        /** @var NewsSearch $searchModel */
+        $searchModel = new $modelClass();
+
+        $searchValue = Yii::$app->request->get('search');
+        $searchModel->searchValue = $searchValue;
+
+        $result = $searchModel->searchFrontSearch(Yii::$app->request->queryParams);
+
+        return $result->models;
     }
 
     /**

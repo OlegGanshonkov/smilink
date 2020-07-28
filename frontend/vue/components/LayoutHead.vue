@@ -41,6 +41,7 @@
                                 <span class="red_text">#</span>{{ item.name }}
                             </a>
                         </li>
+                        <li><img @click="modalShow" class="searchImg" src="/images/search.svg"/></li>
                     </ul>
                     <ul class="top_ul ul_currency" v-if="exchange">
                         <li class="ittem li-1"><span class="red_text bold">USD</span> <span
@@ -48,11 +49,21 @@
                         <li class="ittem li-2"><span class="red_text bold">EUR</span> <span
                                 id="eur">{{ exchange.eur }}</span></li>
                     </ul>
-                    <span style="" class="date date-0">{{ currentDate }}</span>
+                    <span class="date date-0">{{ currentDate }}</span>
                 </div>
             </div>
         </div>
 
+        <modal class="searchModal"
+               name="searchModal"
+               width="50%"
+               height="auto"
+               :scrollable="false"
+               :adaptive="false"
+               :shiftY="0.1"
+        >
+            <search-modal></search-modal>
+        </modal>
 
     </div>
 </template>
@@ -61,9 +72,14 @@
     import Vue from 'vue';
     import {spy} from './mixins/spy';
     import {config} from './mixins/config';
+    import VModal from 'vue-js-modal';
+    import SearchModal from "./SearchModal";
+
+    Vue.use(VModal);
 
     export default {
         name: "LayoutHead",
+        components: {SearchModal},
         mixins: [spy, config],
         data() {
             return {
@@ -97,6 +113,12 @@
             urlDecode(str) {
                 return decodeURIComponent((str + '').replace(/\+/g, '%20'));
             },
+            modalShow() {
+                this.$modal.show('searchModal');
+            },
+            modalHide() {
+                this.$modal.hide('searchModal');
+            },
         },
         computed: {
             hideExternalTeaser: function () {
@@ -126,6 +148,10 @@
 </script>
 
 <style>
+    .searchImg {
+        cursor: pointer;
+    }
+
     /* front.css */
     html,
     body,
@@ -388,6 +414,7 @@
     .colum_left {
         width: 254px;
     }
+
     .colum_left .column_left_in {
         width: 254px;
     }
@@ -395,6 +422,7 @@
     .colum_right {
         width: 284px;
     }
+
     .colum_right .column_right_in {
         width: 284px;
     }
@@ -403,7 +431,7 @@
         width: 400px;
     }
 
-    #page-2 .colum_right .column_right_in{
+    #page-2 .colum_right .column_right_in {
         width: 400px;
     }
 
@@ -1051,7 +1079,8 @@
         .colum_right {
             width: 240px;
         }
-        .colum_right .column_right_in{
+
+        .colum_right .column_right_in {
             width: 240px;
         }
 
@@ -1089,7 +1118,8 @@
         .colum_right {
             width: 100%;
         }
-        .colum_right .column_right_in{
+
+        .colum_right .column_right_in {
             width: 100%;
         }
 
@@ -1130,7 +1160,8 @@
         #page-2 .colum_right {
             width: 100%;
         }
-        #page-2 .colum_right .column_right_in{
+
+        #page-2 .colum_right .column_right_in {
             width: 100%;
         }
 
@@ -1185,7 +1216,8 @@
         #page-4 .colum_right {
             width: 100%;
         }
-        #page-4 .colum_right .column_right_in{
+
+        #page-4 .colum_right .column_right_in {
             width: 100%;
         }
 
@@ -1231,7 +1263,7 @@
             order: 2;
         }
 
-        .colum_right .column_right_in{
+        .colum_right .column_right_in {
             width: 100%;
         }
 

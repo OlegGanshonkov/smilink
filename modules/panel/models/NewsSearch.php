@@ -29,6 +29,11 @@ class NewsSearch extends News
     public $exclude = [];
 
     /**
+     * @var string
+     */
+    public $searchValue = '';
+
+    /**
      * {@inheritdoc}
      */
     public function rules()
@@ -134,5 +139,29 @@ class NewsSearch extends News
         return $cache->getOrSet($key, function () use ($query) {
             return $query->all();
         }, 0, new TagDependency(['tags' => self::TAG_NEWS_SEARCH_FRONT]));
+    }
+
+    /**
+     *
+     * @param array $params
+     * @return ActiveDataProvider
+     */
+    public function searchFrontSearch($params)
+    {
+        $query = News::find();
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+        ]);
+
+        $this->load($params);
+
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+
+        $query->andFilterWhere(['like', 'content', $this->searchValue]);
+
+        return $dataProvider;
     }
 }
