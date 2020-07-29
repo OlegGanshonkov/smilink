@@ -321,6 +321,7 @@
             let request = axios.get('/api/v1/' + 'news/' + vm.newsId, {params: vm.$route.query});
             request.then(function (response) {
                 vm.news = response.data;
+                document.title = 'SMN24 - ' + vm.news.name;
 
                 if (localStorage.getItem('newsView' + vm.news.id)) {
                     localStorage.setItem(

@@ -131,14 +131,13 @@
             showNews(newsId) {
                 const vm = this;
 
-                axios.post('/api/v1/' + 'fullnews/stat', {
+                axios.post('/api/v1/' + 'news/stat', {
                     id: newsId,
                     params: vm.$route.query
                 });
 
                 let routeData = vm.$router.resolve({
-                    path: '/fullnews/' + newsId,
-                    query: vm.$route.query,
+                    path: '/news/' + newsId,
                 });
                 window.open(routeData.href, '_blank');
             },
