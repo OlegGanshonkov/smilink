@@ -1357,6 +1357,17 @@
         #page-4 .colum_cont .ul_right_colum li {
             width: 100%;
         }
+
+        body {
+            padding-top: 70px;
+        }
+        .content_top {
+            top: 0px;
+            position: fixed;
+            z-index: 999;
+            background: #fff;
+        }
+
     }
 
     /*
