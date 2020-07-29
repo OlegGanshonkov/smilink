@@ -339,10 +339,13 @@ class News extends ActiveRecord
                 $searchValue = Yii::$app->request->get('search');
                 if ($searchValue) {
                     $pos = mb_strpos($model->content, $searchValue);
-                    $newTopVal = ($pos - 200) < 0 ? 0 : $pos - 200;
+                    $newTopVal = ($pos - 100) < 0 ? 0 : $pos - 100;
                     $topContent = mb_substr($model->content, $newTopVal, $pos);
-                    $bottomContent = mb_substr($model->content, $pos, 200);
+                    $bottomContent = mb_substr($model->content, $pos, 100);
                     $newContent = '..' . $topContent . $bottomContent . '..';
+                    $newContent = str_replace('[teaser]', '', $newContent);
+                    $newContent = str_replace($searchValue, '<span class="searchTag">' . $searchValue . '</span>',
+                        $newContent);
                     return $newContent;
                 }
                 return $model->content;

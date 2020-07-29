@@ -174,6 +174,9 @@
         display: inline-block;
     }
 
+    .searchTag {
+        background: #dedede;
+    }
 </style>
 <style scoped>
 
