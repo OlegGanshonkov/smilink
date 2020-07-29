@@ -126,7 +126,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 'attribute' => 'ctr', 'format' => 'raw',
                                 'value' => function ($model) {
                                     /** @var News $model */
-                                    return $model->ctr;
+                                    return round($model->ctr, 2) . '%';
                                 },
                             ],
                             ['class' => 'yii\grid\ActionColumn',
