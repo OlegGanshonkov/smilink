@@ -1,7 +1,9 @@
 <?php
 
 use app\modules\panel\models\StatsSearch;
-use yii\bootstrap\ActiveForm;
+
+//use yii\bootstrap\ActiveForm;
+use kartik\form\ActiveForm;
 use yii\bootstrap\Html;
 use kartik\datetime\DateTimePicker;
 use \app\modules\panel\models\Stats;
@@ -9,6 +11,7 @@ use \app\modules\panel\models\StatsUTMSource;
 use \yii\helpers\ArrayHelper;
 use \app\modules\panel\models\StatsTarget;
 use \app\modules\panel\models\StatsPartner;
+use kartik\daterange\DateRangePicker;
 
 /* @var $searchModel StatsSearch */
 
@@ -37,155 +40,151 @@ HTML;
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                     <?php $form = ActiveForm::begin(['method' => 'get', 'action' => ['index']]) ?>
-                        <div class="row">
-                            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
-                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 'dateBegin')->widget(DateTimePicker::class, [
-                                        'pluginOptions' => [
-                                            'language' => 'ru',
-                                            'autoclose' => true,
-                                            'format' => 'dd.mm.yyyy',
-                                        ],
-                                        'options' => [
-                                            'placeholder' => 'Выберите дату',
-                                            'value' => date('d.m.Y', $searchModel->dateBegin)
-                                        ]
-                                    ]); ?>
-                                </div>
-                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 'dateAfter')->widget(DateTimePicker::class, [
-                                        'pluginOptions' => [
-                                            'language' => 'ru',
-                                            'autoclose' => true,
-                                            'format' => 'dd.mm.yyyy',
-                                        ],
-                                        'options' => [
-                                            'placeholder' => 'Выберите дату',
-                                            'value' => date('d.m.Y', $searchModel->dateAfter)
-                                        ]
-                                    ]); ?>
-                                </div>
-                            </div>
-                            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
-                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 'category')->dropDownList(
-                                        Stats::getCategoryName(), [
-                                            'prompt' => 'Выберите категорию...',
-                                            'onchange'=>'this.form.submit()'
-                                        ]
-                                    ) ?>
-                                </div>
-                            </div>
-                            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
-                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 'utmSource')->dropDownList(
-                                        ArrayHelper::map(StatsUTMSource::find()->all(), 'id', 'name'), [
-                                            'prompt' => 'Выберите источник...',
-                                            'onchange'=>'this.form.submit()'
-                                        ]
-                                    ) ?>
-                                </div>
-                            </div>
-                            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
-                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 'target')->dropDownList(
-                                        ArrayHelper::map(StatsTarget::find()->all(), 'id', 'name'), [
-                                            'prompt' => 'Выберите метку...',
-                                            'onchange'=>'this.form.submit()'
-                                        ]
-                                    ) ?>
-                                </div>
-                            </div>
-                            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
-                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 'partner')->dropDownList(
-                                        ArrayHelper::map(StatsPartner::find()->all(), 'id', 'name'), [
-                                            'prompt' => 'Выберите партнёра...',
-                                            'onchange'=>'this.form.submit()'
-                                        ]
-                                    ) ?>
-                                </div>
-                            </div>
-                            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
-                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                    <?= $form->field($searchModel, 'scenario')->dropDownList(
-                                        StatsSearch::getSearchGroup(), [
-                                            'onchange'=>'this.form.submit()'
-                                        ])->label('Группа')
-                                    ?>
-                                </div>
-                            </div>
+                    <div class="row">
+
+                        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-                                <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
-                                    <div class="input-group">
-                                        <?= Html::a(
-                                            'Сегодня',
-                                            [
-                                                'stats/index',
-                                                'StatsSearch[dateBegin]' => date('d.m.Y', strtotime('now')),
-                                                'StatsSearch[dateAfter]' => date('d.m.Y', strtotime('now')),
-                                            ],
-                                            [
-                                                'class' => 'btn btn-' .
+                                <?php
+                                if (empty($searchModel->dateRange)) {
+                                    $searchModel->dateRange = date('Y-m-d') . ' - ' . date('Y-m-d');
+                                }
+                                echo $form->field($searchModel, 'dateRange', [
+                                    'addon' => ['prepend' => ['content' => '<i style="cursor:pointer;" class="glyphicon glyphicon-calendar"></i>']],
+                                    'options' => [
+                                        'class' => 'drp-container form-group'
+                                    ]
+                                ])->widget(DateRangePicker::class, [
+                                    'useWithAddon' => true,
+                                    'convertFormat' => true,
+                                    'pluginOptions' => [
+                                        'locale' => [
+                                            'format' => 'Y-m-d'
+                                        ],
+                                    ],
+                                ])->label('Дата');
+                                ?>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                <?= $form->field($searchModel, 'category')->dropDownList(
+                                    Stats::getCategoryName(), [
+                                        'prompt' => 'Выберите категорию...',
+                                        'onchange' => 'this.form.submit()'
+                                    ]
+                                ) ?>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                <?= $form->field($searchModel, 'utmSource')->dropDownList(
+                                    ArrayHelper::map(StatsUTMSource::find()->all(), 'id', 'name'), [
+                                        'prompt' => 'Выберите источник...',
+                                        'onchange' => 'this.form.submit()'
+                                    ]
+                                ) ?>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                <?= $form->field($searchModel, 'target')->dropDownList(
+                                    ArrayHelper::map(StatsTarget::find()->all(), 'id', 'name'), [
+                                        'prompt' => 'Выберите метку...',
+                                        'onchange' => 'this.form.submit()'
+                                    ]
+                                ) ?>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                <?= $form->field($searchModel, 'partner')->dropDownList(
+                                    ArrayHelper::map(StatsPartner::find()->all(), 'id', 'name'), [
+                                        'prompt' => 'Выберите партнёра...',
+                                        'onchange' => 'this.form.submit()'
+                                    ]
+                                ) ?>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                <?= $form->field($searchModel, 'scenario')->dropDownList(
+                                    StatsSearch::getSearchGroup(), [
+                                    'onchange' => 'this.form.submit()'
+                                ])->label('Группа')
+                                ?>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div class="col-xs-12 col-sm-12 col-md-3 col-lg-3">
+                                <div class="input-group">
+                                    <?= Html::a(
+                                        'Сегодня',
+                                        [
+                                            'stats/index',
+                                            'StatsSearch[dateBegin]' => date('d.m.Y', strtotime('now')),
+                                            'StatsSearch[dateAfter]' => date('d.m.Y', strtotime('now')),
+                                        ],
+                                        [
+                                            'class' => 'btn btn-' .
                                                 (
-                                                    $searchModel->dateBegin == date('d.m.Y', strtotime('now')) &&
-                                                    $searchModel->dateAfter == date('d.m.Y', strtotime('now')) ?
-                                                        'warning' : 'primary'
+                                                $searchModel->dateBegin == date('d.m.Y', strtotime('now')) &&
+                                                $searchModel->dateAfter == date('d.m.Y', strtotime('now')) ?
+                                                    'warning' : 'primary'
                                                 ),
-                                            ]
-                                        ) ?>
-                                        &nbsp;&nbsp;
-                                        <?= Html::a(
-                                            'Вчера',
-                                            [
-                                                'stats/index',
-                                                'StatsSearch[dateBegin]' => date('d.m.Y', strtotime('yesterday')),
-                                                'StatsSearch[dateAfter]' => date('d.m.Y', strtotime('yesterday')),
-                                                'label' => 'yesterday',
-                                            ],
-                                            [
-                                                'class' => 'btn btn-' .
+                                        ]
+                                    ) ?>
+                                    &nbsp;&nbsp;
+                                    <?= Html::a(
+                                        'Вчера',
+                                        [
+                                            'stats/index',
+                                            'StatsSearch[dateBegin]' => date('d.m.Y', strtotime('yesterday')),
+                                            'StatsSearch[dateAfter]' => date('d.m.Y', strtotime('yesterday')),
+                                            'label' => 'yesterday',
+                                        ],
+                                        [
+                                            'class' => 'btn btn-' .
                                                 (
-                                                    $searchModel->dateBegin == date('d.m.Y', strtotime('yesterday')) &&
-                                                    $searchModel->dateAfter == date('d.m.Y', strtotime('yesterday')) ?
-                                                        'warning' : 'primary'
+                                                $searchModel->dateBegin == date('d.m.Y', strtotime('yesterday')) &&
+                                                $searchModel->dateAfter == date('d.m.Y', strtotime('yesterday')) ?
+                                                    'warning' : 'primary'
                                                 ),
-                                            ]
-                                        ) ?>
-                                        &nbsp;&nbsp;
-                                        <?= Html::a(
-                                            'Месяц в целом',
-                                            [
-                                                'stats/index',
-                                                'StatsSearch[dateBegin]' => date('d.m.Y',
-                                                    mktime(0, 0, 0, date('m'), 1)),
-                                                'StatsSearch[dateAfter]' => date('d.m.Y',
-                                                    mktime(23, 59, 0, date('m'), date('t'))),
-                                            ],
-                                            [
-                                                'class' => 'btn btn-' .
+                                        ]
+                                    ) ?>
+                                    &nbsp;&nbsp;
+                                    <?= Html::a(
+                                        'Месяц в целом',
+                                        [
+                                            'stats/index',
+                                            'StatsSearch[dateBegin]' => date('d.m.Y',
+                                                mktime(0, 0, 0, date('m'), 1)),
+                                            'StatsSearch[dateAfter]' => date('d.m.Y',
+                                                mktime(23, 59, 0, date('m'), date('t'))),
+                                        ],
+                                        [
+                                            'class' => 'btn btn-' .
                                                 (
-                                                    $searchModel->dateBegin == date('d.m.Y', mktime(0, 0, 0, date('m'), 1)) &&
-                                                    $searchModel->dateAfter == date('d.m.Y', mktime(23, 59, 0, date('m'), date('t'))) ?
-                                                        'warning' : 'primary'
+                                                $searchModel->dateBegin == date('d.m.Y', mktime(0, 0, 0, date('m'), 1)) &&
+                                                $searchModel->dateAfter == date('d.m.Y', mktime(23, 59, 0, date('m'), date('t'))) ?
+                                                    'warning' : 'primary'
                                                 ),
-                                            ]
-                                        ) ?>
-                                    </div>
+                                        ]
+                                    ) ?>
                                 </div>
                             </div>
                         </div>
-                        <hr>
-                        <?= Html::submitButton(
-                             ' Найти',
-                            [
-                                'class' => 'btn btn-info',
-                            ]
-                        ) ?>
-                        <?= Html::a(' Очистить', ['index'], [
-                                'class' => 'btn btn-default',
-                            ]
-                        ) ?>
+                    </div>
+                    <hr>
+                    <?= Html::submitButton(
+                        ' Найти',
+                        [
+                            'class' => 'btn btn-info',
+                        ]
+                    ) ?>
+                    <?= Html::a(' Очистить', ['index'], [
+                            'class' => 'btn btn-default',
+                        ]
+                    ) ?>
                     <?php ActiveForm::end(); ?>
                 </div>
             </div>

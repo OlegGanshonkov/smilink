@@ -3,6 +3,7 @@
 namespace app\modules\panel\models;
 
 use app\components\helpers\ParamsHelper;
+use app\models\DriveType;
 use yii\data\ActiveDataProvider;
 use yii\db\Expression;
 use yii\helpers\ArrayHelper;
@@ -15,17 +16,17 @@ class StatsSearch extends Stats
     /**
      * search scenarios
      */
-    const SCENARIO_SEARCH_SOURCE   = 'search_source';
+    const SCENARIO_SEARCH_SOURCE = 'search_source';
     const SCENARIO_SEARCH_CATEGORY = 'search_category';
-    const SCENARIO_SEARCH_TARGETS  = 'search_targets';
-    const SCENARIO_SEARCH_DATE     = 'search_date';
-    const SCENARIO_SEARCH_PARTNER  = 'search_partner';
-    const SCENARIO_SEARCH_ITEMS    = 'search_items';
+    const SCENARIO_SEARCH_TARGETS = 'search_targets';
+    const SCENARIO_SEARCH_DATE = 'search_date';
+    const SCENARIO_SEARCH_PARTNER = 'search_partner';
+    const SCENARIO_SEARCH_ITEMS = 'search_items';
 
     /**
      * @var string
      */
-    public $dateBegin, $dateAfter, $date;
+    public $dateBegin, $dateAfter, $date, $dateRange;
 
     /**
      * @inheritdoc
@@ -80,6 +81,7 @@ class StatsSearch extends Stats
                     'category',
                     'dateBegin',
                     'dateAfter',
+                    'dateRange',
                     'utmSource',
                     'target',
                     'partner',
@@ -105,11 +107,11 @@ class StatsSearch extends Stats
             parent::scenarios(),
             [
                 self::SCENARIO_SEARCH_CATEGORY => $defaultAttr,
-                self::SCENARIO_SEARCH_PARTNER  => $defaultAttr,
-                self::SCENARIO_SEARCH_SOURCE   => $defaultAttr,
-                self::SCENARIO_SEARCH_TARGETS  => $defaultAttr,
-                self::SCENARIO_SEARCH_DATE     => $defaultAttr,
-                self::SCENARIO_SEARCH_ITEMS    => $defaultAttr,
+                self::SCENARIO_SEARCH_PARTNER => $defaultAttr,
+                self::SCENARIO_SEARCH_SOURCE => $defaultAttr,
+                self::SCENARIO_SEARCH_TARGETS => $defaultAttr,
+                self::SCENARIO_SEARCH_DATE => $defaultAttr,
+                self::SCENARIO_SEARCH_ITEMS => $defaultAttr,
             ]
         );
     }
@@ -145,13 +147,13 @@ class StatsSearch extends Stats
             $dataProvider->setSort([
                 'attributes' => [
                     'click' => [
-                        'asc' => ['click'  => SORT_ASC], 'desc'  => ['click' => SORT_DESC],
+                        'asc' => ['click' => SORT_ASC], 'desc' => ['click' => SORT_DESC],
                     ],
                     'uniqueClick' => [
                         'asc' => ['uniqueClick' => SORT_ASC], 'desc' => ['uniqueClick' => SORT_DESC],
                     ],
                     'view' => [
-                        'asc' => ['view'  => SORT_ASC], 'desc'  => ['view' => SORT_DESC],
+                        'asc' => ['view' => SORT_ASC], 'desc' => ['view' => SORT_DESC],
                     ],
                     'uniqueView' => [
                         'asc' => ['uniqueView' => SORT_ASC], 'desc' => ['uniqueView' => SORT_DESC],
@@ -190,9 +192,9 @@ class StatsSearch extends Stats
             'utmSource',
             'target',
             'partner',
-            'click'  => new Expression('SUM(click)'),
+            'click' => new Expression('SUM(click)'),
             'uniqueClick' => new Expression('SUM(uniqueClick)'),
-            'view'  => new Expression('SUM(view)'),
+            'view' => new Expression('SUM(view)'),
             'uniqueView' => new Expression('SUM(uniqueView)'),
             'ctr' => new Expression('SUM(uniqueClick)/SUM(uniqueView)*100'),
         ]);
@@ -245,8 +247,11 @@ class StatsSearch extends Stats
          */
         if (!$onlyQuery) {
             // filtering date
-            $query->andFilterWhere(['>=', '[[created_at]]', $this->dateBegin]);
-            $query->andFilterWhere(['<=', '[[created_at]]', $this->dateAfter]);
+            list($startDate, $endDate) = $this->dateRange ? explode(' - ', $this->dateRange) :
+                [date('Y-m-d 00:00:00'), date('Y-m-d 23:59:59')];
+            $start = strtotime($startDate . ' 00:00:00');
+            $end = strtotime($endDate . ' 23:59:59');
+            $query->where(['between', 'created_at', $start, $end]);
 
             // grid filtering conditions
             $query->andFilterWhere([
@@ -273,10 +278,10 @@ class StatsSearch extends Stats
         return [
             'dateBegin' => 'Дата с',
             'dateAfter' => 'Дата по',
-            'category'  => 'Категория',
-            'utmSource'  => 'UTM источник',
-            'target'   => 'Метка',
-            'partner'   => 'Партнёры',
+            'category' => 'Категория',
+            'utmSource' => 'UTM источник',
+            'target' => 'Метка',
+            'partner' => 'Партнёры',
         ];
     }
 
@@ -290,12 +295,12 @@ class StatsSearch extends Stats
     public static function getSearchGroup($name = false)
     {
         $group = [
-            self::SCENARIO_DEFAULT         => 'По дате (по умолчанию)',
-            self::SCENARIO_SEARCH_ITEMS    => 'По записям',
-            self::SCENARIO_SEARCH_PARTNER  => 'По партнерам',
+            self::SCENARIO_DEFAULT => 'По дате (по умолчанию)',
+            self::SCENARIO_SEARCH_ITEMS => 'По записям',
+            self::SCENARIO_SEARCH_PARTNER => 'По партнерам',
             self::SCENARIO_SEARCH_CATEGORY => 'По категориям',
-            self::SCENARIO_SEARCH_SOURCE   => 'По источнику',
-            self::SCENARIO_SEARCH_TARGETS  => 'По меткам',
+            self::SCENARIO_SEARCH_SOURCE => 'По источнику',
+            self::SCENARIO_SEARCH_TARGETS => 'По меткам',
 //            self::SCENARIO_SEARCH_DATE     => 'По дате',
         ];
         if ($name) {
