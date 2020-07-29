@@ -41,9 +41,9 @@
                                 <span class="red_text">#</span>{{ item.name }}
                             </a>
                         </li>
-                        <li><img @click="modalShow" class="searchImg" src="/images/search.svg"/></li>
                     </ul>
                     <ul class="top_ul ul_currency" v-if="exchange">
+                        <li><img @click="modalShow" class="searchImg" src="/images/search.svg"/></li>
                         <li class="ittem li-1"><span class="red_text bold">USD</span> <span
                                 id="usd">{{ exchange.usd }}</span></li>
                         <li class="ittem li-2"><span class="red_text bold">EUR</span> <span

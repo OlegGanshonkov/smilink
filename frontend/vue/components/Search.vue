@@ -56,7 +56,7 @@
 
                 <div class="colum colum_center">
                     <div class="cont_colum searchBlock">
-                        <input v-model="search" placeholder="Поиск по сайту"/>
+                        <input v-model="search" placeholder="Поиск по новостям"/>
                         <img @click="searchMethod" class="searchImg" src="/images/search.svg"/>
                         <hr/>
                     </div>

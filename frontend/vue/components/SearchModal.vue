@@ -1,6 +1,6 @@
 <template>
     <div class="searchModal">
-        <input v-model="search" placeholder="Поиск по сайту"/>
+        <input v-model="search" placeholder="Поиск по новостям"/>
         <button @click="searchNews">Найти</button>
         <hr />
     </div>
@@ -60,7 +60,7 @@
         height: 100%;
         width: 130px;
         margin-left: 20px;
-        background: #1b8;
+        background: #FF0000;
         font-size: 14px;
         border-radius: 3px;
         color: #fff;
