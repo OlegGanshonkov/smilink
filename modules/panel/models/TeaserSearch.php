@@ -18,15 +18,40 @@ class TeaserSearch extends Teaser
     public $blockType;
 
     /**
-     * @var array
-     */
-    public $exclude;
-
-    /**
      * Флаг показывающий есть тестовый тизер или нет
      * @var bool
      */
     public $hasTest = false;
+
+    /**
+     * @var int
+     */
+    public $offset = 0;
+
+    /**
+     * @var int
+     */
+    public $limit = 20;
+
+    /**
+     * @var int
+     */
+    public $infinityOffset = null;
+
+    /**
+     * @var int
+     */
+    public $infinityLimit = null;
+
+    /**
+     * @var bool
+     */
+    public $hideExt = false;
+
+    /**
+     * @var array
+     */
+    public $exclude;
 
     /**
      * {@inheritdoc}
@@ -35,7 +60,7 @@ class TeaserSearch extends Teaser
     {
         return [
             [['id', 'status', 'category', 'company', 'created_at', 'updated_at', 'blockType'], 'integer'],
-            [['name', 'exclude'], 'safe'],
+            [['name', 'infinityOffset', 'infinityLimit', 'hideExt', 'offset', 'exclude', 'exclude', 'limit'], 'safe'],
         ];
     }
 
@@ -63,7 +88,7 @@ class TeaserSearch extends Teaser
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'sort'=> ['defaultOrder' => ['ctr' => SORT_DESC]],
+            'sort' => ['defaultOrder' => ['ctr' => SORT_DESC]],
         ]);
         $this->load($params);
 
@@ -89,96 +114,36 @@ class TeaserSearch extends Teaser
     }
 
     /**
-     * @param bool $hideExt
-     * @param int $offset
+     * @param array $params
      * @return mixed
      */
-    public function searchFront($hideExt = false, $offset = 0)
+    public function searchFront($params)
     {
         $query = Teaser::find();
+        $this->setAttributes($params);
 
         switch ($this->blockType) {
-            case Teaser::BLOCK_TYPE_TOP_MOBILE:
+            case Teaser::BLOCK_TYPE_FULL_NEWS:
+            case Teaser::BLOCK_TYPE_NEWS:
                 $query->orderBy(['teaser.ctr' => SORT_DESC]);
                 $query->where(['not in', 'teaser.id', $this->exclude]);
-                if ($hideExt) {
-                    $query->limit(2)->offset($offset);
+
+                if ($this->infinityOffset !== null && $this->infinityLimit !== null) {
+
+                    $query->limit($this->infinityLimit)->offset($this->infinityOffset);
+                } elseif ($this->hideExt) {
+                    $query->limit($this->limit)->offset($this->offset);
                 } else {
-                    $query->limit(2);
+                    $query->limit($this->limit);
                 }
-                break;
-            case Teaser::BLOCK_TYPE_LEFT:
-                $query->orderBy(['teaser.ctr' => SORT_DESC]);
-                $query->where(['not in', 'teaser.id', $this->exclude]);
-                if ($hideExt) {
-                    $query->limit(9)->offset($offset);
-                } else {
-                    $query->limit(4);
-                }
-                break;
-            case self::BLOCK_TYPE_TOP_RIGHT:
-                $query->orderBy(['teaser.ctr' => SORT_DESC]);
-                $query->where(['not in', 'teaser.id', $this->exclude]);
-                if ($hideExt) {
-                    $query->limit(10)->offset($offset);
-                } else {
-                    $query->limit(3);
-                }
-                break;
-            case self::BLOCK_TYPE_BOTTOM_RIGHT:
-                $query->orderBy(['teaser.ctr' => SORT_DESC]);
-                $query->where(['not in', 'teaser.id', $this->exclude]);
-                if ($hideExt) {
-                    $query->limit(9)->offset($offset);
-                } else {
-                    $query->limit(7);
-                }
-                break;
-            case Teaser::BLOCK_TYPE_CENTER:
-                $query->orderBy(['teaser.ctr' => SORT_DESC]);
-                $query->where(['not in', 'teaser.id', $this->exclude]);
-                if ($hideExt) {
-                    $query->limit(9)->offset($offset);
-                } else {
-                    $query->limit(3);
-                }
-                break;
-            case Teaser::BLOCK_TYPE_BOTTOM_CENTER:
-                $query->orderBy(['teaser.ctr' => SORT_DESC]);
-                $query->limit(20)->offset($offset);
-                $query->where(['not in', 'teaser.id', $this->exclude]);
-                break;
-            case Teaser::BLOCK_TYPE_IN_TEXT:
-                $query->orderBy(['teaser.ctr' => SORT_DESC]);
-                $query->where(['not in', 'teaser.id', $this->exclude]);
-                $query->limit(5);
                 break;
             case Teaser::BLOCK_TYPE_AMP:
-                $query->orderBy(['teaser.ctr' => SORT_DESC]);
-                $query->limit(10)->offset($offset);
-                return $query->all();
+                $query->orderBy(['teaser.ctr' => SORT_ASC]);
+                $query->limit(10)->offset($this->offset);
                 break;
         }
 
-        $cache = Yii::$app->cache;
-        if ($hideExt) {
-            if (
-                isset(Yii::$app->request->queryParams['page'])
-                && Yii::$app->request->queryParams['page'] == 'fullNews'
-            ) {
-                $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType .
-                    Yii::$app->request->queryParams['page'] . $offset;
-            } else {
-                $key = Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $offset;
-            }
-        } else {
-            $key = $offset ? Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType . $offset :
-                Teaser::TAG_TEASER_SEARCH_FRONT . $this->blockType;
-        }
-
-        return $cache->getOrSet($key, function () use ($query) {
-            return $query->all();
-        }, 0, new TagDependency(['tags' => Teaser::TAG_TEASER_SEARCH_FRONT]));
+        return $query->all();
     }
 
     /**

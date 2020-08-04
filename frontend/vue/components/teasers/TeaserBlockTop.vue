@@ -3,6 +3,7 @@
         <div id="teaserBlockTop">
             <div v-inview:once="inView" :data-id="item.id" class="teaser" v-for="(item, index) in teasers">
                 <a @click="showTeaser(item.id)" :href="item.url" target="_blank">
+                    <div v-if="showCtr">{{item.ctr}}</div>
                     <div class="image col-md-4 col-xs-4"><img :src="item.image"/></div>
                     <p class="col-md-8 col-xs-8">{{ item.name }}</p>
                 </a>
@@ -27,6 +28,7 @@
         },
         data() {
             return {
+                showCtr: false
             }
         },
         methods: {
@@ -49,6 +51,9 @@
             },
         },
         mounted() {
+            const vm = this;
+
+            vm.showCtr = vm.$route.query.showCtr && vm.$route.query.showCtr === 'show';
         }
     }
 </script>

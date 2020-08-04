@@ -59,60 +59,40 @@ class TeaserController extends BaseApiController
     }
 
     /**
-     * @param bool $hideExternalTeaser
      * @return array
      */
-    protected function searchTeasers($hideExternalTeaser = false)
+    protected function searchTeasers()
     {
         $modelClass = $this->modelClass;
         /** @var TeaserSearch $searchModel */
         $searchModel = new $modelClass();
         $result = [];
         $exclude = [];
-        $insertIds = [];
-        $excludeBlock = \Yii::$app->request->get('excludeBlock');
-        $excludeBlock = $excludeBlock ? explode(',', $excludeBlock) : null;
         $utm_source = \Yii::$app->request->get('utm_source');
-        $offset = \Yii::$app->request->get('offset');
-        $isMobile = \Yii::$app->request->get('isMobile');
+        $infinityOffset = \Yii::$app->request->get('infinityOffset');
+        if($infinityOffset === null) {
+            $result['hideExternalTeaser'] = false;
+        }
 
         // Тестовый тизер в первой позиции
         $testTeaser = $searchModel->searchFrontTest();
-        if ($testTeaser) {
+        if (!$infinityOffset && $testTeaser) {
             $exclude = array_merge($exclude, [$testTeaser->id]);
-            $result[Teaser::BLOCK_TYPE_LEFT] = [$testTeaser];
+            $result[] = $testTeaser;
             $searchModel->hasTest = true;
         }
 
-        if($isMobile){
-            $searchModel->blockType = Teaser::BLOCK_TYPE_TOP_MOBILE;
-            $searchModel->exclude = $exclude;
-            $result[Teaser::BLOCK_TYPE_TOP_MOBILE] = $searchModel->searchFront();
-        }
+        $searchModel->exclude = $exclude;
 
-        foreach (Teaser::BLOCK_TYPES as $key => $blockType) {
-            if ($excludeBlock && in_array($key, $excludeBlock)) {
-                continue;
+        if ($utm_source && isset(News::HIDE_EXT[$utm_source])) {
+            $searchModel->hideExt = true;
+            $result = array_merge($result, $searchModel->searchFront(Yii::$app->request->queryParams));
+            if($infinityOffset === null){
+                $result['hideExternalTeaser'] = true;
             }
-
-            $searchModel->blockType = $key;
-            $searchModel->exclude = $exclude;
-
-            if ($utm_source && isset(News::HIDE_EXT[$utm_source])) {
-                $result[$key] =
-                    isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront(true, $offset)) :
-                        $searchModel->searchFront(true, $offset);
-                $hideExternalTeaser = true;
-            } else {
-                $result[$key] =
-                    isset($result[$key]) ? array_merge($result[$key], $searchModel->searchFront()) :
-                        $searchModel->searchFront();
-            }
-
-            $exclude = array_merge($exclude, ArrayHelper::getColumn($result[$key], 'id'));
+        } else {
+            $result = array_merge($result, $searchModel->searchFront(Yii::$app->request->queryParams));
         }
-
-        $result['hideExternalTeaser'] = $hideExternalTeaser;
 
         return $result;
     }

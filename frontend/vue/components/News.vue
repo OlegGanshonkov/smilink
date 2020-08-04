@@ -2,16 +2,15 @@
     <div>
         <layout-head></layout-head>
 
-        <div v-if="externalTeaserReady && teasers.hideExternalTeaser">
+        <div v-if="externalTeaserReady">
             <!-- -----------------MOBILE--------------------- -->
             <div v-if="$isMobile()">
                 <div class="content">
                     <div class="colum colum_left cont_colum disable-border">
-                        <teaser-block-left v-if="teasers[1] && teasers[1].length" :teasers="teasers[1]">
-                        </teaser-block-left>
+                        <teaser-block-left :teasers="teasers[4]"></teaser-block-left>
                     </div>
                     <div class="colum colum_center">
-                        <teaser-block-top disableBorder="true" v-if="teasers[8] && teasers[8].length" :teasers="teasers[8]">
+                        <teaser-block-top disableBorder="true" :teasers="teasers[1]">
                         </teaser-block-top>
                         <div class="center_img" @click="showNews(news.id)"
                              :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
@@ -22,19 +21,17 @@
                             <div class="mask"></div>
                         </div>
                         <div class="cont_colum disable-border">
-                            <teaser-block-center v-if="teasers[4] && teasers[4].length" :teasers="teasers[4]">
-                            </teaser-block-center>
+                            <teaser-block-center :teasers="teasers[2]"></teaser-block-center>
                         </div>
                     </div>
                     <div class="colum colum_right disable-border">
                         <div class="cont_colum">
-                            <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
+                            <teaser-block-top-right :teasers="teasers[5]"></teaser-block-top-right>
                         </div>
                     </div>
                     <div class="full_center">
                         <div class="cont_colum disable-border">
-                            <teaser-block-bottom-center v-if="teasers[6].length" :teasers="teasers[6]">
-                            </teaser-block-bottom-center>
+                            <teaser-block-bottom-center :teasers="teasers[3]"></teaser-block-bottom-center>
                         </div>
                     </div>
                 </div>
@@ -44,10 +41,9 @@
                 <div class="content">
                     <div class="colum colum_left">
                         <div class="cont_colum">
-                            <teaser-block-left v-if="teasers[1].length" :teasers="teasers[1]"></teaser-block-left>
+                            <teaser-block-left :teasers="teasers[1]"></teaser-block-left>
                         </div>
                     </div>
-
                     <div class="colum colum_center">
                         <div class="center_img" @click="showNews(news.id)"
                              :style="news.fullImage ? {'background-image':'url(' + news.fullImage + ')'} : ''">
@@ -59,23 +55,17 @@
                         </div>
 
                         <div class="cont_colum">
-                            <teaser-block-center v-if="teasers[4].length" :teasers="teasers[4]"></teaser-block-center>
+                            <teaser-block-center :teasers="teasers[3]"></teaser-block-center>
                         </div>
                     </div>
                     <div class="colum colum_right">
-                        <!-- <div v-if="teasers[1].length" class="cont_colum">
-                            <div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
-                                <teaser-block-top-right v-if="teasers" :teasers="teasers[1]"></teaser-block-top-right>
-                            </div>
-                        </div> -->
-                        <div v-if="teasers[1].length" class="cont_colum">
-                            <teaser-block-bottom-right v-if="teasers" :teasers="teasers[5]"></teaser-block-bottom-right>
+                        <div class="cont_colum">
+                            <teaser-block-bottom-right :teasers="teasers[2]"></teaser-block-bottom-right>
                         </div>
                     </div>
                     <div class="full_center">
                         <div class="cont_colum">
-                            <teaser-block-bottom-center v-if="teasers[6].length" :teasers="teasers[6]">
-                            </teaser-block-bottom-center>
+                            <teaser-block-bottom-center :teasers="teasers[5]"></teaser-block-bottom-center>
                         </div>
                     </div>
                 </div>
@@ -271,6 +261,11 @@
                 teasers: [],
                 offset: 0,
                 externalTeaserReady: false,
+                firstPageLength: 51,
+                infinityPage: 0,
+                infinityLength: 20,
+                infinityFirstOffset: null,
+                infinityLoading: false,
             }
         },
         methods: {
@@ -303,6 +298,71 @@
                     vm.$store.commit('clearTeasersInView');
                 }
             },
+            infinityScroll() {
+                const vm = this;
+
+                let bottomOfWindow = document.documentElement.scrollTop + window.innerHeight +100 >= document.documentElement.offsetHeight;
+                if (bottomOfWindow && vm.infinityLoading === false) {
+
+                    // Тизеры могут сдвинуты первоначально, так как они сдвигаются при показе одному и томуже пользователю
+                    if (vm.infinityFirstOffset === null) {
+                        vm.infinityFirstOffset = vm.offset + vm.firstPageLength;
+                    }
+
+                    vm.infinityLoading = true;
+                    let params = _.merge(vm.$route.query, {
+                        offset: vm.offset,
+                        blockType: 1,
+                        infinityOffset: vm.infinityPage * vm.infinityLength + vm.infinityFirstOffset,
+                        infinityLimit: vm.infinityLength
+                    });
+                    let requestTeasers = axios.get('/api/v1/' + 'teaser', {
+                        params: params
+                    });
+                    requestTeasers.then(function (response) {
+                        vm.infinityPage++;
+                        vm.infinityLoading = false;
+                        let tmpTeasers = response.data;
+                        let tmpTeasersArr = _.values(tmpTeasers);
+
+                        // Если тизеры закончились
+                        if (tmpTeasersArr.length < vm.infinityLength) {
+                            let newLength = vm.infinityLength - tmpTeasersArr.length - 1;
+
+                            vm.infinityPage = 0;
+                            vm.infinityLoading = true;
+                            vm.infinityFirstOffset = newLength - 1;
+                            let params = _.merge(vm.$route.query, {
+                                offset: vm.offset,
+                                blockType: 1,
+                                infinityOffset: 0,
+                                infinityLimit: newLength
+                            });
+                            let requestTeasers = axios.get('/api/v1/' + 'teaser', {
+                                params: params
+                            });
+                            requestTeasers.then(function (response) {
+                                let tmpTeasersSub = response.data;
+                                let tmpTeasersArrSub = _.values(tmpTeasersSub);
+                                vm.infinityLoading = false;
+
+                                // Если только наши тизеры
+                                if (vm.$store.state.hideExternalTeaser) {
+                                    let newArrTmpSub = tmpTeasersArr.concat(tmpTeasersArrSub);
+                                    let newArrSub = vm.teasers[5].concat(newArrTmpSub);
+                                    vm.$set(vm.teasers, '5', newArrSub);
+                                }
+                            });
+                        } else {
+                            // Если десктоп и только наши тизеры
+                            if (vm.$store.state.hideExternalTeaser) {
+                                let newArr = vm.teasers[5].concat(tmpTeasersArr);
+                                vm.$set(vm.teasers, '5', newArr);
+                            }
+                        }
+                    });
+                }
+            },
         },
         created() {
             let vm = this;
@@ -318,6 +378,8 @@
 
             window.setInterval(vm.statTeasers, 4000);
 
+            window.addEventListener('scroll', vm.infinityScroll);
+
             let request = axios.get('/api/v1/' + 'news/' + vm.newsId, {params: vm.$route.query});
             request.then(function (response) {
                 vm.news = response.data;
@@ -330,20 +392,40 @@
                 } else {
                     localStorage.setItem('newsView' + vm.news.id, 1)
                 }
-                if (Number(localStorage.getItem('newsView' + vm.news.id)) * 1 > vm.news.countsTeaser) {
+                if (Number(localStorage.getItem('newsView' + vm.news.id)) * 1 + vm.firstPageLength > vm.news.countsTeaser) {
                     vm.offset = 0;
                     localStorage.setItem('newsView' + vm.news.id, 0)
                 } else {
                     vm.offset = Number(localStorage.getItem('newsView' + vm.news.id)) * 1;
                 }
 
-                let params = _.merge(vm.$route.query, {isMobile: vm.$isMobile()});
-                let requestTeasers = axios.get('/api/v1/' + 'teaser' + '?excludeBlock=3&offset=' + vm.offset, {
+                let params = _.merge(vm.$route.query, {
+                    blockType: 1,
+                    offset: vm.offset,
+                    limit: vm.firstPageLength
+                });
+                let requestTeasers = axios.get('/api/v1/' + 'teaser', {
                     params: params
                 });
                 requestTeasers.then(function (response) {
-                    vm.teasers = response.data;
-                    vm.$store.commit('setHideExternalTeaser', vm.teasers.hideExternalTeaser);
+                    vm.$store.commit('setHideExternalTeaser', response.data.hideExternalTeaser);
+                    let tmpTeasers = response.data;
+                    let tmpTeasersArr = _.values(tmpTeasers);
+
+                    if (!vm.$isMobile() && response.data.hideExternalTeaser) {
+                        vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 10));
+                        vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 10));
+                        vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 9));
+                        vm.$set(vm.teasers, '5', tmpTeasersArr.splice(0, 20));
+                        vm.firstPageLength = 49;
+                    } else if (vm.$isMobile() && response.data.hideExternalTeaser) {
+                        vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 2));
+                        vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 9));
+                        vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 20));
+                        vm.$set(vm.teasers, '4', tmpTeasersArr.splice(0, 10));
+                        vm.$set(vm.teasers, '5', tmpTeasersArr.splice(0, 10));
+                        vm.firstPageLength = 51;
+                    }
                 });
             });
 

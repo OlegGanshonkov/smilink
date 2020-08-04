@@ -142,7 +142,9 @@
                 '        p2: \'fqem\'\n' +
                 '    }\n' +
                 '}); ';
-            scriptAdfox_1591.after(scriptAdfox_1591Source);
+            if (scriptAdfox_1591) {
+                scriptAdfox_1591.after(scriptAdfox_1591Source);
+            }
         }
     }
 </script>

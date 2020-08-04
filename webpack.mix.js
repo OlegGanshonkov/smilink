@@ -1,6 +1,10 @@
 let mix = require('laravel-mix');
 const argv = require('yargs').argv;
 
+mix.webpackConfig({
+    devtool: 'source-map'
+});
+
 // npm run <command> [-- <args>]
 if (typeof argv.env !== 'undefined') {
     mix.setPublicPath('./modules/' + argv.env.root + '/assets');

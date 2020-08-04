@@ -46,23 +46,9 @@ class Teaser extends \yii\db\ActiveRecord
         self::STATUS_ARCHIVE => 'Архив'
     ];
 
-    const BLOCK_TYPE_LEFT = 1;
-    const BLOCK_TYPE_CENTER = 2;
-    const BLOCK_TYPE_IN_TEXT = 3;
-    const BLOCK_TYPE_BOTTOM_RIGHT = 4;
-    const BLOCK_TYPE_TOP_RIGHT = 5;
-    const BLOCK_TYPE_BOTTOM_CENTER = 6;
+    const BLOCK_TYPE_NEWS = 1;
+    const BLOCK_TYPE_FULL_NEWS = 2;
     const BLOCK_TYPE_AMP = 7;
-    const BLOCK_TYPE_TOP_MOBILE = 8;
-    const BLOCK_TYPES = [
-        self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
-        self::BLOCK_TYPE_CENTER => 'blockTypeCenter',
-        self::BLOCK_TYPE_TOP_RIGHT => 'blockTypeTopRight',
-        self::BLOCK_TYPE_BOTTOM_RIGHT => 'blockTypeBottomRight',
-        self::BLOCK_TYPE_BOTTOM_CENTER => 'blockTypeBottomCenter',
-        self::BLOCK_TYPE_IN_TEXT => 'blockTypeInText',
-        self::BLOCK_TYPE_AMP => 'blockTypeAmp',
-    ];
 
     const TAG_TEASER_SEARCH_FRONT = 'teaserSearchFront';
     const TAG_TEASER_SEARCH_FRONT_TEST = 'teaserSearchFrontTest';
