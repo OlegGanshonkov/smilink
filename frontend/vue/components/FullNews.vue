@@ -162,7 +162,7 @@
                         <div class="cont_colum">
                             <smi295619></smi295619>
                             <smi295619></smi295619>
-                            <smi295619></smi295619>
+                            <smi295619 v-for="item in infinityExtNumberMobile" :key="item.id"></smi295619>
                         </div>
                     </div>
                     <div class="full_center">
@@ -236,7 +236,7 @@
                         </div>
                     </div>
                     <div class="full_center">
-                        <smi295807></smi295807>
+                        <smi295807 v-for="item in infinityExtNumber" :key="item.id"></smi295807>
                         <!--
                         <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906908">
                              <div id="M584751ScriptRootC906908"></div>
@@ -306,7 +306,8 @@
                 infinityLength: 20,
                 infinityFirstOffset: null,
                 infinityLoading: false,
-
+                infinityExtNumber: [1],
+                infinityExtNumberMobile: [1]
             }
         },
         methods: {
@@ -487,6 +488,28 @@
                     });
                 }
             },
+            infinityScrollExt: async function () {
+                const vm = this;
+
+                if (vm.$isMobile()) {
+                    let bottomOfWindow = document.documentElement.scrollTop + window.innerHeight + 100 >= document.documentElement.offsetHeight;
+                    if (bottomOfWindow && vm.infinityLoading === false) {
+                        vm.infinityLoading = true;
+                        vm.infinityExtNumberMobile.push(1);
+                        await this.$nextTick();
+                        vm.infinityLoading = false;
+                    }
+
+                } else {
+                    let bottomOfWindow = document.documentElement.scrollTop + window.innerHeight + 100 >= document.documentElement.offsetHeight;
+                    if (bottomOfWindow && vm.infinityLoading === false) {
+                        vm.infinityLoading = true;
+                        vm.infinityExtNumber.push(1);
+                        await this.$nextTick();
+                        vm.infinityLoading = false;
+                    }
+                }
+            }
         },
         created() {
             let vm = this;
@@ -506,7 +529,11 @@
 
             window.addEventListener('scroll', vm.teaserInTextInview);
             window.setInterval(vm.statTeasers, 4000);
-            window.addEventListener('scroll', vm.infinityScroll);
+            if (vm.externalTeaserReady) {
+                window.addEventListener('scroll', vm.infinityScroll);
+            } else {
+                window.addEventListener('scroll', vm.infinityScrollExt);
+            }
 
             vm.$store.commit('setNewsId', {newsId: vm.newsId});
             vm.$store.commit('setParamsQuery', {paramsQuery: vm.$route.query});

@@ -130,7 +130,7 @@
                         <div class="cont_colum">
                             <smi295619></smi295619>
                             <smi295619></smi295619>
-                            <smi295619></smi295619>
+                            <smi295619 v-for="item in infinityExtNumberMobile" :key="item.id"></smi295619>
                         </div>
                     </div>
                     <div class="full_center">
@@ -197,7 +197,7 @@
                         </div>
                     </div>
                     <div class="full_center">
-                        <smi295807></smi295807>
+                        <smi295807 v-for="item in infinityExtNumber" :key="item.id"></smi295807>
                         <!--
                         <div class="smn_spy" data-name="lentainform_id_M584751ScriptRootC906908">
                              <div id="M584751ScriptRootC906908"></div>
@@ -266,6 +266,8 @@
                 infinityLength: 20,
                 infinityFirstOffset: null,
                 infinityLoading: false,
+                infinityExtNumber: [1],
+                infinityExtNumberMobile: [1]
             }
         },
         methods: {
@@ -301,7 +303,7 @@
             infinityScroll() {
                 const vm = this;
 
-                let bottomOfWindow = document.documentElement.scrollTop + window.innerHeight +100 >= document.documentElement.offsetHeight;
+                let bottomOfWindow = document.documentElement.scrollTop + window.innerHeight + 100 >= document.documentElement.offsetHeight;
                 if (bottomOfWindow && vm.infinityLoading === false) {
 
                     // Тизеры могут сдвинуты первоначально, так как они сдвигаются при показе одному и томуже пользователю
@@ -363,6 +365,28 @@
                     });
                 }
             },
+            infinityScrollExt: async function () {
+                const vm = this;
+
+                if (vm.$isMobile()) {
+                    let bottomOfWindow = document.documentElement.scrollTop + window.innerHeight + 100 >= document.documentElement.offsetHeight;
+                    if (bottomOfWindow && vm.infinityLoading === false) {
+                        vm.infinityLoading = true;
+                        vm.infinityExtNumberMobile.push(1);
+                        await this.$nextTick();
+                        vm.infinityLoading = false;
+                    }
+
+                } else {
+                    let bottomOfWindow = document.documentElement.scrollTop + window.innerHeight + 100 >= document.documentElement.offsetHeight;
+                    if (bottomOfWindow && vm.infinityLoading === false) {
+                        vm.infinityLoading = true;
+                        vm.infinityExtNumber.push(1);
+                        await this.$nextTick();
+                        vm.infinityLoading = false;
+                    }
+                }
+            }
         },
         created() {
             let vm = this;
@@ -378,7 +402,11 @@
 
             window.setInterval(vm.statTeasers, 4000);
 
-            window.addEventListener('scroll', vm.infinityScroll);
+            if (vm.externalTeaserReady) {
+                window.addEventListener('scroll', vm.infinityScroll);
+            } else {
+                window.addEventListener('scroll', vm.infinityScrollExt);
+            }
 
             let request = axios.get('/api/v1/' + 'news/' + vm.newsId, {params: vm.$route.query});
             request.then(function (response) {
