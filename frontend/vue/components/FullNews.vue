@@ -587,9 +587,8 @@
                         vm.firstPageLength = 51;
                     }
 
-                    if (vm.teasers.hideExternalTeaser) {
+                    if (vm.externalTeaserReady) {
                         vm.replaceTeaserInText();
-
                     } else {
                         vm.replaceTeaserInText(true);
                     }
