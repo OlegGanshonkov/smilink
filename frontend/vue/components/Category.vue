@@ -64,9 +64,15 @@
         methods: {
             showNews(newsId) {
                 let vm = this;
+
+                let newQuery = vm.$route.query;
+                _.unset(newQuery, ['blockType']);
+                _.unset(newQuery, ['offset']);
+                _.unset(newQuery, ['limit']);
+
                 let routeData = this.$router.resolve({
                     path: '/news/' + newsId,
-                    query: vm.$route.query,
+                    query: newQuery,
                 });
                 window.open(routeData.href, '_blank');
             },

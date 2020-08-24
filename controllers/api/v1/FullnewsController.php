@@ -89,7 +89,8 @@ class FullnewsController extends BaseApiController
         $utm_source = \Yii::$app->request->get('utm_source');
 
         $utm_flag = false;
-        if ($utm_source && isset(News::HIDE_EXT[$utm_source])) {
+//        if ($utm_source && isset(News::HIDE_EXT[$utm_source])) {
+        if (1 > 0) {
             $utm_flag = true;
         }
 
