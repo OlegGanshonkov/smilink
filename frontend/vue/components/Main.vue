@@ -98,11 +98,7 @@
                     params: vm.$route.query
                 });
 
-                let newQuery = vm.$route.query;
-                _.unset(newQuery, ['blockType']);
-                _.unset(newQuery, ['offset']);
-                _.unset(newQuery, ['limit']);
-
+                let newQuery = vm.myFilerQuery(vm.$route.query);
                 let routeData = vm.$router.resolve({
                     path: 'news/' + newsId,
                     query: newQuery,

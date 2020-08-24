@@ -49,12 +49,15 @@
     import axios from 'axios';
     import LayoutHead from "./LayoutHead";
     import LayoutFooter from './LayoutFooter';
+    import {config} from './mixins/config';
+    import {spy} from "./mixins/spy";
 
     Vue.component('LayoutHead', LayoutHead);
     Vue.component('LayoutFooter', LayoutFooter);
 
     export default {
         name: "Category",
+        mixins: [config],
         props: ['categoryId'],
         data() {
             return {
@@ -65,11 +68,7 @@
             showNews(newsId) {
                 let vm = this;
 
-                let newQuery = vm.$route.query;
-                _.unset(newQuery, ['blockType']);
-                _.unset(newQuery, ['offset']);
-                _.unset(newQuery, ['limit']);
-
+                let newQuery = vm.myFilerQuery(vm.$route.query);
                 let routeData = this.$router.resolve({
                     path: '/news/' + newsId,
                     query: newQuery,
