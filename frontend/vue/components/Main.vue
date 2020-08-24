@@ -78,12 +78,15 @@
     import axios from 'axios';
     import LayoutHead from './LayoutHead';
     import LayoutFooter from './LayoutFooter';
+    import {spy} from "./mixins/spy";
+    import {config} from "./mixins/config";
 
     Vue.component('LayoutHead', LayoutHead);
     Vue.component('LayoutFooter', LayoutFooter);
 
     export default {
         name: "Main",
+        mixins: [config],
         data() {
             return {
                 news: []
