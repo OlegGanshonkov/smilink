@@ -82,12 +82,23 @@ class TeaserController extends BaseApiController
             $searchModel->hasTest = true;
         }
 
+        // hardcode teasers
+        $hardcode = $searchModel->searchFrontHardCode();
+        if ($hardcode){
+            foreach ($hardcode as $item){
+                $exclude = array_merge($exclude, [$item->id]);
+            }
+        }
+
         $searchModel->exclude = $exclude;
 
 //        if ($utm_source && isset(News::HIDE_EXT[$utm_source])) {
         if (1 > 0) {
             $searchModel->hideExt = true;
             $result = array_merge($result, $searchModel->searchFront(Yii::$app->request->queryParams));
+            if ($hardcode){
+                $result = array_merge($result, $hardcode);
+            }
             if ($infinityOffset === null) {
                 $result['hideExternalTeaser'] = true;
             }

@@ -292,6 +292,7 @@ export default {
         return {
             news: [],
             teasers: [],
+            teasersHardCode: [],
             offset: 0,
             positionRightFixed: false,
             positionLeftFixed: false,
@@ -329,7 +330,13 @@ export default {
         },
         createTeaserInText(key) {
             let vm = this;
-            let teaser = vm.teasers[3][key];
+            let teaser = null;
+
+            if (key === 0) {
+                teaser = vm.teasersHardCode[0];
+            } else if (key === 1) {
+                teaser = vm.teasersHardCode[1];
+            }
             let teaserStr = '';
             if (typeof teaser != "undefined") {
                 teaserStr = '<div class="teaserInText" data-id="' + teaser.id + '">';
@@ -339,6 +346,17 @@ export default {
                 teaserStr += '</a></div>';
             }
             return teaserStr;
+
+            // let teaser = vm.teasers[3][key];
+            // let teaserStr = '';
+            // if (typeof teaser != "undefined") {
+            //     teaserStr = '<div class="teaserInText" data-id="' + teaser.id + '">';
+            //     teaserStr += '<a href="' + teaser.url + '" target="_blank">';
+            //     teaserStr += '<div class="image"><img src="' + teaser.image + '"/></div>';
+            //     teaserStr += '<p>' + teaser.name + '</p>';
+            //     teaserStr += '</a></div>';
+            // }
+            // return teaserStr;
         },
         hasQueryParams(param) {
             location.search.substr(1)
@@ -572,8 +590,14 @@ export default {
                 let tmpTeasers = response.data;
                 let tmpTeasersArr = _.values(tmpTeasers);
 
-                if (!vm.$isMobile() && response.data.hideExternalTeaser) {
+                vm.$set(vm.teasersHardCode, '0', _.find(tmpTeasersArr, function (obj) {
+                    return obj.id === 732;
+                }));
+                vm.$set(vm.teasersHardCode, '1', _.find(tmpTeasersArr, function (obj) {
+                    return obj.id === 733;
+                }));
 
+                if (!vm.$isMobile() && response.data.hideExternalTeaser) {
                     vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 10));
                     vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 10));
                     vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 9));

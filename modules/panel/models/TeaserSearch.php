@@ -163,4 +163,15 @@ class TeaserSearch extends Teaser
             return $query->one();
         }, 0, new TagDependency(['tags' => Teaser::TAG_TEASER_SEARCH_FRONT_TEST]));
     }
+
+    /**
+     * @return array Teaser
+     */
+    public function searchFrontHardCode()
+    {
+        $query = Teaser::find();
+        $query->where(['in', 'teaser.id', [732, 733]]);
+        return $query->all();
+    }
+
 }
