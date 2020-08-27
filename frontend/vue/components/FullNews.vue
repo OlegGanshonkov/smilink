@@ -328,6 +328,7 @@ export default {
             // vm.$nextTick(function () {
             //     vm.teaserInTextInview();
             // });
+            vm.news.content = vm.news.content.replace("[teaser]", "");
 
             let vm = this;
             let teasersInText = vm.news.content.match(/\<p\>/g);
