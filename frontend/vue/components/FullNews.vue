@@ -328,9 +328,11 @@ export default {
             // vm.$nextTick(function () {
             //     vm.teaserInTextInview();
             // });
-            vm.news.content = vm.news.content.replace("[teaser]", "");
+
 
             let vm = this;
+            vm.news.content = vm.news.content.replace("[teaser]", "");
+            
             let teasersInText = vm.news.content.match(/\<p\>/g);
             if (teasersInText !== null && teasersInText.length > 0) {
                 for (let i = 0; i < teasersInText.length; i++) {
