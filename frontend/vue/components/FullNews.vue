@@ -293,6 +293,7 @@ export default {
             news: [],
             teasers: [],
             teasersHardCode: [],
+            teasersHardCodeNum: 0,
             offset: 0,
             positionRightFixed: false,
             positionLeftFixed: false,
@@ -316,12 +317,42 @@ export default {
             return decodeURIComponent((str + '').replace(/\+/g, '%20'));
         },
         replaceTeaserInText(clear = false) {
+            // let vm = this;
+            // let teasersInText = vm.news.content.match(/\[teaser\]/g);
+            // if (teasersInText !== null && teasersInText.length > 0) {
+            //     for (let i = 0; i < teasersInText.length; i++) {
+            //         let ell = clear ? "" : vm.createTeaserInText(i);
+            //         vm.news.content = vm.news.content.replace("[teaser]", ell);
+            //     }
+            // }
+            // vm.$nextTick(function () {
+            //     vm.teaserInTextInview();
+            // });
+
             let vm = this;
-            let teasersInText = vm.news.content.match(/\[teaser\]/g);
+            let teasersInText = vm.news.content.match(/\<p\>/g);
             if (teasersInText !== null && teasersInText.length > 0) {
                 for (let i = 0; i < teasersInText.length; i++) {
                     let ell = clear ? "" : vm.createTeaserInText(i);
-                    vm.news.content = vm.news.content.replace("[teaser]", ell);
+                    if (ell) {
+                        let num = 0;
+                        let tmp = null;
+                        vm.news.content = vm.news.content.replace(/\<p\>/g, function (match) {
+                            num++;
+                            if (i === 0) {
+                                tmp = Math.round(teasersInText.length / 2 - teasersInText.length / 2 / 2);
+                                if (tmp === num) {
+                                    return ell;
+                                }
+                            } else if (i === 1) {
+                                tmp = Math.round(teasersInText.length / 2 + teasersInText.length / 2 / 2);
+                                if (tmp === num) {
+                                    return ell;
+                                }
+                            }
+                            return "<p>";
+                        });
+                    }
                 }
             }
             vm.$nextTick(function () {
@@ -336,10 +367,12 @@ export default {
                 teaser = vm.teasersHardCode[0];
             } else if (key === 1) {
                 teaser = vm.teasersHardCode[1];
+            } else {
+                return null;
             }
             let teaserStr = '';
             if (typeof teaser != "undefined") {
-                teaserStr = '<div class="teaserInText" data-id="' + teaser.id + '">';
+                teaserStr = '<p><div class="teaserInText" data-id="' + teaser.id + '">';
                 teaserStr += '<a href="' + teaser.url + '" target="_blank">';
                 teaserStr += '<div class="image"><img src="' + teaser.image + '"/></div>';
                 teaserStr += '<p>' + teaser.name + '</p>';
