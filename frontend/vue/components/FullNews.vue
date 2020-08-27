@@ -384,7 +384,7 @@ export default {
                 teaserStr = '<p><div class="teaserInText" data-id="' + teaser.id + '">';
                 teaserStr += '<a href="' + teaser.url + '" target="_blank">';
                 teaserStr += '<div class="image"><img src="' + teaser.image + '"/></div>';
-                teaserStr += '<p>' + teaser.name + '</p>';
+                teaserStr += '<p style="font-weight: bold;">' + teaser.name + '</p>';
                 teaserStr += '</a></div>';
             }
             return teaserStr;
