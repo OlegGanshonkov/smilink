@@ -41,7 +41,8 @@
                 <div class="content">
                     <div class="colum colum_left">
                         <div class="cont_colum">
-                            <teaser-block-left :teasers="teasers[1]"></teaser-block-left>
+                            <!-- <teaser-block-left :teasers="teasers[1]"></teaser-block-left> -->
+                            <smi295618></smi295618>
                         </div>
                     </div>
                     <div class="colum colum_center">
@@ -60,7 +61,8 @@
                     </div>
                     <div class="colum colum_right">
                         <div class="cont_colum">
-                            <teaser-block-bottom-right :teasers="teasers[2]"></teaser-block-bottom-right>
+                            <smi296145></smi296145>
+                            <!-- <teaser-block-bottom-right :teasers="teasers[2]"></teaser-block-bottom-right> -->
                         </div>
                     </div>
                     <div class="full_center">

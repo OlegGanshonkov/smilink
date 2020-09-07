@@ -55,7 +55,9 @@
                         <div :class="positionLeftFixed ? 'column_left_in position_fixed': 'column_left_in'"
                              :style="{ top: leftTop + 'px' }">
                             <div class="cont_colum">
-                                <teaser-block-left :teasers="teasers[1]"></teaser-block-left>
+                                <h2 class="teaserBlockLeft">Последние новости</h2>
+                                <smi295805></smi295805>
+                                <!-- <teaser-block-left :teasers="teasers[1]"></teaser-block-left> -->
                             </div>
                         </div>
                     </div>
@@ -95,7 +97,8 @@
                             <!--<div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
                                 <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
                             </div>-->
-                            <teaser-block-bottom-right :teasers="teasers[2]"></teaser-block-bottom-right>
+                            <smi295619></smi295619>
+                            <!-- <teaser-block-bottom-right :teasers="teasers[2]"></teaser-block-bottom-right> -->
                         </div>
                     </div>
                     <div class="full_center">
