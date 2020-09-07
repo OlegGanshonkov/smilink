@@ -39,9 +39,11 @@ class CompanyRelationJob extends BaseObject implements JobInterface, RetryableJo
             $this->news->id,
         ];
         try {
-            NewsCompanyRelation::deleteAll(
-                compact('news')
-            );
+            if (NewsCompanyRelation::findOne(compact('news'))){
+                NewsCompanyRelation::deleteAll(
+                    compact('news')
+                );
+            }
             foreach ($this->listCompany as $company) {
                 $companyRelation = new NewsCompanyRelation();
                 $companyRelation->setAttributes(compact(

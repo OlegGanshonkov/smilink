@@ -79,11 +79,15 @@ class RssController extends Controller
                     },
                     'yandex:full-text' => function ($model) {
                         /** @var NewsCompanyRelation $model */
-                        return StringHelper::truncateWords($model->newsItem->content, true);
+                        $content = StringHelper::truncateWords($model->newsItem->content, true);
+                        $content = str_replace( '[teaser]', '', $content);
+                        return $content;
                     },
                     'description' => function ($model) {
                         /** @var NewsCompanyRelation $model */
-                        return StringHelper::truncateWords($model->newsItem->content, 50);
+                        $content = StringHelper::truncateWords($model->newsItem->content, 50);
+                        $content = str_replace( '[teaser]', '', $content);
+                        return $content;
                     },
                     'link' => function ($model) {
                         /** @var NewsCompanyRelation $model */

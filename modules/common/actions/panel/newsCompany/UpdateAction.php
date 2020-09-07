@@ -32,6 +32,7 @@ class UpdateAction extends BaseAction
      */
     public function run($id, $success = false)
     {
+        $category = null;
         $trx = Yii::$app->getDb()->beginTransaction(Transaction::SERIALIZABLE);
 
         list($title) = [

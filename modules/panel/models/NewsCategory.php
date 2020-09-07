@@ -61,7 +61,8 @@ class NewsCategory extends ActiveRecord
                     'anons',
                 ],
                 'safe'
-            ]
+            ],
+            [['anons'], 'default', 'value'=> '-']
         ];
     }
 

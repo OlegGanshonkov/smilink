@@ -34,6 +34,7 @@ class CreateAction extends BaseAction
      */
     public function run($success = false)
     {
+        $id = null;
         $trx = Yii::$app->getDb()->beginTransaction(Transaction::SERIALIZABLE);
 
         list($title, $model, $category, $company) = [
