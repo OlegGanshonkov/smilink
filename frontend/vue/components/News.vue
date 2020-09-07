@@ -455,9 +455,9 @@ export default {
                 if (!vm.$isMobile() && response.data.hideExternalTeaser) {
                     vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 10));
                     vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 10));
-                    vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 9));
+                    vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 24));
                     vm.$set(vm.teasers, '5', tmpTeasersArr.splice(0, 20));
-                    vm.firstPageLength = 49;
+                    vm.firstPageLength = 64;
                 } else if (vm.$isMobile() && response.data.hideExternalTeaser) {
                     vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 2));
                     vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 9));
