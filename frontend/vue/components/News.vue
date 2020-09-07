@@ -44,6 +44,11 @@
                             <!-- <teaser-block-left :teasers="teasers[1]"></teaser-block-left> -->
                             <smi295618></smi295618>
                         </div>
+                        <div class="cont_colum">
+                            <div class="colum_cont">
+                                <smi295805></smi295805>
+                            </div>
+                        </div>
                     </div>
                     <div class="colum colum_center">
                         <div class="center_img" @click="showNews(news.id)"
@@ -63,6 +68,9 @@
                         <div class="cont_colum">
                             <smi296145></smi296145>
                             <!-- <teaser-block-bottom-right :teasers="teasers[2]"></teaser-block-bottom-right> -->
+                        </div>
+                        <div class="cont_colum">
+                            <smi295619></smi295619>
                         </div>
                     </div>
                     <div class="full_center">
