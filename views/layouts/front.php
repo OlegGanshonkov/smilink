@@ -33,6 +33,7 @@ $action = $customAction ? $customAction . '/' . Yii::$app->request->get('id') : 
     <link rel="amphtml" href="<?= Url::toRoute('/amp' . '/' . $action, true); ?>">
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
     <?php $this->head() ?>
     <?php if ($uaLighthouse === false): ?>
         <?= ParamsHelper::getParam('seo_google_tm_head') ?>

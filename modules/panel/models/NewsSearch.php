@@ -136,9 +136,7 @@ class NewsSearch extends News
         $cache = Yii::$app->cache;
         $key = News::TAG_NEWS_SEARCH_FRONT . $this->blockType;
 
-        return $cache->getOrSet($key, function () use ($query) {
-            return $query->all();
-        }, 0, new TagDependency(['tags' => self::TAG_NEWS_SEARCH_FRONT]));
+        return $query->all();
     }
 
     /**
