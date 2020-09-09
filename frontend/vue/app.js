@@ -9,7 +9,9 @@ import FullNews from './components/FullNews.vue';
 import Category from './components/Category.vue';
 import store from './components/store';
 import Search from "./components/Search";
+import infiniteScroll from 'vue-infinite-scroll'
 
+Vue.use(infiniteScroll);
 Vue.use(VueRouter);
 
 const routes = [

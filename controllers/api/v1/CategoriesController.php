@@ -58,18 +58,28 @@ class CategoriesController extends BaseApiController
         if ($model === null) {
             throw new NotFoundHttpException();
         }
+        $page = \Yii::$app->request->get('page');
+        $blockType = \Yii::$app->request->get('blockType');
 
         $searchModel = new NewsSearch();
         $searchModel->category = $id;
         $news = [];
-        foreach ([News::BLOCK_TYPE_TOP, News::BLOCK_TYPE_LAST] as $item) {
-            $searchModel->blockType = $item;
-            $news[$item] = $searchModel->searchFront();
+        if ($page && $blockType){
+            $searchModel->blockType = $blockType;
+            $searchModel->page = $page;
+            $news = $searchModel->searchFront();
+            $count = $searchModel->searchFront(true);
+        } else {
+            foreach ([News::BLOCK_TYPE_TOP, News::BLOCK_TYPE_LAST] as $item) {
+                $searchModel->blockType = $item;
+                $news[$item] = $searchModel->searchFront();
+            }
         }
 
         return [
             'category' => $model,
-            'news' => $news
+            'news' => $news,
+            'countNews' => isset($count) ? $count : 0
         ];
     }
 

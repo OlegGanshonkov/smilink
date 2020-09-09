@@ -34,6 +34,11 @@ class NewsSearch extends News
     public $searchValue = '';
 
     /**
+     * @var int $page
+     */
+    public $page = 1;
+
+    /**
      * {@inheritdoc}
      */
     public function rules()
@@ -98,9 +103,10 @@ class NewsSearch extends News
 
     /**
      *
+     * @param null $count
      * @return array
      */
-    public function searchFront()
+    public function searchFront($count = null)
     {
         $query = News::find();
 
@@ -129,13 +135,13 @@ class NewsSearch extends News
                 break;
             case News::BLOCK_TYPE_LAST:
                 $query->orderBy(['id' => SORT_DESC]);
-                $query->limit(8);
+                $query->limit(8 * $this->page);
                 break;
         }
 
-        $cache = Yii::$app->cache;
-        $key = News::TAG_NEWS_SEARCH_FRONT . $this->blockType;
-
+        if ($count){
+            return $query->count();
+        }
         return $query->all();
     }
 
