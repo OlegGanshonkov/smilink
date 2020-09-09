@@ -41,7 +41,7 @@
 
             </div>
         </div>
-        <div v-infinite-scroll="loadMore" infinite-scroll-disabled="busy" infinite-scroll-distance="10">
+        <div v-infinite-scroll="loadMore" infinite-scroll-disabled="busy" infinite-scroll-distance="200">
             &nbsp;
         </div>
         <layout-footer></layout-footer>
@@ -100,7 +100,7 @@ export default {
                     vm.countNews = response.data.countNews;
                     vm.busy = false;
                 })
-            }, 500);
+            }, 100);
         }
     },
     mounted() {
