@@ -56,7 +56,7 @@
             </div>
         </div>
         <div class="content bottom_content">
-            <div :class="'item item_' + (index+1)" v-for="(item, index) in news[4]" @click="showNews(item.id)">
+            <div :class="'item item_1'" v-for="(item, index) in news[4]" @click="showNews(item.id)">
                 <div class="center_img"
                      :style="item.middleImage ? {'background-image':'url(' + item.middleImage + ')'} : ''">
                     <div class="text_img">
@@ -64,10 +64,13 @@
                     </div>
                 </div>
                 <div class="title_item">
-                    <h4>{{ item.name }}</h4>
+                    <h4>{{ item.id }}</h4>
                     <span class="data">{{ item.date }}</span>
                 </div>
             </div>
+        </div>
+        <div v-infinite-scroll="loadMore" infinite-scroll-disabled="busy" infinite-scroll-distance="200">
+            &nbsp;
         </div>
         <layout-footer></layout-footer>
     </div>
@@ -89,7 +92,11 @@
         mixins: [config],
         data() {
             return {
-                news: []
+                news: [],
+                busy: false,
+                page: 2,
+                countNews: 0,
+                bottomNum: 0
             }
         },
         methods: {
@@ -108,13 +115,32 @@
                 });
                 window.open(routeData.href, '_blank');
             },
+            loadMore: function () {
+                let vm = this;
+                if (typeof (vm.news[4]) === "undefined" ||
+                    (typeof (vm.news[4]) != "undefined" && Number(vm.countNews) === Number(vm.news[4].length))) {
+                    return null;
+                }
+                vm.busy = true;
+
+                setTimeout(() => {
+                    vm.page++;
+                    let params = _.merge(vm.$route.query, {page: vm.page, blockType: 4});
+                    let request = axios.get('/api/v1/' + 'news', {params: params});
+                    request.then(function (response) {
+                        vm.news[4] = vm.news[4].concat(response.data.news);
+                        vm.countNews = response.data.countNews;
+                        vm.busy = false;
+                    })
+                }, 100);
+            }
         },
         mounted() {
             let vm = this;
 
             let request = axios.get('/api/v1/' + 'news');
             request.then(function (response) {
-                vm.news = response.data;
+                vm.news = response.data.news;
             });
         }
     }

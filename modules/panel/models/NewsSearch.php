@@ -104,7 +104,7 @@ class NewsSearch extends News
     /**
      *
      * @param null $count
-     * @return array
+     * @return mixed
      */
     public function searchFront($count = null)
     {
@@ -132,6 +132,7 @@ class NewsSearch extends News
             case News::BLOCK_TYPE_BOTTOM:
                 $query->orderBy(['ctr' => SORT_DESC]);
                 $query->limit(3);
+                $query->offset(3 * ($this->page - 1));
                 break;
             case News::BLOCK_TYPE_LAST:
                 $query->orderBy(['id' => SORT_DESC]);
@@ -139,7 +140,7 @@ class NewsSearch extends News
                 break;
         }
 
-        if ($count){
+        if ($count) {
             return $query->count();
         }
         return $query->all();

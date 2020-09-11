@@ -1110,6 +1110,9 @@
             padding-right: 10px;
         }
     }
+    #page-2 .bottom_content {
+        flex-wrap: wrap !important;
+    }
 
     @media screen and (max-width: 1050px) {
         .content {

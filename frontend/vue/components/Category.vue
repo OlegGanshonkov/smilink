@@ -66,7 +66,6 @@ export default {
     data() {
         return {
             news: [],
-            data: [],
             busy: false,
             page: 1,
             countNews: 0

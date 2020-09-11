@@ -86,14 +86,27 @@ class NewsController extends BaseApiController
         $searchModel = new $modelClass();
         $result = [];
         $exclude = [];
-        foreach (News::BLOCK_TYPES as $key => $blockType) {
-            $searchModel->blockType = $key;
-            $searchModel->exclude = $exclude;
-            $result[$key] = $searchModel->searchFront();
-            $exclude = array_merge($exclude, ArrayHelper::getColumn($result[$key], 'id'));
+        $page = \Yii::$app->request->get('page');
+        $blockType = \Yii::$app->request->get('blockType');
+
+        if ($page && $blockType) {
+            $searchModel->blockType = $blockType;
+            $searchModel->page = $page;
+            $result = $searchModel->searchFront();
+            $count = $searchModel->searchFront(true) - 3;
+        } else {
+            foreach (News::BLOCK_TYPES as $key => $blockType) {
+                $searchModel->blockType = $key;
+                $searchModel->exclude = $exclude;
+                $result[$key] = $searchModel->searchFront();
+                $exclude = array_merge($exclude, ArrayHelper::getColumn($result[$key], 'id'));
+            }
         }
 
-        return $result;
+        return [
+            'news' => $result,
+            'countNews' => isset($count) ? $count : 0
+        ];
     }
 
     /**
