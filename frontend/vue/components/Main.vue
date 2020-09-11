@@ -64,7 +64,7 @@
                     </div>
                 </div>
                 <div class="title_item">
-                    <h4>{{ item.id }}</h4>
+                    <h4>{{ item.name }}</h4>
                     <span class="data">{{ item.date }}</span>
                 </div>
             </div>
