@@ -453,11 +453,11 @@ export default {
                 let tmpTeasersArr = _.values(tmpTeasers);
 
                 if (!vm.$isMobile() && response.data.hideExternalTeaser) {
-                    vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 10));
-                    vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 10));
+                    // vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 10));
+                    // vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 10));
                     vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 24));
                     vm.$set(vm.teasers, '5', tmpTeasersArr.splice(0, 8));
-                    vm.firstPageLength = 52;
+                    vm.firstPageLength = 32;
                 } else if (vm.$isMobile() && response.data.hideExternalTeaser) {
                     vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 2));
                     vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 9));
