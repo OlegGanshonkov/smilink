@@ -52,9 +52,9 @@ class News extends ActiveRecord
     const BLOCK_TYPE_LAST = 5;
     const BLOCK_TYPES = [
         self::BLOCK_TYPE_TOP => 'blockTypeTop',
-        self::BLOCK_TYPE_RIGHT => 'blockTypeRight',
         self::BLOCK_TYPE_BOTTOM => 'blockTypeBottom',
         self::BLOCK_TYPE_LEFT => 'blockTypeLeft',
+        self::BLOCK_TYPE_RIGHT => 'blockTypeRight',
     ];
 
     const TAG_NEWS_SEARCH_FRONT = 'newsSearchFront';

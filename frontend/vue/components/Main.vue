@@ -56,7 +56,7 @@
             </div>
         </div>
         <div class="content bottom_content">
-            <div :class="'item item_' + (index+1)" v-for="(item, index) in news[1]" @click="showNews(item.id)">
+            <div :class="'item item_' + (index+1)" v-for="(item, index) in news[4]" @click="showNews(item.id)">
                 <div class="center_img"
                      :style="item.middleImage ? {'background-image':'url(' + item.middleImage + ')'} : ''">
                     <div class="text_img">
