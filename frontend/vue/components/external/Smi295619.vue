@@ -20,8 +20,7 @@
             sc3.charset = 'utf-8';
             let s3 = document.getElementsByTagName('script')[0];
             let el = document.querySelector('#unit_95619');
-            //if (el !== null && vm.$store.state.externalTeaserReady === false) {
-            if (el !== null) {
+            if (el !== null && vm.$store.state.hideExternalTeaser === false) {
                 s3.parentNode.insertBefore(sc3, s3);
             }
         }

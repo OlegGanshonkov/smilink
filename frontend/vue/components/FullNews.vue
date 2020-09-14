@@ -2,7 +2,7 @@
     <div>
         <layout-head></layout-head>
 
-        <div v-if="externalTeaserReady">
+        <div v-if="externalHide">
             <!-- -----------------MOBILE--------------------- -->
             <div v-if="$isMobile()">
                 <div class="content">
@@ -55,9 +55,7 @@
                         <div :class="positionLeftFixed ? 'column_left_in position_fixed': 'column_left_in'"
                              :style="{ top: leftTop + 'px' }">
                             <div class="cont_colum">
-                                <h2 class="teaserBlockLeft">Последние новости</h2>
-                                <smi295805></smi295805>
-                                <!-- <teaser-block-left :teasers="teasers[1]"></teaser-block-left> -->
+                                <teaser-block-left :teasers="teasers[1]"></teaser-block-left>
                             </div>
                         </div>
                     </div>
@@ -94,11 +92,11 @@
                         <div :class="positionRightFixed ? 'column_right_in position_fixed': 'column_right_in'"
                              :style="{ top: rightTop + 'px' }">
 
-                            <!--<div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
+                            <!--
+                            <div class="smn_spy" data-name="smn24_id_teaserBlockTopRight">
                                 <teaser-block-top-right v-if="teasers" :teasers="teasers[5]"></teaser-block-top-right>
                             </div>-->
-                            <smi295619></smi295619>
-                            <!-- <teaser-block-bottom-right :teasers="teasers[2]"></teaser-block-bottom-right> -->
+                            <teaser-block-bottom-right :teasers="teasers[2]"></teaser-block-bottom-right>
                         </div>
                     </div>
                     <div class="full_center">
@@ -304,7 +302,7 @@ export default {
             rightTopInit: 0,
             leftTop: 0,
             leftTopInit: 0,
-            externalTeaserReady: false,
+            externalHide: true,
             teaserInTextViewed: [],
             firstPageLength: 51,
             infinityPage: 0,
@@ -576,9 +574,12 @@ export default {
     },
     created() {
         let vm = this;
-        // vm.externalTeaserReady = vm.$route.query.utm_source && vm.$store.state.hideExt.indexOf(vm.$route.query.utm_source) !== -1;
-        vm.externalTeaserReady = 1;
-        vm.$store.commit('setExternalTeaserReady', vm.externalTeaserReady);
+        if (vm.$route.query.utm_source){
+            if (vm.$store.state.hideExt.indexOf(vm.$route.query.utm_source) !== -1){
+                vm.externalHide = false;
+            }
+        }
+        vm.$store.commit('setHideExternalTeaser', vm.externalHide);
     },
     mounted() {
         let vm = this;
@@ -593,7 +594,7 @@ export default {
 
         window.addEventListener('scroll', vm.teaserInTextInview);
         window.setInterval(vm.statTeasers, 4000);
-        if (vm.externalTeaserReady) {
+        if (vm.externalHide) {
             window.addEventListener('scroll', vm.infinityScroll);
         } else {
             window.addEventListener('scroll', vm.infinityScrollExt);
@@ -631,7 +632,7 @@ export default {
                 params: params
             });
             requestTeasers.then(function (response) {
-                vm.$store.commit('setHideExternalTeaser', response.data.hideExternalTeaser);
+                // vm.$store.commit('setHideExternalTeaser', response.data.hideExternalTeaser);
                 let tmpTeasers = response.data;
                 let tmpTeasersArr = _.values(tmpTeasers);
 
@@ -642,13 +643,13 @@ export default {
                     return obj.id === 733;
                 }));
 
-                if (!vm.$isMobile() && response.data.hideExternalTeaser) {
-                    // vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 10));
-                    // vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 10));
-                    vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 24));
+                if (!vm.$isMobile() && vm.$store.state.hideExternalTeaser === true) {
+                    vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 10));
+                    vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 10));
+                    vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 9));
                     vm.$set(vm.teasers, '5', tmpTeasersArr.splice(0, 8));
-                    vm.firstPageLength = 32;
-                } else if (vm.$isMobile() && response.data.hideExternalTeaser) {
+                    vm.firstPageLength = 37;
+                } else if (vm.$isMobile() && vm.$store.state.hideExternalTeaser === true) {
                     vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 2));
                     vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 9));
                     vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 20));
@@ -657,7 +658,7 @@ export default {
                     vm.firstPageLength = 51;
                 }
 
-                if (vm.externalTeaserReady) {
+                if (vm.externalHide) {
                     vm.replaceTeaserInText();
                 } else {
                     vm.replaceTeaserInText(true);

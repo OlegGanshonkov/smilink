@@ -20,7 +20,7 @@
             smi2_96083_source.charset = 'utf-8';
             let smi2_95803 = document.getElementsByTagName('script')[0];
             let el = document.querySelector('#unit_96083');
-            if (el !== null && vm.$store.state.externalTeaserReady === false) {
+            if (el !== null && vm.$store.state.hideExternalTeaser === false) {
                 smi2_95803.parentNode.insertBefore(smi2_96083_source, smi2_95803);
             }
         }

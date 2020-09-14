@@ -21,8 +21,7 @@
             let s2_96145 = document.getElementsByTagName('script')[0];
             let el = document.querySelector('#unit_96145');
 
-            //if (el !== null && vm.$store.state.externalTeaserReady === false) {
-            if (el !== null) {
+            if (el !== null && vm.$store.state.hideExternalTeaser === false) {
                 s2_96145.parentNode.insertBefore(sc_96145_source, s2_96145);
             }
         }

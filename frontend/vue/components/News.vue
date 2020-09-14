@@ -2,7 +2,7 @@
     <div>
         <layout-head></layout-head>
 
-        <div v-if="externalTeaserReady">
+        <div v-if="externalHide">
             <!-- -----------------MOBILE--------------------- -->
             <div v-if="$isMobile()">
                 <div class="content">
@@ -41,13 +41,7 @@
                 <div class="content">
                     <div class="colum colum_left">
                         <div class="cont_colum">
-                            <!-- <teaser-block-left :teasers="teasers[1]"></teaser-block-left> -->
-                            <smi295618></smi295618>
-                        </div>
-                        <div class="cont_colum">
-                            <div class="colum_cont">
-                                <smi295805></smi295805>
-                            </div>
+                            <teaser-block-left :teasers="teasers[1]"></teaser-block-left>
                         </div>
                     </div>
                     <div class="colum colum_center">
@@ -66,11 +60,7 @@
                     </div>
                     <div class="colum colum_right">
                         <div class="cont_colum">
-                            <smi296145></smi296145>
-                            <!-- <teaser-block-bottom-right :teasers="teasers[2]"></teaser-block-bottom-right> -->
-                        </div>
-                        <div class="cont_colum">
-                            <smi295619></smi295619>
+                            <teaser-block-bottom-right :teasers="teasers[2]"></teaser-block-bottom-right>
                         </div>
                     </div>
                     <div class="full_center">
@@ -270,7 +260,7 @@ export default {
             news: [],
             teasers: [],
             offset: 0,
-            externalTeaserReady: false,
+            externalHide: true,
             firstPageLength: 51,
             infinityPage: 0,
             infinityLength: 20,
@@ -401,9 +391,12 @@ export default {
     },
     created() {
         let vm = this;
-        // vm.externalTeaserReady = vm.$route.query.utm_source && vm.$store.state.hideExt.indexOf(vm.$route.query.utm_source) !== -1;
-        vm.externalTeaserReady = 1;
-        vm.$store.commit('setExternalTeaserReady', vm.externalTeaserReady);
+        if (vm.$route.query.utm_source){
+            if (vm.$store.state.hideExt.indexOf(vm.$route.query.utm_source) !== -1){
+                vm.externalHide = false;
+            }
+        }
+        vm.$store.commit('setHideExternalTeaser', vm.externalHide);
     },
     mounted() {
         let vm = this;
@@ -414,7 +407,7 @@ export default {
 
         window.setInterval(vm.statTeasers, 4000);
 
-        if (vm.externalTeaserReady) {
+        if (vm.externalHide) {
             window.addEventListener('scroll', vm.infinityScroll);
         } else {
             window.addEventListener('scroll', vm.infinityScrollExt);
@@ -448,17 +441,17 @@ export default {
                 params: params
             });
             requestTeasers.then(function (response) {
-                vm.$store.commit('setHideExternalTeaser', response.data.hideExternalTeaser);
+                //vm.$store.commit('setHideExternalTeaser', response.data.hideExternalTeaser);
                 let tmpTeasers = response.data;
                 let tmpTeasersArr = _.values(tmpTeasers);
 
-                if (!vm.$isMobile() && response.data.hideExternalTeaser) {
-                    // vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 10));
-                    // vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 10));
-                    vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 24));
+                if (!vm.$isMobile() && vm.$store.state.hideExternalTeaser === true) {
+                    vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 10));
+                    vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 10));
+                    vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 9));
                     vm.$set(vm.teasers, '5', tmpTeasersArr.splice(0, 8));
-                    vm.firstPageLength = 32;
-                } else if (vm.$isMobile() && response.data.hideExternalTeaser) {
+                    vm.firstPageLength = 37;
+                } else if (vm.$isMobile() && vm.$store.state.hideExternalTeaser === true) {
                     vm.$set(vm.teasers, '1', tmpTeasersArr.splice(0, 2));
                     vm.$set(vm.teasers, '2', tmpTeasersArr.splice(0, 9));
                     vm.$set(vm.teasers, '3', tmpTeasersArr.splice(0, 20));

@@ -21,8 +21,7 @@ export default {
         sc.charset = 'utf-8';
         let s = document.getElementsByTagName('script')[0];
         let el = document.querySelector('#unit_95618');
-        //if (el !== null && vm.$store.state.externalTeaserReady === false) {
-        if (el !== null) {
+        if (el !== null && vm.$store.state.hideExternalTeaser === false) {
             s.parentNode.insertBefore(sc, s);
         }
     }

@@ -20,8 +20,7 @@ export default {
         smi2_95805_source.charset = 'utf-8';
         let smi2_95805 = document.getElementsByTagName('script')[0];
         let el = document.querySelector('#unit_95805');
-        //if (el !== null && vm.$store.state.externalTeaserReady === false) {
-        if (el !== null) {
+        if (el !== null && vm.$store.state.hideExternalTeaser === false) {
             smi2_95805.parentNode.insertBefore(smi2_95805_source, smi2_95805);
         }
     }

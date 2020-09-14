@@ -15,9 +15,8 @@ export default new Vuex.Store({
         iframeEvent: null,
         iframeAllShadow: [],
         hideExternalTeaser: false,
-        externalTeaserReady: false,
         teasersInView: [],
-        hideExt: ['smi2', 'mirtesen', 'main'],
+        hideExt: ['smn-kadam']
     },
     mutations: {
         setNewsId(state, value) {
@@ -37,9 +36,6 @@ export default new Vuex.Store({
         },
         setHideExternalTeaser(state, value) {
             state.hideExternalTeaser = value;
-        },
-        setExternalTeaserReady(state, value) {
-            state.externalTeaserReady = !!value;
         },
         setHasFocusAcquired(state, value) {
             state.iframeHasFocusAcquired = !!value;
