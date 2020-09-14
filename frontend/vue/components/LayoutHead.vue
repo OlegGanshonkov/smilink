@@ -5,9 +5,13 @@
                 <div id="adfox_159186982042324838"></div>
             </div>
             <div class="content_top">
-                <div class="head">
-                    <div id="logo">
+                <div class="head" style="">
+                    <div id="logo" style="">
                         <a href="/" target="_blank"><img src="/images/logo.png"/></a>
+                    </div>
+                    <div id="mobile_menu" @click="openMobileMenu">
+                        <img :class="'openMobileMenu ' + (mobileMenuOpened ? 'hide' : 'show')" src="/images/menu-icon.png" />
+                        <img :class="'closeMobileMenu ' + (mobileMenuOpened ? 'show' : 'hide')" src="/images/menu-close-icon.png" />
                     </div>
                     <ul class="top_ul ul_menu">
                         <li :class="'ittem li-' + index" v-for="(item, index) in category">
@@ -24,6 +28,13 @@
                     </ul>
                     <span style="" class="date date-0">{{ currentDate }}</span>
                 </div>
+                <ul id="mobileMenuUl" :class="mobileMenuOpened ? 'show' : 'hide'">
+                    <li :class="'ittem li-' + index" v-for="(item, index) in category">
+                        <a :href="item.url" target="_blank">
+                            <span class="red_text">#</span>{{ item.name }}
+                        </a>
+                    </li>
+                </ul>
             </div>
         </div>
         <div v-else>
@@ -107,6 +118,7 @@
                 ],
                 exchange: null,
                 currentDate: null,
+                mobileMenuOpened: false
             }
         },
         methods: {
@@ -118,6 +130,9 @@
             },
             modalHide() {
                 this.$modal.hide('searchModal');
+            },
+            openMobileMenu() {
+                this.mobileMenuOpened = !this.mobileMenuOpened;
             },
         },
         computed: {
@@ -347,6 +362,10 @@
         padding: 0px;
         margin: 0 auto;
     }
+    #mobile_menu { display: none;}
+    #mobileMenuUl { display: none; }
+    .openMobileMenu { display: none; }
+    .closeMobileMenu { display: none; }
 
     .top_ul {
         display: -webkit-box;
@@ -1298,7 +1317,42 @@
         .head {
             background-position: center;
             height: 60px;
+            justify-content: space-between;
         }
+
+        .head #logo{
+            padding-left: 5px;
+        }
+        #mobile_menu {
+            padding-right: 20px;
+            display: block;
+            cursor: pointer;
+        }
+        .openMobileMenu { display: block; }
+        .show { display: block !important;}
+        .hide { display: none !important;}
+        #mobileMenuUl {
+            position: absolute;
+            display: none;
+            width: 100%;
+            padding: 10px;
+            background-color: #da4242;
+            z-index: 2;
+        }
+        #mobileMenuUl li {
+            font-size: 20px;
+            line-height: 20px;
+            text-transform: uppercase;
+            text-align: center;
+            font-weight: 700;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        #mobileMenuUl li a{
+            color: #fff;
+        }
+
 
         .number_block,
         .top_img_logo {
