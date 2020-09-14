@@ -31,7 +31,7 @@
                 <ul id="mobileMenuUl" :class="mobileMenuOpened ? 'show' : 'hide'">
                     <li :class="'ittem li-' + index" v-for="(item, index) in category">
                         <a :href="item.url" target="_blank">
-                            {{ item.name }}
+                            <span>#</span>{{ item.name }}
                         </a>
                     </li>
                 </ul>
@@ -1336,7 +1336,7 @@
             display: none;
             width: 100%;
             padding: 10px;
-            background-color: #da4242;
+            background-color: #e64c22;
             z-index: 2;
         }
         #mobileMenuUl li {
@@ -1349,6 +1349,9 @@
             padding-bottom: 10px;
         }
 
+        #mobileMenuUl li span{
+            color: #fff !important;
+        }
         #mobileMenuUl li a{
             color: #fff;
         }

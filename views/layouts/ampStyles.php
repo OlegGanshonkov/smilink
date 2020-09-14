@@ -1135,7 +1135,7 @@
             display: none;
             width: 100%;
             padding: 10px;
-            background-color: #da4242;
+            background-color: #e64c22;
             z-index: 22;
         }
         #mobileMenuUl li {
@@ -1147,7 +1147,9 @@
             padding-top: 10px;
             padding-bottom: 10px;
         }
-
+        #mobileMenuUl li span{
+            color: #fff !important;
+        }
         #mobileMenuUl li a{
             text-decoration: none;
             color: #fff;
