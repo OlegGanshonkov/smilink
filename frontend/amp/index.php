@@ -24,7 +24,7 @@ if ($curl = curl_init()) {
  */ ?>
 <div class="content">
     <?php if ($news): ?>
-        <?php foreach ($news->{1} as $key => $item): ?>
+        <?php foreach ($news->news->{1} as $key => $item): ?>
             <div class="item item_<?= $key + 1; ?> goToNews"
                  on="tap:AMP.navigateTo(url='/amp/news/<?= $item->id; ?>', target='_blank')"
                  tabindex="<?= $key; ?>" role="button"
@@ -54,7 +54,7 @@ if ($curl = curl_init()) {
         <div class="content">
             <div class="colum colum_center">
                 <h2 class="title_colum_center">последние новости</h2>
-                <?php foreach ($news->{2} as $key => $item): ?>
+                <?php foreach ($news->news->{2} as $key => $item): ?>
                     <div class="item goToNews"
                          on="tap:AMP.navigateTo(url='/amp/news/<?= $item->id; ?>', target='_blank')"
                          tabindex="<?= $key; ?>" role="button"
@@ -77,7 +77,7 @@ if ($curl = curl_init()) {
                     <h2>самое читаемое</h2>
                     <div class="colum_cont">
                         <ul class="ul_right_colum">
-                            <?php foreach ($news->{3} as $key => $item): ?>
+                            <?php foreach ($news->news->{3} as $key => $item): ?>
                                 <li on="tap:AMP.navigateTo(url='/amp/news/<?= $item->id; ?>', target='_blank')"
                                     tabindex="<?= $key; ?>" role="button" class="goToNews"
                                     data-vars-news-id="<?= $item->id; ?>">
@@ -96,7 +96,7 @@ if ($curl = curl_init()) {
         </div>
 
         <div class="content bottom_content">
-            <?php foreach ($news->{4} as $key => $item): ?>
+            <?php foreach ($news->news->{4} as $key => $item): ?>
                 <div class="item item_<?= $key + 1; ?> goToNews"
                      on="tap:AMP.navigateTo(url='/amp/news/<?= $item->id; ?>', target='_blank')"
                      tabindex="<?= $key; ?>" role="button"
