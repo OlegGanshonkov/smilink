@@ -16,7 +16,7 @@ $canonical = isset($this->context->newsId) ?
 <head>
     <meta charset="<?= Yii::$app->charset ?>">
     <script async src="https://cdn.ampproject.org/v0.js"></script>
-    <title>SMN24 - Новостной портал</title>
+    <title>SMN24 - Новостной портал2</title>
     <link rel="canonical" href="<?= $canonical; ?>">
     <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
     <script type="application/ld+json">
@@ -36,6 +36,7 @@ $canonical = isset($this->context->newsId) ?
     <?= $this->render('ampStyles'); ?>
     <script async custom-element="amp-analytics" src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"></script>
     <script async custom-element="amp-next-page" src="https://cdn.ampproject.org/v0/amp-next-page-1.0.js"></script>
+    <script async custom-element="amp-bind" src="https://cdn.ampproject.org/v0/amp-bind-0.1.js"></script>
     <?php
     /*
     <meta

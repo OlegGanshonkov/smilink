@@ -31,7 +31,7 @@
                 <ul id="mobileMenuUl" :class="mobileMenuOpened ? 'show' : 'hide'">
                     <li :class="'ittem li-' + index" v-for="(item, index) in category">
                         <a :href="item.url" target="_blank">
-                            <span class="red_text">#</span>{{ item.name }}
+                            {{ item.name }}
                         </a>
                     </li>
                 </ul>

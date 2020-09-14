@@ -192,6 +192,10 @@
         padding: 0px;
         margin: 0 auto;
     }
+    #mobile_menu { display: none;}
+    #mobileMenuUl { display: none; }
+    .openMobileMenu { display: none; }
+    .closeMobileMenu { display: none; }
 
     .top_ul {
         display: -webkit-box;
@@ -1104,6 +1108,51 @@
         .top_img_logo {
             display: none;
         }
+
+
+        .head {
+            background-position: center;
+            height: 60px;
+            justify-content: space-between;
+        }
+
+        .head #logo{
+            padding-left: 5px;
+        }
+        #mobile_menu {
+            padding-right: 20px;
+            display: block;
+            cursor: pointer;
+        }
+        #mobile_menu img{
+            background: red;
+        }
+        .openMobileMenu { display: block; }
+        .show { display: block !important;}
+        .hide { display: none !important;}
+        #mobileMenuUl {
+            position: absolute;
+            display: none;
+            width: 100%;
+            padding: 10px;
+            background-color: #da4242;
+            z-index: 22;
+        }
+        #mobileMenuUl li {
+            font-size: 20px;
+            line-height: 20px;
+            text-transform: uppercase;
+            text-align: center;
+            font-weight: 700;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        #mobileMenuUl li a{
+            text-decoration: none;
+            color: #fff;
+        }
+
 
         .content {
             width: 400px;
