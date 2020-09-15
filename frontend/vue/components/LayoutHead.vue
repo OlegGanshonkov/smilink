@@ -7,7 +7,7 @@
             <div class="content_top">
                 <div class="head" style="">
                     <div id="logo" style="">
-                        <a href="/" target="_blank"><img src="/images/logo.png"/></a>
+                        <a href="/" target="_blank"><img src="/images/smn24.svg"/></a>
                     </div>
                     <div id="mobile_menu" @click="openMobileMenu">
                         <img :class="'openMobileMenu ' + (mobileMenuOpened ? 'hide' : 'show')" src="/images/menu-icon.png" />
@@ -44,7 +44,7 @@
             <div class="content_top">
                 <div class="head">
                     <div id="logo">
-                        <a href="/" target="_blank"><img src="/images/logo.png"/></a>
+                        <a href="/" target="_blank"><img src="/images/smn24.svg"/></a>
                     </div>
                     <ul class="top_ul ul_menu">
                         <li :class="'ittem li-' + index" v-for="(item, index) in category">
@@ -361,6 +361,9 @@
         max-width: 100%;
         padding: 0px;
         margin: 0 auto;
+    }
+    #logo img {
+        width: 163px;
     }
     #mobile_menu { display: none;}
     #mobileMenuUl { display: none; }
@@ -1322,6 +1325,9 @@
 
         .head #logo{
             padding-left: 5px;
+        }
+        .head #logo img {
+            width: 163px; margin-top: 6px;
         }
         #mobile_menu {
             padding-right: 20px;
