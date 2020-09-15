@@ -16,7 +16,7 @@ $currentDate = \Yii::$app->formatter->asDate(time(), 'php:d M Y');
         <div class="head">
             <div id="logo">
                 <a href="/amp" target="_blank">
-                    <amp-img src="/images/logo.png" alt="Logo" width="143" height="60"></amp-img>
+                    <amp-img src="/images/smn24.svg" alt="Logo" width="143" height="60"></amp-img>
                 </a>
             </div>
             <div id="mobile_menu">
