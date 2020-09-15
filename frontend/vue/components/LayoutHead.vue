@@ -10,8 +10,8 @@
                         <a href="/" target="_blank"><img src="/images/smn24.svg"/></a>
                     </div>
                     <div id="mobile_menu" @click="openMobileMenu">
-                        <img :class="'openMobileMenu ' + (mobileMenuOpened ? 'hide' : 'show')" src="/images/menu-icon.png" />
-                        <img :class="'closeMobileMenu ' + (mobileMenuOpened ? 'show' : 'hide')" src="/images/menu-close-icon.png" />
+                        <img height="44" :class="'openMobileMenu ' + (mobileMenuOpened ? 'hide' : 'show')" src="/images/menu-icon.svg" />
+                        <img height="44" :class="'closeMobileMenu ' + (mobileMenuOpened ? 'show' : 'hide')" src="/images/menu-close-icon.svg" />
                     </div>
                     <ul class="top_ul ul_menu">
                         <li :class="'ittem li-' + index" v-for="(item, index) in category">
