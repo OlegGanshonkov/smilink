@@ -2304,8 +2304,7 @@
     }
 
     .teaserInText .image {
-        height: 75px;
-        width: 100px;
+        width: 150px;
         overflow: hidden;
         padding: 0px;
     }
